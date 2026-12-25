@@ -134,9 +134,15 @@ addEventListener("load", openHash); addEventListener("hashchange", openHash);
 // nav: highlight current page, mobile menu
 (function () {
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
-  document.querySelectorAll(".nav .links a[data-p]").forEach((a) => { if (a.dataset.p === page) a.classList.add("on"); });
+  document.querySelectorAll(".nav .links a[data-p]").forEach((a) => { if (a.dataset.p === page) { a.classList.add("on"); a.setAttribute("aria-current", "page"); } });
   const b = document.querySelector(".burger"), n = document.querySelector(".nav");
-  if (b) b.addEventListener("click", () => { n.classList.toggle("open"); b.setAttribute("aria-expanded", n.classList.contains("open")); });
+  if (!n) return;
+  const open = (on) => { n.classList.toggle("open", on); b.setAttribute("aria-expanded", on); };
+  b.addEventListener("click", () => open(!n.classList.contains("open")));
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape") open(false); });
+  matchMedia("(max-width: 760px)").addEventListener("change", () => open(false));
+  const moved = () => n.classList.toggle("moved", scrollY > 8); // a thin line once the page has moved
+  addEventListener("scroll", moved, { passive: true }); moved();
 })();
 
 // the donation address in the footer: a click copies it
