@@ -1,6 +1,6 @@
 /* Zoomable world map of reachable nodes.
    Natural Earth 1:50m at start, 1:10m loaded once you zoom in (world10.js).
-   Equal Earth projection. Nothing overlaps: nearby nodes merge into one marker that
+   Natural Earth is in the public domain. Equal Earth projection. Nothing overlaps: nearby nodes merge into one marker that
    splits as you zoom, and every label is placed only where it collides with nothing. */
 const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M3 = Math.sqrt(3) / 2;
 function proj(lon, lat) {
@@ -13,16 +13,17 @@ const NAME_ALIAS = { "United States of America": "United States", "Czechia": "Cz
   "S. Sudan": "South Sudan", "Eq. Guinea": "Equatorial Guinea", "Solomon Is.": "Solomon Islands", "W. Sahara": "Western Sahara", "Macedonia": "North Macedonia" };
 const SHORT = { "United States of America": "USA", "Russia": "Russia", "Central African Rep.": "C.A.R.", "Dem. Rep. Congo": "DR Congo", "United Kingdom": "UK", "United Arab Emirates": "UAE" };
 let mapView = null, world10Loading = false;
+let mapFocus = () => {}; // mapFocus("Germany") flies to a country, mapFocus(null) back to the world
 
 function drawMap(N, opts = {}) {
   const box = $("map"); box.innerHTML = "";
   const BASE = { x: -272, y: -132, w: 544, h: 240 }, MAXZ = 40;
-  const v = mapView || { ...BASE };
+  // on narrow screens the map starts closer in, centred on Europe, so it is not a thin strip
+  const narrow = box.clientWidth < 600, MAXW = narrow ? 300 : BASE.w, RATIO = BASE.h / MAXW, HOME = narrow ? { x: -118, y: BASE.y, w: MAXW, h: BASE.h } : BASE;
+  const v = mapView && mapView.narrow === narrow ? mapView : { ...HOME };
   const svg = el("svg", { viewBox: `${v.x} ${v.y} ${v.w} ${v.h}`, role: "img", "aria-label": "Zoomable world map of reachable BTCX nodes" }, box);
   const byCountry = Object.fromEntries(N.countries);
-  const gGrat = el("g", {}, svg), gLand = el("g", {}, svg), gCl = el("g", {}, svg), gLead = el("g", {}, svg), gMark = el("g", {}, svg), gLab = el("g", {}, svg);
-  for (let lon = -180; lon <= 180; lon += 30) { let d = ""; for (let lat = -58; lat <= 84; lat += 2) { const [x, y] = proj(lon, lat); d += (d ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1); } el("path", { d, class: "grat" }, gGrat); }
-  for (let lat = -30; lat <= 60; lat += 30) { let d = ""; for (let lon = -180; lon <= 180; lon += 3) { const [x, y] = proj(lon, lat); d += (d ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1); } el("path", { d, class: "grat" }, gGrat); }
+  const gLand = el("g", {}, svg), gCl = el("g", {}, svg), gLead = el("g", {}, svg), gMark = el("g", {}, svg), gLab = el("g", {}, svg);
 
   let dragging = false;
   const lands = {}, countries = [];
@@ -33,7 +34,7 @@ function drawMap(N, opts = {}) {
     p.addEventListener("mousemove", (e) => { if (dragging) return; const r = box.getBoundingClientRect();
       showTip(box, e.clientX - r.left, e.clientY - r.top, `<b>${nm}</b><div class="row">Reachable nodes<strong>${n}</strong></div>`); });
     p.addEventListener("mouseleave", hideTip);
-    if (lx != null) { const t = el("text", { x: lx, y: ly, class: "clabel", "text-anchor": "middle" }, gCl); t.textContent = SHORT[name] || name; t.style.display = "none";
+    if (lx != null) { const t = el("text", { x: lx, y: ly, class: "clabel" + (n ? " has" : ""), "text-anchor": "middle" }, gCl); t.textContent = SHORT[name] || name; t.style.display = "none";
       countries.push({ name, t, lx, ly, bw, bh, label: SHORT[name] || name, n }); }
   });
   countries.sort((a, b) => b.bw * b.bh - a.bw * a.bh);
@@ -49,23 +50,23 @@ function drawMap(N, opts = {}) {
       const lead = el("line", { class: "leader" }, gLead);
       g.addEventListener("mousemove", (e) => { if (dragging || !g._cl) return; e.stopPropagation(); const r = box.getBoundingClientRect(), cl = g._cl;
         const rows = cl.items.slice(0, 8).map((p) => `<div class="row">${esc(p.city)}, ${esc(p.country)}<strong>${p.n}</strong></div>`).join("") + (cl.items.length > 8 ? `<div class="row">+${cl.items.length - 8} more</div>` : "");
-        showTip(box, e.clientX - r.left, e.clientY - r.top, `<b>${cl.items.length > 1 ? `${cl.items.length} locations · ${cl.n} nodes` : `${cl.n} node${cl.n > 1 ? "s" : ""}`}</b>${rows}${cl.items.length > 1 ? '<div class="row" style="margin-top:4px">Click to zoom in</div>' : ""}`); });
+        showTip(box, e.clientX - r.left, e.clientY - r.top, `<b>${cl.items.length > 1 ? `${cl.items.length} cities · ${cl.n} nodes` : `${cl.n} node${cl.n > 1 ? "s" : ""}`}</b>${rows}${cl.items.length > 1 ? '<div class="row" style="margin-top:4px">Click to zoom in</div>' : ""}`); });
       g.addEventListener("mouseleave", hideTip);
-      g.addEventListener("click", () => { if (dragging || !g._cl || g._cl.items.length < 2) return; hideTip(); zoomAt(2.4, g._cl.x, g._cl.y); });
+      g.addEventListener("click", () => { if (dragging || !g._cl || g._cl.items.length < 2) return; hideTip(); moved(); fly(around(g._cl.x, g._cl.y, v.w / 3)); });
       pool[i] = { g, c, num, lab, lead };
     }
     return pool[i];
   }
 
-  box.insertAdjacentHTML("beforeend", `<div class="mapctl"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset view">⟲</button></div><div class="maphint">Scroll or pinch to zoom · drag to pan</div><div class="loading-detail">Loading detailed borders…</div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="mapctl"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset view">⟲</button></div><div class="maphint">Click a marker to zoom in</div><div class="loading-detail">Loading detailed borders…</div>`);
 
   const radius = (n, zoom) => 6 + 3 * Math.sqrt(n) + Math.min(3, zoom * 0.25);
   let raf = 0;
   function apply() {
-    v.w = Math.min(BASE.w, Math.max(BASE.w / MAXZ, v.w)); v.h = v.w * BASE.h / BASE.w;
+    v.w = Math.min(MAXW, Math.max(BASE.w / MAXZ, v.w)); v.h = v.w * RATIO;
     v.x = Math.min(BASE.x + BASE.w - v.w, Math.max(BASE.x, v.x)); v.y = Math.min(BASE.y + BASE.h - v.h, Math.max(BASE.y, v.y));
     svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
-    mapView = { ...v }; svg.classList.toggle("zoomed", v.w < BASE.w); // unzoomed, touch scrolls the page
+    mapView = { ...v, narrow }; svg.classList.toggle("zoomed", v.w < MAXW); // unzoomed, touch scrolls the page
     if (!raf) raf = requestAnimationFrame(layout);
     if (BASE.w / v.w >= 2.5) loadDetail();
   }
@@ -102,7 +103,7 @@ function drawMap(N, opts = {}) {
       m.c.setAttribute("cx", c.x); m.c.setAttribute("cy", c.y); m.c.setAttribute("r", c.r / k); m.c.setAttribute("stroke-width", 2 / k);
       m.num.setAttribute("x", c.x); m.num.setAttribute("y", c.y); m.num.setAttribute("dy", 4.4 / k); m.num.setAttribute("font-size", (c.n > 9 ? 11.5 : 12.5) / k);
       m.num.textContent = c.n;
-      const text = c.items.length === 1 ? c.items[0].city : `${c.items.length} locations`;
+      const text = c.items.length === 1 ? c.items[0].city : `${c.items.length} cities`;
       const tw = text.length * cw + 4, th = FS + 4;
       // candidate spots: right, left, above, below, then diagonals further out with a leader line
       const cands = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]].flatMap(([dx, dy], idx) => [0, 14, 30].map((gap) => ({ dx, dy, gap, idx })));
@@ -147,11 +148,12 @@ function drawMap(N, opts = {}) {
   let swapped = false;
   function swapDetail() { if (swapped || !window.WORLD10) return; swapped = true; WORLD10.forEach(([name, d]) => { if (lands[name]) lands[name].setAttribute("d", d); }); }
   function zoomAt(f, cx, cy) {
-    const nw = Math.min(BASE.w, Math.max(BASE.w / MAXZ, v.w / f)), s = nw / v.w;
+    const nw = Math.min(MAXW, Math.max(BASE.w / MAXZ, v.w / f)), s = nw / v.w;
     v.x = cx - (cx - v.x) * s; v.y = cy - (cy - v.y) * s; v.w = nw; apply();
   }
   const toSvg = (clientX, clientY) => { const r = box.getBoundingClientRect(); return [v.x + (clientX - r.left) / r.width * v.w, v.y + (clientY - r.top) / r.height * v.h]; };
-  svg.addEventListener("wheel", (e) => { if (e.deltaY > 0 && v.w >= BASE.w) return; e.preventDefault(); hideTip(); const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.0022), cx, cy); }, { passive: false });
+  // the plain wheel keeps scrolling the page; pinching (or Ctrl/Cmd + wheel) zooms
+  svg.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); flight++; goal = null; moved(); hideTip(); const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.008), cx, cy); }, { passive: false });
   svg.addEventListener("dblclick", (e) => { const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(2, cx, cy); });
   const ptrs = new Map(); let last = null, pinch = null;
   svg.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY];
@@ -163,12 +165,29 @@ function drawMap(N, opts = {}) {
     const r = box.getBoundingClientRect(), dx = e.clientX - last[0], dy = e.clientY - last[1];
     if (!dragging && Math.hypot(dx, dy) < 4) return;
     if (!dragging) svg.setPointerCapture(e.pointerId);
-    dragging = true; svg.classList.add("drag"); hideTip();
+    if (!dragging) moved(); dragging = true; svg.classList.add("drag"); hideTip();
     v.x -= dx / r.width * v.w; v.y -= dy / r.height * v.h; last = [e.clientX, e.clientY]; apply(); });
   const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { setTimeout(() => { dragging = false; }, 0); svg.classList.remove("drag"); } };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   box.querySelector(".mapctl").addEventListener("click", (e) => { const z = e.target.closest("button")?.dataset.z; if (!z) return;
-    if (z === "reset") { Object.assign(v, BASE); apply(); } else zoomAt(z === "in" ? 1.8 : 1 / 1.8, v.x + v.w / 2, v.y + v.h / 2); });
+    moved(); if (z === "reset") fly(HOME); else { const g = goal || v; fly(around(g.x + g.w / 2, g.y + g.w * RATIO / 2, g.w * (z === "in" ? 1 / 1.8 : 1.8))); } });
+
+  // ---- smooth moves
+  const around = (cx, cy, w) => { w = Math.min(MAXW, Math.max(BASE.w / MAXZ, w)); return { x: cx - w / 2, y: cy - w * RATIO / 2, w }; };
+  let flight = 0, goal = null; // goal: where the current move ends, so quick clicks add up
+  const moved = () => box.dispatchEvent(new CustomEvent("mapmoved"));
+  function fly(to) {
+    const from = { x: v.x, y: v.y, w: v.w }, t0 = performance.now(), id = ++flight; goal = to;
+    const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 650;
+    const s = (now) => { if (id !== flight) return; const t = Math.min(1, Math.max(0, (now - t0) / ms)), k = t * t * (3 - 2 * t); for (const a of ["x", "y", "w"]) v[a] = from[a] + (to[a] - from[a]) * k; apply(); if (t < 1) requestAnimationFrame(s); else goal = null; };
+    requestAnimationFrame(s);
+  }
+  svg.addEventListener("pointerdown", () => { flight++; goal = null; });
+  mapFocus = (country) => {
+    const p = pts.filter((q) => q.country === country); if (!p.length) return fly(HOME);
+    const xs = p.map((q) => q.x), ys = p.map((q) => q.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    fly(around((x0 + x1) / 2, (y0 + y1) / 2, Math.max(46, (x1 - x0) * 1.7, (y1 - y0) * 1.9 / RATIO)));
+  };
   apply();
   if (BASE.w / v.w >= 2.5) loadDetail();
 }

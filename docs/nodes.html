@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="stage-page">
 <nav class="nav"><div class="in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="38" height="38"><span><b>BTCX</b> Analytics</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -22,23 +22,17 @@
   </ul>
 </div></nav>
 
-<header class="page-head"><div class="in"><div class="crumbs"><a href="index.html">Home</a> / Nodes</div>
-    <h1>Where the network lives</h1><p id="nodes-lead"></p></div></header>
-
-<div class="wrap">
-  <section class="sec">
-    <div class="card map-lg"><div id="map"></div>
-      <div class="maplegend"><span><i style="width:16px;height:16px"></i>1 node</span><span><i style="width:24px;height:24px"></i>several nodes</span><span>Click a marker to zoom in.</span></div>
-    </div>
-    <div class="credit">Map: Natural Earth 1:50m, 1:10m when zoomed in (public domain) · Equal Earth projection · Locations approximate, city level</div>
+<main class="deck">
+  <section class="atlas">
+    <div class="in atlas-head"><h1 id="nodes-title">Where the network lives</h1><p id="nodes-lead"></p></div>
+    <div id="map"></div>
+    <div class="in"><div class="places" id="places"></div></div>
   </section>
-  <section class="sec" id="n-body"></section>
-  <section class="sec">
-    <details class="more"><summary>How the count works</summary><div class="prose"><p>The publishing node collects every peer address the network has told it about, then opens a TCP connection to each one and performs a BTCX version handshake (network magic <span class="mono">a73c915e</span>, port 8338). A node counts as reachable only if it answers with a valid version message.</p>
-    <p>Nodes behind NAT or a firewall cannot accept incoming connections and are invisible to this scan, so the real number of nodes is higher. Locations come from a public IP geolocation service and are rounded to city level; IP addresses never leave the publishing machine.</p>
-    <p>Run it yourself with <span class="mono">nodes.py</span> from the <a href="https://github.com/Avivv7/btcx-analytics">repository</a>.</p></div></details>
+  <section class="slide on" id="versions">
+    <div class="say"><h2>What they run</h2><p id="versions-lead"></p></div>
+    <div class="show"><div class="runs" id="runs"></div></div>
   </section>
-</div>
+</main>
 
 <footer>
   <div class="in"><a class="brand" href="index.html"><img src="logo-dark.svg" alt="" width="38" height="38"><span><b>BTCX</b> Analytics</span></a></div>
