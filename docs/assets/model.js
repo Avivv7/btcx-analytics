@@ -32,7 +32,7 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
       const draw = () => { x.clearRect(0, 0, w, h); paint(x, w, h); t.needsUpdate = true; };
       draw(); redraw.push(draw); return t;
     }
-    const font = (size, weight = 400) => `${weight} ${size}px Geist, Arial, sans-serif`;
+    const font = (size, weight = 400) => `${weight} ${size}px "Geist Mono", Menlo, monospace`;
     if (document.fonts) Promise.all([document.fonts.load(font(40)), document.fonts.load(font(40, 500))]).then(() => { redraw.forEach((d) => d()); resize(); });
 
     // names beside the model are ordinary page text; what a slab stands for is engraved into its front, see note
@@ -45,8 +45,8 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
     function note(slab, words) {
       const { width: w, height: h, depth: d } = slab.geometry.parameters.box, c = slab.material.color, onLight = c.r + c.g + c.b > 0.4;
       const map = picture(w, h, (x) => {
-        x.textAlign = "center"; x.textBaseline = "middle"; x.font = font((small ? 0.235 : 0.2) * (h > 0.6 ? 1.35 : 1), onLight ? 500 : 400); if ("letterSpacing" in x) x.letterSpacing = "0.003px";
-        x.fillStyle = onLight ? "#1d1a17" : "#f1f1ef"; x.fillText(words, w / 2, h * 0.53);
+        x.textAlign = "center"; x.textBaseline = "middle"; x.font = font((small ? 0.18 : 0.15) * (h > 0.6 ? 1.35 : 1), onLight ? 500 : 400); if ("letterSpacing" in x) x.letterSpacing = "0.012px";
+        x.fillStyle = onLight ? "#1d1a17" : "#f1f1ef"; x.fillText(words.toUpperCase(), w / 2, h * 0.53);
       });
       const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: true })); face.position.z = d / 2 + 0.002; slab.add(face);
     }
