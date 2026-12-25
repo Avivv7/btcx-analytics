@@ -8,9 +8,8 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
-<script>setTimeout(() => { const d = document.getElementById("drive3d"); if (d && !d.classList.contains("ready")) d.classList.add("fallback"); }, 6000);</script>
 </head>
-<body>
+<body class="home">
 <div class="notice"><div class="in"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span></div></div>
 <nav class="nav"><div class="in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
@@ -24,53 +23,72 @@
   </ul>
 </div></nav>
 
-<header class="mainhero" id="top">
-  <h1>Bitcoin's rules. Hard drives instead of power plants.</h1>
-  <p>Built on more than a decade of proof-of-space research and on the lessons of Burstcoin and Chia.</p>
-  <div class="cta"><a class="pill" href="facts.html">Get the facts</a><a class="ghost" href="network.html">See the live network</a></div>
-</header>
-<div class="ridge" id="ridge"></div>
-<div class="overview">
-    <p class="cap" id="ridge-cap"></p>
-    <h2>Get a quick overview of:</h2>
-    <div class="cards">
-      <a class="maincard" href="facts.html"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M10 4h20l7 7v31H10zM30 4v7h7M16 19h14M16 26h14M16 33h8"/></svg><b>Facts</b><span id="card-facts">BTCX in four points</span></a>
-      <a class="maincard" href="nodes.html"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19"/><path d="M4 23h38M23 4c-7 6-9 12-9 19s2 13 9 19c7-6 9-12 9-19s-2-13-9-19M7 13h32M7 33h32"/></svg><b>Nodes</b><span id="card-nodes">World map</span></a>
-      <a class="maincard" href="network.html"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42h38M8 42V28h7v14M20 42V8h7v34M32 42V19h7v23"/></svg><b>Network</b><span id="card-network">Capacity, signers, coins</span></a>
-      <a class="maincard" href="research.html"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 11C18 7 11 6 4 7v30c7-1 14 0 19 4 5-4 12-5 19-4V7c-7-1-14 0-19 4zM23 11v30"/></svg><b>Research</b><span id="card-research">From paper to network</span></a>
+<section class="story" id="story" aria-label="A hard drive, taken apart">
+  <div class="stage">
+    <div id="drive3d" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="step on">
+        <h1>Bitcoin's rules. Hard drives instead of power plants.</h1>
+        <p>BTCX is Bitcoin Core with one change: blocks are won with stored data, not burned electricity.</p>
+        <div class="cta"><a class="pill" href="facts.html">Get the facts</a><a class="ghost" href="network.html">See the live network</a></div>
+        <p class="hint">Scroll to take it apart</p>
+      </div>
+      <div class="step">
+        <h2>Any drive will do</h2>
+        <p>An old disk, a laptop, even an Android phone. If it has free space, it can mine.</p>
+        <a class="next" href="facts.html#mining">Who can mine</a>
+      </div>
+      <div class="step">
+        <h2>It reads. It doesn't burn.</h2>
+        <b class="fig" id="s-power"></b>
+        <p id="s-power-text">A disk sips a few watts while it waits for its turn.</p>
+        <a class="next" href="facts.html#energy">How much energy</a>
+      </div>
+      <div class="step">
+        <h2>Space wins the blocks</h2>
+        <b class="fig" id="s-cap"></b>
+        <p>of storage compete for a new block about every two minutes. More space means more chances.</p>
+        <a class="next" href="network.html#network">Network capacity</a>
+      </div>
+      <div class="step">
+        <h2>Bitcoin's code underneath</h2>
+        <b class="fig">21 million</b>
+        <p>coins at most, and a halving about every four years. Just like Bitcoin.</p>
+        <a class="next" href="facts.html#compare">Compare the two</a>
+      </div>
+      <div class="step">
+        <h2>Every coin was mined</h2>
+        <b class="fig" id="s-coins"></b>
+        <p>BTCX so far. No premine, no ICO, no dev tax.</p>
+        <a class="next" href="facts.html#launch">Fair launch</a>
+      </div>
     </div>
-  <a class="down" href="#what" aria-label="Continue"><svg viewBox="0 0 20 20"><path d="M10 1v17M4 12l6 6 6-6"/></svg></a>
-</div>
+    <nav class="dots" id="dots" aria-label="Steps"></nav>
+  </div>
+</section>
 
 <div class="wrap">
-  <section class="sec about" id="what">
-    <div>
-      <h2>What is BTCX?</h2>
-      <p class="lead">BTCX is Bitcoin Core with one change: blocks are won with stored data, not burned electricity.</p>
-      <ul class="mainlist">
-        <li><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><path d="M12 9h5a3 3 0 0 1 0 6h-5zM12 15h6a3 3 0 0 1 0 6h-6zM14 7v2M14 21v2"/></svg>Same 21 million cap</li>
-        <li><svg viewBox="0 0 30 30"><path d="M3 5v20h24M7 9h5v5h6v5h6v3"/></svg>Same four-year halving rhythm</li>
-        <li><svg viewBox="0 0 30 30"><rect x="4" y="3" width="22" height="24"/><circle cx="15" cy="12" r="6"/><path d="M15 12l5 9M8 23h4"/></svg>Open to anyone with free storage</li>
-      </ul>
+  <section class="sec" id="explore">
+    <h2>Where do you want to go?</h2>
+    <div class="ways">
+      <a href="facts.html"><b>Facts</b><span>BTCX in five points</span></a>
+      <a href="nodes.html"><b>Nodes</b><span id="card-nodes">World map</span></a>
+      <a href="network.html"><b>Network</b><span id="card-network">Capacity, signers, coins</span></a>
+      <a href="research.html"><b>Research</b><span>From paper to network</span></a>
     </div>
-    <figure>
-      <div id="drive3d" role="button" tabindex="0" aria-pressed="false" aria-label="3D model of a hard drive. Hover, tap or press Enter to take it apart.">
-        <img class="drive-fallback" src="logo.svg" alt="">
-      </div>
-      <figcaption id="sticker"></figcaption>
-    </figure>
   </section>
 
   <section class="sec" id="now">
-    <h2 class="center">The network right now</h2>
-    <div class="tiles" id="live"></div>
-    <p class="center after" id="now-text"></p>
+    <h2>The network right now</h2>
+    <p class="lead" id="now-text"></p>
+    <div class="stack" id="stack"></div>
+    <p class="cap" id="stack-cap"></p>
+    <div class="figs" id="live"></div>
   </section>
 </div>
 
 <footer>
-  <svg class="web" viewBox="0 0 1230 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 95L130 18L235 145M130 18L455 60L0 0M455 60L700 96L1065 88L1230 40M1065 88L1010 0M1065 88L1120 0L1230 90"/><circle class="o" cx="130" cy="18" r="13"/><circle class="o" cx="235" cy="145" r="13"/><circle cx="455" cy="60" r="13"/><circle class="o" cx="700" cy="96" r="13"/><circle cx="1065" cy="88" r="13"/></svg>
-  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <div class="in"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a></div>
   <div class="in cols">
     <div class="method"><h4>Method and caveats:</h4>
       <p>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>. Research figures link to their <a href="research.html#sources">sources</a>.</p>
@@ -84,18 +102,18 @@
 </footer>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
+<script src="research.js"></script>
 <script src="assets/core.js"></script>
 <script src="assets/home.js"></script>
 <script type="module">
-// Exploding 3D hard drive for the hero. three.js r160, no external models.
+// 3D hard drive that comes apart while the page scrolls. three.js r160, no external models.
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const mount = document.getElementById("drive3d");
+const mount = document.getElementById("drive3d"), story = document.getElementById("story");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function fail() { mount.classList.add("fallback"); }
+function fail() { mount.remove(); story.classList.add("flat"); } // without WebGL the steps become a plain list
 
 try { init(); } catch (e) { console.error(e); fail(); }
 
@@ -113,27 +131,20 @@ function init() {
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 60);
-  camera.position.set(7.0, 7.2, 9.6);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = 0.9;
-  controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.35;
-
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(4, 10, 5); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 22 });
   scene.add(key, new THREE.AmbientLight(0xffffff, 0.25));
 
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(5, 64), new THREE.ShadowMaterial({ opacity: 0.14 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(5, 64), new THREE.ShadowMaterial({ opacity: 0.4 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   // ---- materials
   const ORANGE = 0xff8a0a, AMBER = 0xffc15a, SLATE = 0x3a4052;
   const mat = (color, roughness, metalness) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const M = {
-    orange: mat(ORANGE, 0.55, 0.05), floor: mat(0x2b303d, 0.85, 0.1), platter: mat(0xe9e9ee, 0.14, 1), steel: mat(0xbfc2c7, 0.32, 1),
-    dark: mat(0x4a4f5e, 0.4, 0.8), pcb: mat(0x1f4a38, 0.6, 0.1), chip: mat(0x13161f, 0.5, 0.2), gold: mat(0xd9a441, 0.3, 1),
+    orange: mat(ORANGE, 0.55, 0.05), floor: mat(0x3a4052, 0.85, 0.1), platter: mat(0xe9e9ee, 0.14, 1), steel: mat(0xb4b8bf, 0.48, 1),
+    dark: mat(0x7b8294, 0.4, 0.8), pcb: mat(0x2f7355, 0.6, 0.1), chip: mat(0x13161f, 0.5, 0.2), gold: mat(0xd9a441, 0.3, 1),
   };
 
   // ---- geometry. Footprint W x D (x, z); every part has its own height range, so nothing intersects when closed.
@@ -156,22 +167,28 @@ function init() {
   function box(w, y0, h, d, m) { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, y0 + h / 2, 0); return solid(g, m); }
   const at = (o, x, z) => { o.position.x = x; o.position.z = z; return o; };
 
+  const ease = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+  const straight = (t) => [ease(t), ease(t), ease(t)];
+  const upThenOut = (t) => { const s = ease((t - 0.55) / 0.45); return [s, ease((t - 0.25) / 0.5), s]; }; // the arm turns off the platters first
+  const overTheWall = (t) => { const s = ease((t - 0.4) / 0.35); return [s, 3 * ease(t / 0.4) - 2 * ease((t - 0.75) / 0.25), s]; };
+
   const drive = new THREE.Group(); scene.add(drive);
   const parts = [];
-  function part(off, tilt, ...meshes) { const g = new THREE.Group(); g.add(...meshes); drive.add(g); parts.push({ g, off, tilt }); return g; }
+  // step: at which scroll step the part leaves; path: how, if a straight line would cut through its neighbours
+  function part(step, off, tilt, path, ...meshes) { const g = new THREE.Group(); g.add(...meshes); drive.add(g); parts.push({ g, step, off, tilt, path }); return g; }
 
   // case: 0.00 - 0.95
   const wall = rrect(W, D, R); wall.holes.push(rrect(W - 0.26, D - 0.26, R * 0.7));
-  part([0, 0, 0], 0, slab(rrect(W, D, R), 0, 0.12, M.floor), slab(wall, 0.12, 0.83, M.orange));
+  part(0, [0, 0, 0], 0, straight, slab(rrect(W, D, R), 0, 0.12, M.floor), slab(wall, 0.12, 0.83, M.orange));
 
   // platters and hub, on one spindle
   const PZ = -0.5, PR = 1.22;
-  part([0, 0.75, 0], 0, at(cyl(PR, 0.32, 0.05, M.platter, 96), 0, PZ));
-  part([0, 1.45, 0], 0, at(cyl(PR, 0.60, 0.05, M.platter, 96), 0, PZ));
+  part(3, [0, 0.75, 0], 0, straight, at(cyl(PR, 0.32, 0.05, M.platter, 96), 0, PZ));
+  part(3, [0, 1.45, 0], 0, straight, at(cyl(PR, 0.60, 0.05, M.platter, 96), 0, PZ));
   const hub = new THREE.Group(); hub.position.z = PZ;
   hub.add(cyl(0.34, 0.66, 0.1, M.orange), cyl(0.19, 0.76, 0.05, M.dark));
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; hub.add(at(cyl(0.035, 0.76, 0.03, M.steel, 12), Math.cos(a) * 0.265, Math.sin(a) * 0.265)); }
-  part([0, 1.95, 0], 0, hub);
+  part(3, [0, 1.95, 0], 0, straight, hub);
 
   // actuator: two arms, one above each platter, turning on the pivot
   const PIV = [0.8, 1.2], REST = 0.62;
@@ -179,17 +196,17 @@ function init() {
   const blade = at(new THREE.Group(), ...PIV);
   for (const y of [0.42, 0.69]) blade.add(slab(armShape, y, 0.05, M.steel, 0.008), at(box(0.13, y - 0.03, 0.03, 0.16, M.dark), 0, -1.24));
   blade.add(cyl(0.19, 0.2, 0.6, M.dark), cyl(0.1, 0.8, 0.04, M.orange));
-  part([1.0, 1.05, 0.55], 0, blade);
+  part(2, [1.0, 1.05, 0.55], 0, upThenOut, blade);
 
   // voice-coil magnet behind the pivot
   const mag = new THREE.Shape(), MA = -1.13; mag.absarc(0, 0, 0.52, MA - 0.7, MA + 0.7, false); mag.absarc(0, 0, 0.28, MA + 0.7, MA - 0.7, true);
-  part([1.0, 0.35, 0.9], 0, at(slab(mag, 0.14, 0.2, M.dark), ...PIV));
+  part(2, [1.0, 0.35, 0.9], 0, overTheWall, at(slab(mag, 0.14, 0.2, M.dark), ...PIV));
 
   // circuit board: below the case
   const pcb = [slab(rrect(W - 0.2, D - 0.3, 0.1), -0.16, 0.05, M.pcb, 0.008)];
   for (const [x, z, w, d] of [[0.5, -0.6, 0.55, 0.55], [-0.6, 0.3, 0.7, 0.4], [0.7, 0.9, 0.35, 0.35], [-0.5, -1.2, 0.4, 0.3]]) pcb.push(at(box(w, -0.11, 0.06, d, M.chip), x, z));
   pcb.push(at(box(2.0, -0.11, 0.06, 0.14, M.gold), 0, D / 2 - 0.3));
-  part([0, -0.9, 0], 0, ...pcb);
+  part(4, [0, -0.9, 0], 0, straight, ...pcb);
 
   // lid with label: 0.96 - 1.03
   const label = document.createElement("canvas"); label.width = 1024; label.height = 640;
@@ -198,13 +215,9 @@ function init() {
     const c = label.getContext("2d"), F = '"Titillium Web", Arial, sans-serif';
     c.fillStyle = "#fff"; c.fillRect(0, 0, 1024, 640);
     c.fillStyle = "#13161f"; c.fillRect(0, 520, 1024, 120);
-    c.font = "600 230px " + F; c.fillText("BTCX", 60, 270);
-    c.font = "600 92px " + F; c.fillText("Proof of Capacity", 62, 440);
+    c.font = "600 230px " + F; c.fillText("BTCX", 60, 270); c.strokeStyle = "#13161f"; c.lineWidth = 8; c.strokeText("BTCX", 60, 270);
+    c.font = "600 92px " + F; c.fillText("Proof of Capacity", 62, 440); c.lineWidth = 5; c.strokeText("Proof of Capacity", 62, 440);
     c.fillStyle = "#fff"; c.font = "400 50px " + F; c.fillText("Bitcoin-PoCX", 66, 598);
-    c.fillStyle = "#ff8a0a"; c.beginPath(); c.arc(850, 185, 95, 0, 7); c.fill();
-    c.strokeStyle = c.fillStyle = "#fff"; c.lineWidth = 18; c.lineCap = "round";
-    c.beginPath(); c.arc(850, 185, 64, -Math.PI / 2, Math.PI); c.stroke(); c.beginPath(); c.arc(850, 185, 34, -Math.PI / 2, Math.PI / 2); c.stroke();
-    c.beginPath(); c.arc(850, 185, 13, 0, 7); c.fill();
     labelTex.needsUpdate = true;
   }
   drawLabel();
@@ -212,32 +225,38 @@ function init() {
   const sticker = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.44), new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.6 }));
   sticker.rotation.x = -Math.PI / 2; sticker.position.set(0, 1.04, 0.85); sticker.receiveShadow = true;
   const screws = [[-1.3, -1.9], [1.3, -1.9], [-1.3, 1.9], [1.3, 1.9], [-1.3, 0], [1.3, 0]].map(([x, z]) => at(cyl(0.07, 1.03, 0.025, M.dark, 20), x, z));
-  part([0, 2.35, 0], 0.16, slab(rrect(W, D, R), 0.96, 0.07, M.steel), sticker, ...screws);
+  part(1, [0, 2.35, 0], 0.16, straight, slab(rrect(W, D, R), 0.96, 0.07, M.steel), sticker, ...screws);
 
-  // data bits that leave the platters
+  // data bits that leave the lifted platters
   const CY = 1.15, REACH = 3.15; // centre and radius of the open drive; bits stay inside
   const bitGeo = new THREE.BoxGeometry(0.13, 0.13, 0.13), bitMats = [AMBER, ORANGE, SLATE].map((c) => mat(c, 0.5, 0));
   const bits = Array.from({ length: 60 }, (_, i) => {
     const m = solid(bitGeo, bitMats[i % 3]), a = Math.random() * Math.PI * 2, r = 0.45 + Math.random() * 0.7, t = Math.random();
-    const start = new THREE.Vector3(Math.cos(a) * r, 0.72, PZ + Math.sin(a) * r);
+    const start = new THREE.Vector3(Math.cos(a) * r, 2.2, PZ + Math.sin(a) * r);
     const end = new THREE.Vector3(1.35 + t * 1.3 + (Math.random() - 0.5) * 0.6, 1.5 + t * 1.5 + (Math.random() - 0.5) * 0.6, -0.7 - t * 0.7 + (Math.random() - 0.5) * 0.9);
     const c = new THREE.Vector3(0, CY, 0); end.sub(c).clampLength(0, REACH).add(c);
-    drive.add(m); return { m, start, end, delay: Math.random() * 0.45, spin: Math.random() * 5 };
+    m.visible = false; drive.add(m); return { m, start, end, delay: Math.random() * 0.45, spin: Math.random() * 5 };
   });
 
-  // ---- opens while the pointer is over it; tap or Enter toggles
-  let target = 0, e = 0;
-  const open = (v) => { target = v ? 1 : 0; mount.setAttribute("aria-pressed", v ? "true" : "false"); };
-  mount.addEventListener("pointerenter", (ev) => { if (ev.pointerType !== "touch") open(true); });
-  mount.addEventListener("pointerleave", (ev) => { if (ev.pointerType !== "touch") open(false); });
-  let down = null;
-  mount.addEventListener("pointerdown", (ev) => { down = ev.pointerType === "touch" ? [ev.clientX, ev.clientY] : null; }, true);
-  mount.addEventListener("pointerup", (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 8) open(!target); down = null; }, true);
-  mount.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(!target); } });
-  mount.addEventListener("blur", () => { if (!mount.matches(":hover")) open(false); });
+  // ---- "opened" runs from 0 (closed) to 5 (all apart). Scrolling drives it; at the top, hovering the drive opens it too.
+  const LAST = 5;
+  let opened = 0, scrolled = 0, hover = false, yaw = 0, drag = null, visible = true;
+  const ray = new THREE.Raycaster(), reach = new THREE.Sphere(new THREE.Vector3(0, 0.6, 0), 2.3), pointer = new THREE.Vector2();
+  const over = (ev) => {
+    const r = mount.getBoundingClientRect();
+    pointer.set((ev.clientX - r.left) / r.width * 2 - 1, 1 - (ev.clientY - r.top) / r.height * 2);
+    ray.setFromCamera(pointer, camera); return ray.ray.intersectsSphere(reach);
+  };
+  mount.addEventListener("pointermove", (ev) => {
+    if (drag !== null) { yaw += (ev.clientX - drag) * 0.008; drag = ev.clientX; }
+    if (ev.pointerType !== "touch") hover = over(ev);
+  });
+  mount.addEventListener("pointerleave", () => { hover = false; });
+  mount.addEventListener("pointerdown", (ev) => { if (ev.pointerType === "touch") return; drag = ev.clientX; mount.setPointerCapture(ev.pointerId); });
+  for (const n of ["pointerup", "pointercancel"]) mount.addEventListener(n, () => { drag = null; });
+  addEventListener("story", (ev) => { scrolled = ev.detail; });
+  scrolled = window.storyAt || 0;
 
-  const ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
-  let visible = true;
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(mount);
   function resize() {
     const r = mount.getBoundingClientRect(); if (!r.width) return;
@@ -245,25 +264,28 @@ function init() {
   }
   new ResizeObserver(resize).observe(mount); resize();
 
-  const clock = new THREE.Clock(); let swing = 0;
+  const clock = new THREE.Clock(); let time = 0;
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!visible) return;
-    e = reduceMotion ? target : Math.min(1, Math.max(0, e + Math.sign(target - e) * Math.min(Math.abs(target - e), dt / 0.9)));
-    const k = ease(e);
-    for (const p of parts) { p.g.position.set(p.off[0] * k, p.off[1] * k, p.off[2] * k); p.g.rotation.x = p.tilt * k; }
-    if (!reduceMotion) { hub.rotation.y += dt * 2; swing += dt; }
-    blade.rotation.y = REST + Math.sin(swing * 1.4) * 0.13;
+    const target = scrolled < 0.15 && hover ? LAST : scrolled, gap = target - opened;
+    opened = reduceMotion ? target : opened + Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 9)) + 0.0005, Math.abs(gap), dt * 4);
+    if (!reduceMotion) { time += dt; hub.rotation.y += dt * 2; }
+    const at = (step) => Math.min(1, Math.max(0, (opened - step + 0.85) / 0.75)); // a part is out just before its text is centred
+    for (const p of parts) { const t = p.step ? at(p.step) : 0, q = p.path(t); p.g.position.set(p.off[0] * q[0], p.off[1] * q[1], p.off[2] * q[2]); p.g.rotation.x = p.tilt * ease(t); }
+    const arm = at(2), away = ease(arm / 0.25) * (1 - ease((arm - 0.85) / 0.15));
+    blade.rotation.y = mix(REST + Math.sin(time * 1.4) * 0.13, -0.36, away);
+    const k5 = at(5);
     for (const b of bits) {
-      const t = Math.min(1, Math.max(0, (k - b.delay) / (1 - b.delay)));
+      const t = Math.min(1, Math.max(0, (k5 - b.delay) / (1 - b.delay)));
       b.m.visible = t > 0.001; b.m.position.lerpVectors(b.start, b.end, ease(t)); b.m.scale.setScalar(Math.min(1, t / 0.1) || 0.001); b.m.rotation.set(b.spin * t, b.spin * t, 0);
     }
-    // the camera steps back as the drive opens, so no part is ever cut off
-    controls.target.set(0, mix(0.4, CY, k), 0);
-    controls.minDistance = controls.maxDistance = mix(9.8, 13, k);
-    ground.material.opacity = mix(0.14, 0.03, k);
-    ground.position.y = mix(-0.17, -1.12, k);
-    controls.update();
+    // the camera walks around the drive and steps back as it opens, so no part is cut off
+    const wide = ease(opened / 1.2), low = ease((opened - 3) / 1), dist = mix(10.4, 13.2, wide) * Math.max(1, 1.04 / camera.aspect);
+    const az = 0.63 + yaw + opened * 0.16 + Math.sin(time * 0.35) * 0.1, pol = mix(0.95, 1.12, low), cy = mix(0.4, 1.4, wide) - 0.25 * low;
+    camera.position.set(Math.sin(az) * Math.sin(pol) * dist, cy + Math.cos(pol) * dist, Math.cos(az) * Math.sin(pol) * dist);
+    camera.lookAt(0, cy, 0);
+    ground.position.y = mix(-0.17, -1.12, ease(at(4))); ground.material.opacity = mix(0.4, 0.15, wide);
     renderer.render(scene, camera);
   });
   mount.classList.add("ready");
