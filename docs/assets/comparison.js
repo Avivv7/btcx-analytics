@@ -83,11 +83,7 @@
       const t = topics[i], both = t.label.length === 1, y = top + i * (h + gap);
       const g = el("g", { class: "layer", role: "tab", "aria-controls": "panel", "aria-label": `${t.name}: ${both ? `both ${t.label[0]}` : `Bitcoin ${t.label[0]}, BTCX ${t.label[1]}`}`, style: `--d:${(topics.length - 1 - i) * 70}ms;--px:${-pull * 0.8}px;--py:${pull * 0.36}px` }, svg);
       (both ? [[x0, full, "both"]] : [[x0, half, "btc"], [x0 + half + mid, half, "own"]]).forEach(([x, w, c], k) => {
-        const s = el("g", { class: `slab ${c}` }, g);
-        el("path", { d: `M${x} ${y}h${w}v${h}h${-w}z` }, s);
-        el("path", { d: `M${x} ${y}l${dx} ${-dy}h${w}l${-dx} ${dy}z` }, s); el("path", { d: `M${x} ${y}l${dx} ${-dy}h${w}l${-dx} ${dy}z`, class: "lit" }, s);
-        el("path", { d: `M${x + w} ${y}l${dx} ${-dy}v${h}l${-dx} ${dy}z` }, s); el("path", { d: `M${x + w} ${y}l${dx} ${-dy}v${h}l${-dx} ${dy}z`, class: "shade" }, s);
-        el("text", { x: x + w / 2, y: y + h / 2 + 6 }, s).textContent = t.label[k];
+        slab(g, { x, y, w, h, dx, dy, cls: c, text: t.label[k] });
       });
       g.addEventListener("click", () => { pick(i); if (tower.clientWidth < 480) panel.scrollIntoView({ block: "nearest" }); }); // on a phone the answer is below the stack
       g.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); pick((i + d + topics.length) % topics.length, true); });

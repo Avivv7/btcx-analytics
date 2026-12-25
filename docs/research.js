@@ -1,4 +1,4 @@
-/* Research data for comparison.html and research.html.
+/* Research data for comparison.html and history.html.
    Every figure carries a source id; every source has a URL. Edit here, both pages update,
    and the "Download" buttons export exactly these records. Retrieved December 2026. */
 window.RESEARCH = {
@@ -61,7 +61,7 @@ window.RESEARCH = {
     seagate:       { title: "Seagate Exos X18 sustainability report: 0.3 W/TB idle, 0.5 W/TB operating", url: "https://www.seagate.com/esg/planet/product-sustainability/exos-x18-sustainability-report" }
   },
 
-  // every paper on research.html; pdf links go straight to the file
+  // every paper on history.html; pdf links go straight to the file
   papers: [
     { year: 2026, title: "Bitcoin-PoCX: Energy-Efficient Consensus for Bitcoin Core", authors: "PoC Consortium, version 2.1", own: true,
       note: "The BTCX whitepaper: how Bitcoin Core was changed to run on disk space.", pdf: "papers/bitcoin-pocx-whitepaper-2.1.pdf", src: "btcx_paper" },

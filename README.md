@@ -103,7 +103,7 @@ The site has a home page and these areas:
 | How it works | `docs/how.html` | Plotting and finding a block, as a 3D model that follows the scroll |
 | Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions |
 | Network | `docs/network.html` | Capacity, block-signer concentration, rich list (currently not in the menu) |
-| Research | `docs/research.html` | Burstcoin/Signum, Chia, what BTCX changes, all papers as PDF |
+| History | `docs/history.html` | Burstcoin/Signum, Chia, what BTCX changes, all papers as PDF (`research.html` redirects here) |
 | Get BTCX | `docs/get-btcx.html` | Atomic swaps with Satchel as a 3D model, supported coins, why no listing fees, how to verify |
 
 The BTCX whitepaper in `docs/papers/` is a PDF we made from the official Markdown text (MIT licence).

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History: from the first papers to BTCX</title>
+<meta name="description" content="The research behind Bitcoin-PoCX: the 2013 proof-of-space papers, why Burstcoin/Signum and Chia fell short, and what BTCX does differently. All data downloadable.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="home stage-page">
+<nav class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <ul class="links">
+    <li><a data-p="how" href="how.html">How it works</a></li>
+    <li><a data-p="comparison" href="comparison.html">Comparison</a></li>
+    <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
+    <li><a data-p="history" href="history.html">History</a></li>
+    <li><a data-p="get-btcx" href="get-btcx.html">Get BTCX</a></li>
+    <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
+</div></nav>
+
+<main class="deck">
+  <section class="slide on">
+    <div class="say"><h1>Who tried this before</h1><p>Mining with disk space began as a cryptography paper. Two coins built on it, and both lost most of their value. BTCX is the next attempt.</p><div class="cta"><a class="pill" href="#papers">Download the papers</a><a class="ghost" href="papers/bitcoin-pocx-whitepaper-2.1.pdf" download>BTCX whitepaper (PDF)</a></div></div>
+    <div class="show"><div class="tower" id="ages"></div></div>
+  </section>
+
+  <section class="slide" id="burst">
+    <div class="say"><span class="year">2014</span><h2>Burstcoin: right idea, weak base</h2><p>It proved that mining with hard drives works, and it still runs today as Signum. What surrounded the idea held it back.</p></div>
+    <div class="show"><ol class="why" id="burst-why"></ol></div>
+  </section>
+
+  <section class="slide" id="chia">
+    <div class="say"><span class="year">2021</span><h2>Chia: big launch, long fall</h2><p>Chia had a famous inventor and millions from investors. What came with it worked against fair mining.</p></div>
+    <div class="show"><ol class="why" id="chia-why"></ol></div>
+  </section>
+
+  <section class="slide" id="peak">
+    <div class="say"><h2>What is left of the peak</h2><p>One block is one percent of the best day. BTCX is young, and its capacity has fallen from its first peak too.</p><p class="source">Source: <a href="https://chia.foxypool.io/">Chia capacity, Foxy-Pool, Nov 2026</a></p></div>
+    <div class="show"><div class="left" id="v-left"></div></div>
+  </section>
+
+  <section class="slide" id="btcx">
+    <div class="say"><span class="year">2026</span><h2>What BTCX does differently</h2><p>The developers name an answer to each of these problems. Whether they hold up, only time can show.</p><p class="source">Source: <a href="https://bitcointalk.org/index.php?topic=5580168.0">BTCX announcement</a></p></div>
+    <div class="show"><dl class="answers"><div><dt>Weak code</dt><dd>Built on Bitcoin Core</dd></div><div><dt>Coins held by a company</dt><dd>No premine, no ICO, no dev tax</dd></div><div><dt>Shortcuts around disk space</dt><dd>A plot format hardened against them</dd></div><div><dt>Worn out SSDs</dt><dd>Plotting works without an SSD</dd></div></dl></div>
+  </section>
+
+  <section class="library" id="papers">
+    <h2>All papers as PDF</h2>
+    <ol id="paper-list"></ol>
+    <p class="source" id="sources">All figures and sources of this site as files: <a href="data/sources.csv" download>sources (CSV)</a>, <a href="data/research.json" download>research data (JSON)</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="in"><a class="brand" href="index.html"><img src="logo-dark.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a></div>
+  <div class="in cols">
+    <div><h4>BTCX:</h4><ul><li><a href="how.html">How it works</a></li><li><a href="comparison.html">Comparison</a></li><li><a href="comparison.html#energy">Energy</a></li><li><a href="comparison.html#mining">Who can mine</a></li><li><a href="comparison.html#launch">Fair launch</a></li><li><a href="nodes.html">Node map</a></li></ul></div>
+    <div><h4>History:</h4><ul><li><a href="history.html#papers">The papers</a></li><li><a href="history.html#burst">Burstcoin / Signum</a></li><li><a href="history.html#chia">Chia</a></li><li><a href="history.html#sources">Data and sources</a></li><li><a href="papers/bitcoin-pocx-whitepaper-2.1.pdf">BTCX whitepaper (PDF)</a></li></ul></div>
+    <div><h4>Get BTCX:</h4><ul><li><a href="get-btcx.html">Swap for BTCX</a></li><li><a href="get-btcx.html#coins">What you can swap</a></li><li><a href="get-btcx.html#exchanges">Why no listing fees</a></li><li><a href="get-btcx.html#verify">Check Satchel yourself</a></li></ul></div>
+  </div>
+  <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script>
+<script src="research.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/history.js"></script>
+</body>
+</html>
