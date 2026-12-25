@@ -129,5 +129,5 @@ Issues and pull requests welcome: more metrics, Tor support for `nodes.py`, char
 
 MIT, see [LICENSE](LICENSE).
 
-The layout is modelled on [bitcoin.org](https://bitcoin.org); this project is not affiliated with it.
+Typography and clarity take cues from [bitcoin.org](https://bitcoin.org); this project is not affiliated with it.
 Titillium Web is bundled under the SIL Open Font License (`docs/assets/fonts/OFL.txt`).
