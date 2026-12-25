@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network - BTCX Analytics</title>
+<meta name="description" content="Independent, reproducible metrics for the Bitcoin-PoCX (BTCX) network: capacity, block signers and coin distribution.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/titillium-web-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="notice"><div class="container"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span><span data-stamp></span></div></div>
+<header class="head"><div class="container">
+  <a class="logo" href="index.html"><img src="logo.svg" alt="">BTCX Analytics</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <ul class="menu">
+    <li><a href="nodes.html">Nodes</a></li>
+    <li class="sub"><a href="network.html" aria-current="page">Network</a>
+      <ul><li><a href="network.html#capacity">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></li>
+    <li><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
+</div></header>
+
+<main>
+<div class="hero"><div class="container">
+  <p class="crumbs" style="margin-top:0"><a href="index.html">Home</a> &nbsp;/&nbsp; Network</p>
+  <h1>Capacity, signers and coins</h1>
+  <p>How much storage secures BTCX, who signs the blocks and where the coins sit.</p>
+</div></div>
+<nav class="startbar" aria-label="On this page"><div><a href="#capacity">Capacity</a><a href="#signers">Block signers</a><a href="#coins">Coin distribution</a></div></nav>
+<section class="section" id="capacity"><div class="container">
+  <h2 class="section-title">Capacity came, capacity went</h2>
+  <p class="lead">Two-week windows since genesis. Capacity is estimated from the median base target; signers are the addresses that signed blocks (a pool's forging address, or a solo miner).</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Estimated network capacity</h3>
+      <p class="desc">PiB, median per window</p>
+      <div class="chart" id="c-capacity"></div>
+      <details><summary>Show table</summary><div class="scroll" id="t-capacity"></div></details>
+    </div>
+    <div class="card">
+      <h3>Block-signer concentration</h3>
+      <p class="desc">Share of blocks signed by the largest one and two signers</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Largest signer</span><span><i style="background:var(--series-2)"></i>Top two combined</span><span><i class="dash"></i>50 % majority</span></div>
+      <div class="chart" id="c-conc"></div>
+      <details><summary>Show table</summary><div class="scroll" id="t-conc"></div></details>
+    </div>
+    <div class="card">
+      <h3>Distinct block signers</h3>
+      <p class="desc">Different addresses that signed at least one block in the window</p>
+      <div class="chart" id="c-signers"></div>
+      <details><summary>Show table</summary><div class="scroll" id="t-signers"></div></details>
+    </div>
+    <div class="card">
+      <h3>Real transactions per day</h3>
+      <p class="desc">Non-coinbase transactions, average per window</p>
+      <div class="chart" id="c-tx"></div>
+      <details><summary>Show table</summary><div class="scroll" id="t-tx"></div></details>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="signers"><div class="container">
+  <h2 class="section-title">Who signs the blocks</h2>
+  <p class="lead" id="signers-lead"></p>
+  <div class="card"><div id="b-signers"></div>
+    <details><summary>Show table</summary><div class="scroll" id="t-sig"></div></details></div>
+</div></section>
+<section class="section" id="coins"><div class="container">
+  <h2 class="section-title">Where the coins sit</h2>
+  <p class="lead">Balances per address from the node's UTXO set. One entity can control many addresses, and one address can belong to a pool or service.</p>
+  <div id="rich"></div>
+</div></section>
+<section class="section"><div class="container">
+  <h2 class="section-title">Method and caveats</h2>
+  <ul class="method">
+    <li>All figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>.</li>
+    <li>Capacity is an estimate (~1 TiB at the genesis base target). Signers are not owners: with forging assignments, a pool signs blocks for plots it does not own.</li>
+    <li>"Mined" is the share of an address's current balance that comes from unspent block rewards.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="footer">
+  <svg class="web" viewBox="0 0 1230 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 95L130 18L235 145M130 18L455 60L0 0M455 60L700 96L1065 88L1230 40M1065 88L1010 0M1065 88L1120 0L1230 90"/><circle class="o" cx="130" cy="18" r="13"/><circle class="o" cx="235" cy="145" r="13"/><circle cx="455" cy="60" r="13"/><circle class="o" cx="700" cy="96" r="13"/><circle cx="1065" cy="88" r="13"/></svg>
+  <div class="container">
+    <a class="logo" href="index.html"><img src="logo.svg" alt="">BTCX Analytics</a>
+    <div class="footer-row">
+      <div class="about"><h3>About:</h3>
+        <p>Community tool for the Bitcoin-PoCX network. Every figure can be recalculated with your own node.</p>
+        <p>Not financial advice.</p></div>
+      <div><h3>Nodes:</h3><ul><li><a href="nodes.html">World map</a></li><li><a href="nodes.html#breakdown">Countries and versions</a></li></ul></div>
+      <div><h3>Network:</h3><ul><li><a href="network.html#capacity">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></div>
+      <div><h3>Verify:</h3><ul><li><a href="https://github.com/Avivv7/btcx-analytics">Source code</a></li><li><a href="https://github.com/Avivv7/btcx-analytics#scripts">How to run the scripts</a></li><li><a href="https://github.com/Avivv7/btcx-analytics/issues">Report an issue</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2026 The btcx-analytics contributors. Released under the <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span data-stamp></span></div></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

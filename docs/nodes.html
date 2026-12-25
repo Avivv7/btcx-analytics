@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodes - BTCX Analytics</title>
+<meta name="description" content="Independent, reproducible metrics for the Bitcoin-PoCX (BTCX) network: world map of reachable nodes by city, country and software version.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/titillium-web-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="notice"><div class="container"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span><span data-stamp></span></div></div>
+<header class="head"><div class="container">
+  <a class="logo" href="index.html"><img src="logo.svg" alt="">BTCX Analytics</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <ul class="menu">
+    <li><a href="nodes.html" aria-current="page">Nodes</a></li>
+    <li class="sub"><a href="network.html">Network</a>
+      <ul><li><a href="network.html#capacity">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></li>
+    <li><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
+</div></header>
+
+<main>
+<div class="hero"><div class="container">
+  <p class="crumbs" style="margin-top:0"><a href="index.html">Home</a> &nbsp;/&nbsp; Nodes</p>
+  <h1>Where the network lives</h1>
+  <p id="nodes-lead"></p>
+</div></div>
+<section class="section"><div class="container">
+  <div id="nodes-body"></div>
+</div></section>
+<section class="section"><div class="container">
+  <h2 class="section-title">How nodes are counted</h2>
+  <ul class="method">
+    <li>Only nodes that accept incoming connections are counted. Each one answered a real BTCX handshake.</li>
+    <li>Locations are approximate, at city level. No IP addresses are published.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="footer">
+  <svg class="web" viewBox="0 0 1230 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 95L130 18L235 145M130 18L455 60L0 0M455 60L700 96L1065 88L1230 40M1065 88L1010 0M1065 88L1120 0L1230 90"/><circle class="o" cx="130" cy="18" r="13"/><circle class="o" cx="235" cy="145" r="13"/><circle cx="455" cy="60" r="13"/><circle class="o" cx="700" cy="96" r="13"/><circle cx="1065" cy="88" r="13"/></svg>
+  <div class="container">
+    <a class="logo" href="index.html"><img src="logo.svg" alt="">BTCX Analytics</a>
+    <div class="footer-row">
+      <div class="about"><h3>About:</h3>
+        <p>Community tool for the Bitcoin-PoCX network. Every figure can be recalculated with your own node.</p>
+        <p>Not financial advice.</p></div>
+      <div><h3>Nodes:</h3><ul><li><a href="nodes.html">World map</a></li><li><a href="nodes.html#breakdown">Countries and versions</a></li></ul></div>
+      <div><h3>Network:</h3><ul><li><a href="network.html#capacity">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></div>
+      <div><h3>Verify:</h3><ul><li><a href="https://github.com/Avivv7/btcx-analytics">Source code</a></li><li><a href="https://github.com/Avivv7/btcx-analytics#scripts">How to run the scripts</a></li><li><a href="https://github.com/Avivv7/btcx-analytics/issues">Report an issue</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2026 The btcx-analytics contributors. Released under the <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span data-stamp></span></div></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="world.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

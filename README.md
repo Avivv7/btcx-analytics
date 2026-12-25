@@ -94,6 +94,9 @@ is then served at `https://<user>.github.io/btcx-analytics/`. Re-run and commit 
 whenever you want to refresh it. The export contains no IP addresses (nodes are aggregated by
 city, country and version).
 
+The site has no build step: `index.html`, `nodes.html` and `network.html` share `style.css` and
+`site.js`; `world.js` is the map and `drive3d.js` the 3D drive on the home page (three.js from a CDN).
+
 ## Caveats
 
 - **Addresses are not people.** One entity can use many addresses; one address can belong to a
@@ -110,3 +113,7 @@ Issues and pull requests welcome: more metrics, Tor support for `nodes.py`, char
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The layout is modelled on [bitcoin.org](https://bitcoin.org); this project is not affiliated with it.
+Titillium Web is bundled under the SIL Open Font License (`docs/fonts/OFL.txt`), map data is from
+Natural Earth (public domain).
