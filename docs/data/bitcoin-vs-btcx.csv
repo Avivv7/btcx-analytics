@@ -1,0 +1,14 @@
+topic,bitcoin,btcx,same,source
+Code base,Bitcoin Core,Bitcoin Core with a PoCX consensus module,true,https://bitcointalk.org/index.php?topic=5580168.0
+Maximum supply,21 million,≈ 21 million,true,https://bitcointalk.org/index.php?topic=5580168.0
+Halving,"every ~4 years (210,000 blocks)","every ~4 years (1,050,000 blocks)",true,https://bitcointalk.org/index.php?topic=5580168.0
+Launch,no premine,"no premine, no ICO, no dev tax; issued coins = blocks × 10",true,https://bitcointalk.org/index.php?topic=5580168.0
+Licence,MIT,MIT,true,https://bitcointalk.org/index.php?topic=5580168.0
+Consensus,Proof of work (SHA-256),Proof of capacity: precomputed plots on disk,false,https://bitcointalk.org/index.php?topic=5580168.0
+Mining hardware,ASICs,"Any storage: hard drives, SSDs, even Android phones",false,https://bitcointalk.org/index.php?topic=5580168.0
+Block time,10 minutes,2 minutes,false,https://bitcointalk.org/index.php?topic=5580168.0
+Block reward at launch,50 BTC,10 BTCX,false,https://bitcointalk.org/index.php?topic=5580168.0
+Difficulty adjustment,"every 2,016 blocks","every block (24-block window, ±20 %)",false,https://bitcointalk.org/index.php?topic=5580168.0
+Block-time stability,exponential waiting times,"'Time bending' trims extreme waits, 120 s average",false,https://bitcointalk.org/index.php?topic=5580168.0
+Pools,"off-chain, custodial payouts","in consensus: forging assignments, non-custodial, revocable",false,https://bitcointalk.org/index.php?topic=5580168.0
+Hardening over time,—,Plot work scales up (X1 → X2 …) without hard forks,false,https://bitcointalk.org/index.php?topic=5580168.0

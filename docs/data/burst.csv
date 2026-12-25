@@ -1,0 +1,8 @@
+metric,value,source
+Launch,August 2014,https://docs.signum.network/ecosystem/why-poc-is-great
+Code base,"NXT (Java), proof of stake replaced by proof of capacity",https://github.com/fuseburst/burstcoin
+Premine / ICO,None,https://github.com/fuseburst/burstcoin
+Price all-time high,$0.1219 (6 Jan 2018),https://beincrypto.com/price/burst/
+"Market cap, Dec 2026",≈ $1.5 million,https://www.coingecko.com/en/coins/signa
+Consensus since Apr 2021,PoC+ (capacity × staked commitment),https://coindar.org/hi/url/53033
+Capacity without stake,1/8 of physical capacity,https://wiki.signum.network/signum-mining/index.htm

@@ -1,0 +1,43 @@
+n,id,title,url
+1,dfkp_eprint,"Dziembowski, Faust, Kolmogorov, Pietrzak: Proofs of Space (IACR ePrint 2013/796)",https://eprint.iacr.org/2013/796
+2,dfkp_crypto,"Proofs of Space, CRYPTO 2015 version (IACR archive PDF)",https://www.iacr.org/archive/crypto2015/92160192/92160192.pdf
+3,dfkp_doi,"Proofs of Space, LNCS 9216, pp. 585–605 (Springer DOI)",https://doi.org/10.1007/978-3-662-48000-7_29
+4,abfg_eprint,"Ateniese, Bonacina, Faonio, Galesi: Proofs of Space: When Space Is of the Essence (IACR ePrint 2013/805)",https://eprint.iacr.org/2013/805
+5,abfg_doi,"Proofs of Space: When Space Is of the Essence, SCN 2014, pp. 538–557 (Springer DOI)",https://doi.org/10.1007/978-3-319-10879-7_31
+6,spacemint,"Park, Kwon, Fuchsbauer, Gaži, Alwen, Pietrzak: SpaceMint (IACR ePrint 2015/528)",https://eprint.iacr.org/2015/528
+7,hellman,Abusalah et al.: Beyond Hellman's Time-Memory Trade-Offs with Applications to Proofs of Space (IACR ePrint 2017/893),https://eprint.iacr.org/2017/893
+8,wiki_pos,Wikipedia: Proof of space,https://en.wikipedia.org/wiki/Proof_of_space
+9,burst_repo,"Burstcoin reference repository (README: NXT based, no IPO, no premine, 2014 release log)",https://github.com/fuseburst/burstcoin
+10,signum_fair,"Signum docs: running since August 2014, fair launch",https://docs.signum.network/ecosystem/why-poc-is-great
+11,burst_hist,"EverybodyWiki: Burstcoin history (founder, community takeover, 2017 spam attack, PoC Consortium)",https://en.everybodywiki.com/Burstcoin
+12,poc2,PoC2 explained: a needed security upgrade (time-memory trade-off in PoC1 plots),https://hive.blog/crypto/@mirkmarvel/poc2-explained-a-needed-security-upgrade
+13,sip27,"Signum SIP-27: Proof of Commitment (PoC+), motivation incl. plot reuse by copycat coins",https://github.com/signum-network/SIPs/blob/master/SIP/sip-27.md
+14,pocplus_fork,"Signum: PoC+ activated by hard fork at block 875,500 (24 April 2021)",https://coindar.org/hi/url/53033
+15,signum_commit,"Signum wiki: without commitment, effective capacity is cut to 1/8",https://wiki.signum.network/signum-mining/index.htm
+16,signum_read,Signum: a block reads about 0.025 % of the plot files,https://signum.network/pocplus
+17,burst_ath,BeInCrypto: Burst all-time high $0.12194 on 6 Jan 2018,https://beincrypto.com/price/burst/
+18,signa_mcap,CoinGecko: Signum (SIGNA) market cap,https://www.coingecko.com/en/coins/signa
+19,signa_market,CryptoSlate: Signum markets (one spot market listed),https://cryptoslate.com/coins/signum/
+20,chia_y1,Chia Network: Mainnet year one (19 March 2022); drives idle 99.75 % of the time,https://www.chia.net/2022/03/19/chia-mainnet-year-one/
+21,chia_growth,"Chia Network blog: 400,000 nodes at launch; growth rate would have used all storage in 164 days",https://www.chia.net/?p=16345
+22,chia_ath,"MEXC: XCH all-time high $1,934.51 on 3 May 2021",https://www.mexc.com/news/774266
+23,chia_hdd,The Block: hard drive prices up as much as 100 % as Chinese investors flock to Chia,https://www.theblock.co/post/102430/chia-crypto-miner-china-price-hard-drive
+24,chia_warranty,HotHardware: SSD makers void warranties for drives used to plot Chia,https://amp.hothardware.com/news/chia-crypto-mining-1-exabyte-ssd-sales-oems-void-warranties
+25,backblaze,"Backblaze interview with Chia: about 44,000 SSDs worn out at 32 EB netspace",https://www.backblaze.com/blog/next-steps-for-chia-in-their-own-words/
+26,chia_faq,Chia FAQ: 21 million XCH Strategic Reserve created at mainnet launch,https://www.chia.net/faq
+27,chia_supply,"CoinMarketCap: XCH supply 32,999,582 on 15 June 2025",https://coinmarketcap.com/currencies/chia-network
+28,chia_vc,Wikiwand: Chia Network raised $61 million at a $500 million valuation (2021),https://www.wikiwand.com/en/Chia_(cryptocurrency)
+29,chia_ipo,CryptoSlate: Chia Network submits draft S-1 for an IPO (14 April 2023),https://cryptoslate.com/xch-jumps-8-as-chia-network-submits-proposed-ipo-registration-to-sec/
+30,chia_compress,Chia Network: GPU farming of compressed plots needs significantly more ongoing energy,https://chia.net/approach
+31,chia_peak,"Netspace peaked at about 35 EiB in October 2021 (XCHscan chart, quoted)",https://forum.autonomi.community/t/market-research-on-market-size-and-growth/25885?page=24
+32,chia_now,Foxy-Pool: Chia netspace 3.49 EiB (6 Nov 2026),https://chia.foxypool.io/
+33,chia_now2,"SpaceFarmers: Chia netspace 3.38 EiB, XCH $1.42",https://v2.spacefarmers.io/chia
+34,chia_pos2,XCH.today: the new Proof of Space 2.0 format has been in development for almost two years,https://xch.today/2026/02/09/top-10-chia-predictions-for-2026/
+35,btcx_ann,"Bitcoin-PoCX announcement on Bitcointalk (specs, fair launch, features)",https://bitcointalk.org/index.php?topic=5580168.0
+36,btcx_docs,Bitcoin-PoCX documentation,https://poc-consortium.github.io/bitcoin-pocx-docs/
+37,phoenix_android,Phoenix PoCX wallet v2.0.0-rc7: Android mining and plotting,https://newreleases.io/project/github/PoC-Consortium/phoenix-pocx/release/v2.0.0-rc7
+38,phoenix_rel,Phoenix PoCX releases (GitHub),https://github.com/PoC-Consortium/phoenix-pocx/releases
+39,own_node,This project: figures read from a Bitcoin-PoCX full node (scripts on GitHub),https://github.com/Avivv7/btcx-analytics
+40,btc_energy,"Cambridge (preliminary): Bitcoin mining at about 190 TWh annualised, December 2025",https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif
+41,btc_energy_ccaf,Cambridge Judge Business School: Bitcoin at 138 TWh per year (2025 report),https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/
+42,seagate,"Seagate Exos X18 sustainability report: 0.3 W/TB idle, 0.5 W/TB operating",https://www.seagate.com/esg/planet/product-sustainability/exos-x18-sustainability-report

@@ -1,0 +1,11 @@
+# Generated data - may be large or contain IP addresses
+utxo.dat
+*.db
+btcx_history.csv
+btcx_nodes.json
+btcx_nodes.html
+utxo_to_sqlite.py
+
+__pycache__/
+*.pyc
+.DS_Store

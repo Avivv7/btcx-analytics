@@ -81,7 +81,7 @@ Checks every address your node knows with a real BTCX handshake and writes `btcx
 (plain HTTP). `btcx_nodes.json` contains IP addresses: share the map and summary, not the raw
 file. Only nodes accepting incoming connections are visible, so the count is a lower bound.
 
-### 5. Public dashboard (`publish.py` + `docs/`)
+### 5. Public website (`publish.py` + `docs/`)
 
 ```bash
 python3 publish.py --db btcx_utxo.db       # add --no-nodes or --no-geo if you like
@@ -89,13 +89,27 @@ open docs/index.html                       # local preview
 ```
 
 `publish.py` runs all analyses and writes `docs/data.js`. Commit `docs/` and enable GitHub
-Pages once (Settings -> Pages -> Deploy from a branch -> `main`, folder `/docs`); the dashboard
+Pages once (Settings -> Pages -> Deploy from a branch -> `main`, folder `/docs`); the site
 is then served at `https://<user>.github.io/btcx-analytics/`. Re-run and commit `data.js`
 whenever you want to refresh it. The export contains no IP addresses (nodes are aggregated by
 city, country and version).
 
-The site has no build step: `index.html`, `nodes.html` and `network.html` share `style.css` and
-`site.js`; `world.js` is the map and `drive3d.js` the 3D drive on the home page (three.js from a CDN).
+The site has four pages:
+
+| Page | File | Content |
+|---|---|---|
+| Facts | `docs/index.html` | Bitcoin vs BTCX, energy estimate, who can mine, short history |
+| Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions, all locations |
+| Network | `docs/network.html` | Capacity, block-signer concentration, rich list |
+| Research | `docs/research.html` | Proof-of-space papers, Burstcoin/Signum, Chia, what BTCX changes, all sources |
+
+Research figures live in **`docs/research.js`** (one file, every figure with a source URL).
+`node tools/export_research.js` writes static copies to `docs/data/` (JSON and CSV). Every
+table on the site also has CSV/JSON download buttons.
+
+The map uses Natural Earth borders (public domain) via the `world-atlas` npm package:
+`node tools/build_world.js docs` rebuilds `docs/world.js` (1:50m) and `docs/world10.js`
+(1:10m, loaded only when zooming in). Needs `npm install world-atlas topojson-client`.
 
 ## Caveats
 
@@ -113,7 +127,3 @@ Issues and pull requests welcome: more metrics, Tor support for `nodes.py`, char
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
-The layout is modelled on [bitcoin.org](https://bitcoin.org); this project is not affiliated with it.
-Titillium Web is bundled under the SIL Open Font License (`docs/fonts/OFL.txt`), map data is from
-Natural Earth (public domain).

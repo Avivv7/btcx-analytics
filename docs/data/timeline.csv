@@ -1,0 +1,17 @@
+date,project,event,detail,sources
+2013,paper,Proofs of Space papers,Dziembowski et al. and Ateniese et al. publish the concept independently (IACR ePrint).,https://eprint.iacr.org/2013/796 https://eprint.iacr.org/2013/805
+Aug 2014,burst,Burstcoin launches,"First proof-of-capacity coin, announced on Bitcointalk by an anonymous developer. NXT code base, no premine, no ICO.",https://github.com/fuseburst/burstcoin https://docs.signum.network/ecosystem/why-poc-is-great https://en.wikipedia.org/wiki/Proof_of_space
+2015,paper,SpaceMint,Academic design of a currency on proofs of space.,https://eprint.iacr.org/2015/528
+Jan 2016,burst,Community takes over,The original developer disappeared about a year after launch.,https://en.everybodywiki.com/Burstcoin
+Jul 2017,burst,Spam attack splits the network,Wallets crashed and the chain forked for several days.,https://en.everybodywiki.com/Burstcoin
+Aug 2017,burst,PoC Consortium forms,Becomes the designated maintainer of the reference software.,https://en.everybodywiki.com/Burstcoin
+Jan 2018,burst,Price peak,BURST tops out at $0.1219.,https://beincrypto.com/price/burst/
+2018–19,burst,PoC2 plot format,Fixes a time-memory trade-off in the original plots; existing plots must be converted.,https://hive.blog/crypto/@mirkmarvel/poc2-explained-a-needed-security-upgrade
+Mar 2021,chia,Chia mainnet,"Proof of space and time by BitTorrent's inventor Bram Cohen, VC-funded company.",https://www.chia.net/2022/03/19/chia-mainnet-year-one/ https://www.wikiwand.com/en/Chia_(cryptocurrency)
+Apr 2021,burst,Signum and PoC+,"Rebrand; consensus adds staking (commitment) on top of capacity, partly because plots could be reused by copycat coins.",https://coindar.org/hi/url/53033 https://github.com/signum-network/SIPs/blob/master/SIP/sip-27.md
+May 2021,chia,XCH trading starts at the top,"All-time high $1,934.51 on the first trading day; hard-drive prices jump.",https://www.mexc.com/news/774266 https://www.theblock.co/post/102430/chia-crypto-miner-china-price-hard-drive
+Oct 2021,chia,Netspace peak,About 35 EiB of plotted storage.,https://forum.autonomi.community/t/market-research-on-market-size-and-growth/25885?page=24
+2023–24,chia,Compression race,Compressed plots and GPU farming arrive; more energy per unit of disk.,https://chia.net/approach
+Apr 2026,btcx,Bitcoin-PoCX announced,"Bitcoin Core with a PoC consensus module, by the PoC Consortium.",https://bitcointalk.org/index.php?topic=5580168.0
+3 May 2026,btcx,BTCX mainnet genesis,"Fair launch: no premine, no ICO, no dev tax.",https://bitcointalk.org/index.php?topic=5580168.0
+Nov 2026,chia,Chia at about 3.4 EiB,Roughly a tenth of the peak.,https://chia.foxypool.io/ https://v2.spacefarmers.io/chia
