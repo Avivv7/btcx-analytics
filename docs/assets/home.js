@@ -9,7 +9,7 @@ function drawStack() {
   H.forEach((r, i) => {
     const g = el("g", { class: i === n - 1 ? "col now" : "col" }, svg), k = Math.max(1, Math.round(pib(r) / PER));
     for (let j = 0; j < k; j++) el("rect", { x: i * col + gap / 2, y: ht - (j + 1) * (h + 3), width: w, height: h, rx: 1.5 }, g);
-    if (r === peak || r === last) el("text", { x: Math.min(W - 2, i * col + col / 2 + (r === last ? w / 2 : 0)), y: ht - k * (h + 3) - 9, "text-anchor": r === last ? "end" : "middle" }, svg).textContent = `${fmt(pib(r))} PiB`;
+    if (r === peak || r === last) el("text", { x: Math.min(W - 2, i * col + col / 2 + (r === last ? w / 2 : 0)), y: ht - Math.max(k, r === last ? Math.round(pib(H[Math.max(0, n - 1 - Math.floor(44 / col))]) / PER) : 0) * (h + 3) - 9, "text-anchor": r === last ? "end" : "middle" }, svg).textContent = `${fmt(pib(r))} PiB`;
     const hit = el("rect", { x: i * col, y: 0, width: col, height: ht, class: "hit" }, svg);
     hit.addEventListener("mousemove", () => showTip(box, i * col + col / 2, ht - k * (h + 3), `<b>From ${shortDate(r.date)}</b>${fmt(pib(r), 1)} PiB`));
     hit.addEventListener("mouseleave", hideTip);

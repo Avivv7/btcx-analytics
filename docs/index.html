@@ -240,9 +240,10 @@ function init() {
   scrolled = window.storyAt || 0;
 
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(mount);
+  let view = [1, 1];
   function resize() {
     const r = mount.getBoundingClientRect(); if (!r.width) return;
-    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    renderer.setSize(r.width, r.height, false); view = [r.width, r.height];
   }
   new ResizeObserver(resize).observe(mount); resize();
 
@@ -263,6 +264,7 @@ function init() {
       b.m.visible = t > 0.001; b.m.position.lerpVectors(b.start, b.end, ease(t)); b.m.scale.setScalar(Math.min(1, t / 0.1) || 0.001); b.m.rotation.set(b.spin * t, b.spin * t, 0);
     }
     // the camera walks around the drive and steps back as it opens, so no part is cut off
+    storyCamera(camera, ...view, opened);
     const wide = ease(opened / 1.2), low = ease((opened - 3) / 1), dist = mix(10.4, 13.2, wide) * Math.max(1, 1.04 / camera.aspect);
     const az = 0.63 + yaw + opened * 0.16 + Math.sin(time * 0.35) * 0.1, pol = mix(0.95, 1.12, low), cy = mix(0.4, 1.4, wide) - 0.25 * low;
     camera.position.set(Math.sin(az) * Math.sin(pol) * dist, cy + Math.cos(pol) * dist, Math.cos(az) * Math.sin(pol) * dist);

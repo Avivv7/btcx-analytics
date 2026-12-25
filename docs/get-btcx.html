@@ -188,9 +188,10 @@ function init() {
   mount.addEventListener("pointermove", (ev) => { if (drag !== null) { yaw += (ev.clientX - drag) * 0.008; drag = ev.clientX; } });
   for (const n of ["pointerup", "pointercancel"]) mount.addEventListener(n, () => { drag = null; });
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(mount);
+  let view = [1, 1];
   function resize() {
     const r = mount.getBoundingClientRect(); if (!r.width) return;
-    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    renderer.setSize(r.width, r.height, false); view = [r.width, r.height];
   }
   new ResizeObserver(resize).observe(mount); resize();
 
@@ -232,6 +233,7 @@ function init() {
     const tick = part(back, 0.12, 0.36) ; clock.visible = tick > 0.01; clock.scale.setScalar(Math.max(0.001, tick * 0.86)); hand.rotation.z = -run * Math.PI * 2;
     marks.forEach((m, i) => m.material.color.copy(GREY).lerp(HOT, clamp(run * 12 - i)));
 
+    storyCamera(camera, ...view, opened);
     const dist = 13.6 * Math.max(1, 1.12 / camera.aspect), az = 0.2 + yaw + Math.sin(time * 0.3) * 0.06, pol = 1.08, cy = 1.15;
     camera.position.set(Math.sin(az) * Math.sin(pol) * dist, cy + Math.cos(pol) * dist, Math.cos(az) * Math.sin(pol) * dist);
     camera.lookAt(0, cy, 0);

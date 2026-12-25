@@ -89,7 +89,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, clamp, ease, mix, between, mat, box, add, group, picture, font, label, note, layer, ground }) => {
-  const W = 3.5, NAME = { h: 0.74, d: 1.9 }, LINE = { h: 0.46, d: 1.9 }, FLOOR = 7.6; // FLOOR: distance between two chapters once the tower is open
+  const W = 3.5, NAME = { h: 0.74, d: 1.9 }, LINE = { h: 0.46, d: 1.9 }, FLOOR = matchMedia("(max-width: 860px) and (min-height: 501px)").matches ? 14 : 7.6; // FLOOR: distance between two chapters once the tower is open
   const floors = Array.from({ length: 5 }, () => group());
   const names = [["2013  First papers", C.base], ["2014  Burstcoin", C.grey], ["2021  Chia", C.grey], null, ["2026  BTCX", C.hot]].map((n, i) => { if (!n) return null; const m = layer(floors[i], W, n[1], NAME); note(m, n[0]); return m; });
 
@@ -110,7 +110,7 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
     return { x, share: pct / 100, now: add(floors[3], box(1, 1, 1), mat(own ? C.hot : C.strong), x), tag: label(floors[3], `${pct < 1 ? "< 1" : Math.round(pct)} %`, x, TALL + 0.34, -0.4) };
   });
 
-  return ({ at, time }) => {
+  return ({ at, time, phone }) => {
     const open = between(0.12, 0.85), stacked = [0, 0.8, 1.6, 0, 2.4];
     floors.forEach((f, i) => { f.position.y = mix(stacked[i], i * FLOOR, open); });
     floors[3].visible = at > 2.2 && at < 4.9; topFloor.visible = at > 3;
@@ -133,8 +133,8 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
     names[4].position.y = y + 0.37 * clamp(y * 4);
 
     // the camera climbs with the story and rests at every chapter
-    const k = Math.min(4, Math.floor(at)), climb = k + ease((at - k - 0.12) / 0.76), stops = [1.2, 1.35, FLOOR + 1.35, 2 * FLOOR + 1.35, 3 * FLOOR + 1.5, 4 * FLOOR + 1.3], i = Math.min(4, Math.floor(climb));
-    return { y: mix(stops[i], stops[i + 1], climb - i), wide: 5 };
+    const k = Math.min(4, Math.floor(at)), climb = k + ease(phone ? (at - k - 0.3) / 0.45 : (at - k - 0.12) / 0.76), stops = [1.2, 1.35, FLOOR + 1.35, 2 * FLOOR + 1.35, 3 * FLOOR + 1.5, 4 * FLOOR + 1.3], i = Math.min(4, Math.floor(climb));
+    return { y: mix(stops[i], stops[i + 1], climb - i), wide: phone ? 5.7 : 5, size: phone ? 5 + ease(1 - Math.abs(at - 4) * 1.4) : 7.7 };
   };
 });
 </script>

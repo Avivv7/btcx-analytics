@@ -139,9 +139,10 @@ function init() {
   mount.addEventListener("pointermove", (ev) => { if (drag !== null) { yaw += (ev.clientX - drag) * 0.008; drag = ev.clientX; } });
   for (const n of ["pointerup", "pointercancel"]) mount.addEventListener(n, () => { drag = null; });
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(mount);
+  let view = [1, 1];
   function resize() {
     const r = mount.getBoundingClientRect(); if (!r.width) return;
-    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    renderer.setSize(r.width, r.height, false); view = [r.width, r.height];
   }
   new ResizeObserver(resize).observe(mount); resize();
 
@@ -175,6 +176,7 @@ function init() {
     });
     cells.instanceMatrix.needsUpdate = true; cells.instanceColor.needsUpdate = true;
 
+    storyCamera(camera, ...view, opened);
     const wide = Math.max(read * (1 - check), 0), dist = (12.2 + 2.6 * wide) * Math.max(1, 1.04 / camera.aspect);
     const az = 0.62 + yaw + Math.sin(time * 0.3) * 0.08, pol = mix(1.08, 0.92, wide), tx = 1.75 * wide, cy = 1.45;
     camera.position.set(tx + Math.sin(az) * Math.sin(pol) * dist, cy + Math.cos(pol) * dist, 0.2 * wide + Math.cos(az) * Math.sin(pol) * dist);

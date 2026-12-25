@@ -80,7 +80,7 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
     function resize() {
       const r = mount.getBoundingClientRect(); if (!r.width) return;
       width = r.width; height = r.height; renderer.setSize(width, height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
-      const words = story.querySelector(".step").getBoundingClientRect(), beside = r.width < story.clientWidth - 1; // on phones the text is below
+      const words = story.querySelector(".step").getBoundingClientRect(), beside = !window.storyRoom(0); // on phones the text is below
       if (small !== r.width < 560) { small = !small; redraw.forEach((d) => d()); }
       room.left = beside ? Math.max(8, words.right - r.left + 20) : 8;
       room.spans = Math.max(0, ...spans.map((s) => s.e.firstChild.offsetWidth + 32));
@@ -99,10 +99,11 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
       if (drag === null) { yaw *= Math.exp(-dt * 5); pull = yaw; } // let go, and it turns back
       // the front is seen straight on, so its edges stay level; depth is drawn by leaning everything behind it to the right and up
       // wide: width of the model in its own units; noted: 1 while brackets stand beside it. It grows until it fills the room between text and edge
-      const { y, right = 0.42, up = 0.26, size = 7.7, wide = 6.6, noted = 0 } = frame({ at, dt, time }), before = room.left, free = width - 8 - room.spans * noted - before;
-      const unit = Math.min(height / size, free / wide), r = height / unit / 2 / Math.tan(LENS * Math.PI / 360);
+      const tall = window.storyRoom(at) || height; // on phones only the space above the text
+      const { y, right = 0.42, up = 0.26, size = 7.7, wide = 6.6, noted = 0 } = frame({ at, dt, time, phone: tall !== height }), before = room.left, free = width - 8 - room.spans * noted - before;
+      const unit = Math.min(tall / size, free / wide), r = tall / unit / 2 / Math.tan(LENS * Math.PI / 360);
       camera.position.set(Math.sin(yaw) * r, y, Math.cos(yaw) * r); camera.lookAt(0, y, 0);
-      camera.setViewOffset(width, height, width / 2 - before - free / 2, 0, width, height);
+      camera.aspect = width / tall; camera.setViewOffset(width, tall, width / 2 - before - free / 2, 0, width, height);
       camera.projectionMatrix.multiply(lean.set(1, 0, -right, -right * r, 0, 1, -up, -up * r, 0, 0, 1, 0, 0, 0, 0, 1)); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       light.position.set(-1.1, y + 11, 5.5); light.target.position.set(0, y - 2, 0);
       renderer.render(scene, camera); write();

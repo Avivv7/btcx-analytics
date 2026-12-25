@@ -138,7 +138,11 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
 
   const o = new THREE.Object3D(), ratioText = document.getElementById("s-ratio");
   const show = (g, from, to) => { const s = between(from - 0.58, from - 0.2) * (1 - between(to + 0.4, to + 0.62)); g.visible = s > 0.002; g.scale.setScalar(Math.max(0.001, s)); return s; };
-  return ({ at, dt, time }) => {
+  // framing on phones, step by step: middle, height and width of what is shown
+  const FRAMES = [[2.95, 7.2, 5.4], [1.6, 4.6, 5.5], [2.85, 7.2, 5.4], [1.9, 5.4, 6.5], [2.1, 5.6, 6.7], [1.45, 4.4, 6.6], [2, 5, 6.6], [1.35, 5, 7.3]];
+  const framed = (at) => { const i = Math.min(7, Math.floor(at)), t = ease((at - i - 0.2) / 0.6); return FRAMES[i].map((v, k) => mix(v, FRAMES[Math.min(7, i + 1)][k], t)); };
+
+  return ({ at, dt, time, phone }) => {
     // the stack: whole, then only what is shared, then the layer you mine with
     const s1 = 1 - between(2.4, 2.62);
     stack.visible = s1 > 0.002; stack.scale.setScalar(Math.max(0.001, s1));
@@ -196,6 +200,7 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
 
     const flat = between(4.5, 4.9) * (1 - between(5.5, 5.9)), high = between(6.5, 6.9), low = Math.max(between(2.45, 2.8), between(0.35, 0.85) * (1 - between(1.45, 1.85)) * 0.8);
     const beside = 1 - between(2.35, 2.75);
+    if (phone) { const [y, size, wide] = framed(at); return { noted: beside, wide, size, right: mix(0.42, 0.14, flat), up: mix(mix(0.26, 0.1, flat), 0.5, high), y }; }
     return { noted: beside, wide: mix(6.6, 5.1, beside), size: mix(7.7, 7.4, beside), right: mix(0.42, 0.14, flat), up: mix(mix(0.26, 0.1, flat), 0.5, high), y: mix(mix(2.62, 1.75, low), 1.0, high) };
   };
 });
