@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start mining BTCX</title>
+<meta name="description" content="How to mine Bitcoin-PoCX (BTCX) with free disk space: get the wallet, save your 24 words, fill a drive once, choose solo or pool, and wait for your first block.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body class="home">
+<nav class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <ul class="links">
+    <li><a data-p="how" href="how.html">How it works</a></li>
+    <li><a data-p="comparison" href="comparison.html">Comparison</a></li>
+    <li><a data-p="history" href="history.html">History</a></li>
+    <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
+    <li><a data-p="start-mining" href="start-mining.html">Start mining</a></li>
+    <li><a data-p="get-btcx" href="get-btcx.html">Get BTCX</a></li>
+    <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
+</div></nav>
+
+<section class="story long" id="story" aria-label="From free space to the first block, step by step">
+  <div class="stage">
+    <div id="drive3d" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="step on">
+        <h1>From free space to your first block.</h1>
+        <p>You need a computer, some free disk space and one free program. It does the hard part for you.</p>
+        <div class="cta"><a class="pill" href="https://github.com/PoC-Consortium/phoenix-pocx/releases">Get Phoenix</a><a class="ghost" href="how.html">See how it works</a></div>
+        <p class="hint">Scroll to set it up</p>
+      </div>
+      <div class="step">
+        <h2>Install Phoenix</h2>
+        <p>Wallet, plotter and miner in one. The desktop version is not signed yet, so Windows and macOS may warn you. Only download it from the official page.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/blob/master/handbook/chapters/ch03-installing.md">Phoenix handbook, installing</a></p>
+      </div>
+      <div class="step">
+        <h2>Write down 24 words</h2>
+        <p>Phoenix shows them when you create your wallet. They are the only way back to your coins. Keep them on paper, never online.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/blob/master/handbook/chapters/ch11-backup.md">Phoenix handbook, backup</a></p>
+      </div>
+      <div class="step">
+        <h2>Choose your free space</h2>
+        <p>Pick a drive and set how much of it Phoenix may fill. Your own files stay where they are. External drives work too.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/blob/master/handbook/chapters/ch15-mining-wizard.md">Phoenix handbook, mining setup</a></p>
+      </div>
+      <div class="step">
+        <h2>Fill it once</h2>
+        <p>This is plotting. For 10 TB, a modern processor takes about a day, a graphics card a few hours. After that, the drive only reads.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/blob/master/handbook/chapters/ch14-hardware.md">Phoenix handbook, hardware</a></p>
+      </div>
+      <div class="step">
+        <h2>Alone or in a pool</h2>
+        <p>Alone, you win rarely but keep the whole block. A pool pays small amounts often. Phones can only mine in a pool.</p>
+        <p class="aside">To join, you let the pool sign blocks for your drive. This costs a tiny fee, and most pools give new miners enough to pay it.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/blob/master/handbook/chapters/ch19-forging-assignments.md">Phoenix handbook, pools</a></p>
+      </div>
+      <div class="step">
+        <h2>Wait for your block</h2>
+        <b class="fig" id="s-wait"></b>
+        <p id="s-wait-text">The more space you fill, the sooner your block comes on average.</p>
+        <p class="aside">Until then, keep the computer on, its clock exact and the wallet unlocked.</p>
+        <p class="source">Source: <a href="https://github.com/Avivv7/btcx-analytics">our own node, scripts on GitHub</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec" id="explore">
+    <h2>What next?</h2>
+    <div class="ways">
+      <a href="https://github.com/PoC-Consortium/phoenix-pocx/releases"><b>Get Phoenix</b><span>Windows, macOS, Linux and Android</span></a>
+      <a href="how.html"><b>How it works</b><span>What your drive does for each block</span></a>
+      <a href="get-btcx.html"><b>Get BTCX</b><span>Swap coins without an exchange</span></a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="in"><a class="brand" href="index.html"><img src="logo-dark.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a>
+    <ul><li><a href="how.html">How it works</a></li><li><a href="comparison.html">Comparison</a></li><li><a href="comparison.html#energy">Energy</a></li><li><a href="start-mining.html">Start mining</a></li><li><a href="comparison.html#launch">Fair launch</a></li><li><a href="nodes.html">Node map</a></li></ul>
+    <p>Support this website at: <button class="copy" type="button" data-copy="pocx1q7z6rtney53qa4vau23ez499ve8ah59wrkckzm9" title="Copy address">pocx1q7z6rtney53qa4vau23ez499ve8ah59wrkckzm9</button></p>
+    <p>Independent community project, not affiliated with the PoC Consortium.</p></div>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script>
+<script src="research.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/mining.js"></script>
+<script src="assets/story.js"></script>
+<script src="assets/model.js"></script>
+<script type="module">
+// The way to the first block as a model that follows the scroll: a staircase, then one scene for each step.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, still, clamp, ease, mix, between, mat, box, add, group, label, note, layer, ground }) => {
+  const show = (g, from, to) => { const s = between(from - 0.58, from - 0.2) * (1 - between(to + 0.4, to + 0.62)); g.visible = s > 0.002; g.scale.setScalar(Math.max(0.001, s)); return s; };
+  const drop = (t) => (1 - t) * (1 - t); // height left to fall
+
+  // ---- 0. the staircase: every step of this page, the block on top
+  const stairs = group(), RISE = 0.76; ground(stairs, -0.37);
+  const treads = ["Phoenix", "24 words", "Free space", "Plot", "Solo or pool", "First block"].map((t, i, all) => { const w = 5.3 - i * 0.66, m = layer(stairs, w, i === all.length - 1 ? C.hot : i % 2 ? C.grey : C.base, { h: 0.72 }); m.position.set(2.65 - w / 2, i * RISE, 0); note(m, t); return m; });
+
+  // ---- 1. one program, three jobs, four systems
+  const app = group(); ground(app, -0.25);
+  ["Windows", "macOS", "Linux", "Android"].forEach((t, i) => { const m = layer(app, 1.2, C.grey); m.position.x = (i - 1.5) * 1.25; note(m, t); });
+  const jobs = [["Miner", C.base], ["Plotter", C.base], ["Wallet", C.base], ["Phoenix", C.hot]].map(([t, c]) => { const m = layer(app, 4.95, c, { h: 0.72 }); note(m, t); return m; });
+
+  // ---- 2. the 24 words, written one after the other
+  const words = group(); ground(words, -0.27);
+  const ink = new THREE.Color(C.hot), dry = new THREE.Color(C.grey);
+  const plates = Array.from({ length: 24 }, (_, i) => { const m = layer(words, 1.12, C.grey, { h: 0.54, d: 0.8 }); m.position.set((i % 4 - 1.5) * 1.18, (5 - Math.floor(i / 4)) * 0.59, 0); note(m, String(i + 1)); return m; });
+  let written = 0;
+
+  // ---- 3 and 4. a drive: your files at the bottom, free space above, then filled layer by layer
+  const disk = group(), N = 9, PITCH = 0.44, FILES = 2, ROWS = 8, UP = 0.4, SIDE = N * PITCH, COUNT = N * N * ROWS; ground(disk, -0.2);
+  add(disk, box(SIDE + 0.3, 0.2, SIDE + 0.3, 0.05, 3), mat(C.base), 0, -0.1);
+  const cells = new THREE.InstancedMesh(box(0.38, 0.34, 0.38, 0.03), mat(0xffffff), COUNT); cells.castShadow = cells.receiveShadow = true; cells.frustumCulled = false; disk.add(cells);
+  const own = new THREE.Color(C.grey), plot = new THREE.Color(C.hot); for (let i = 0; i < COUNT; i++) cells.setColorAt(i, Math.floor(i / (N * N)) < FILES ? own : plot);
+  const free = add(disk, box(SIDE, (ROWS - FILES) * UP, SIDE), mat(dark ? 0xffffff : 0x6a6a68, { transparent: true, opacity: 0.16, depthWrite: false }), 0, (FILES + (ROWS - FILES) / 2) * UP + 0.02); free.castShadow = free.receiveShadow = false;
+  const freeTag = label(disk, "Free space", 0, (FILES + (ROWS - FILES) / 2) * UP, SIDE / 2), o = new THREE.Object3D();
+  label(disk, "Your files", 0, -0.55, SIDE / 2 + 0.2, true);
+
+  // ---- 5. the same amount of coins: once in one piece, or 27 times a little
+  const pay = group(), BIT = 0.6, whole = BIT * 3; ground(pay, 0);
+  const solo = add(pay, box(whole, whole, whole, 0.05, 3), mat(C.hot), -1.45);
+  const bits = Array.from({ length: 27 }, (_, i) => { const m = add(pay, box(BIT - 0.05, BIT - 0.05, BIT - 0.05, 0.035), mat(C.hot)); m.userData = { x: 1.45 + (i % 3 - 1) * BIT, y: (Math.floor(i / 9) + 0.5) * BIT, z: (Math.floor(i / 3) % 3 - 1) * BIT, t: (i + 1) / 28 }; return m; });
+  label(pay, "Solo", -1.45, -0.4, 0.9); label(pay, "Pool", 1.45, -0.4, 0.9);
+  let month = 0;
+
+  // ---- 6. the chain grows block by block, until one of them is yours
+  const chain = group(), STEP = 1.28, LAST = 7; ground(chain, 0);
+  const blocks = Array.from({ length: LAST + 1 }, (_, i) => { const g = group(chain), mine = i === LAST; add(g, box(1, 1, 1, 0.05, 3), mat(mine ? C.hot : C.grey), 0, 0.5); if (i) add(g, box(0.3, 0.16, 0.16), mat(C.base), -STEP / 2, 0.5); return g; });
+  const yours = label(chain, "Your block", 0, 0, 0);
+  let grown = 0;
+
+  // framing, step by step: middle, height and width of what is shown
+  const WIDE = [[2, 7.4, 6], [1.5, 7.2, 5.8], [1.5, 7.2, 5.5], [1.4, 7.4, 6.2], [1.4, 7.4, 6.2], [1.1, 7.2, 5.8], [0.8, 7.2, 5.6]], PHONE = [[2.05, 5.6, 6], [1.5, 4.8, 5.8], [1.6, 4.6, 5.5], [1.45, 5.4, 6.3], [1.45, 5.4, 6.3], [1.1, 4.4, 5.8], [0.8, 3.8, 5.6]];
+  const framed = (list, at) => { const i = Math.min(6, Math.floor(at)), t = ease((at - i - 0.2) / 0.6); return list[i].map((v, k) => mix(v, list[Math.min(6, i + 1)][k], t)); };
+
+  return ({ at, dt, phone }) => {
+    show(stairs, -1, 0); // there from the start
+    treads.forEach((m, i) => { m.position.y = i * RISE + between(0.1, 0.6) * i * 0.18; });
+
+    // the three jobs come down into one program
+    if (show(app, 1, 1)) jobs.forEach((m, i) => { m.position.y = 0.62 + i * 0.76 + drop(between(0.55 + i * 0.07, 0.8 + i * 0.07)) * (1 + i * 0.5); });
+
+    if (show(words, 2, 2) > 0.3) written = still ? 25 : Math.min(25, written + dt * 7); else if (!words.visible) written = 0;
+    if (words.visible) plates.forEach((m, i) => { const t = ease(written - i); m.visible = t > 0.002; m.scale.setScalar(Math.max(0.001, t)); m.material.color.copy(ink).lerp(dry, ease((written - i - 1) / 2)); });
+
+    show(disk, 3, 4);
+    if (disk.visible) {
+      const fill = between(3.35, 3.95) * (ROWS - FILES + 1);
+      for (let i = 0; i < COUNT; i++) {
+        const row = Math.floor(i / (N * N)), j = i % (N * N), t = row < FILES ? 1 : clamp((fill - (row - FILES) - (j * 37 % (N * N)) / (N * N)) * 3);
+        o.position.set((j % N - (N - 1) / 2) * PITCH, (row + 0.5) * UP + 0.02 + drop(t) * 0.7, (Math.floor(j / N) - (N - 1) / 2) * PITCH); o.scale.setScalar(Math.max(0.0001, t)); o.updateMatrix(); cells.setMatrixAt(i, o.matrix);
+      }
+      cells.instanceMatrix.needsUpdate = true; free.visible = fill < ROWS - FILES + 0.9; freeTag.material.opacity = 1 - fill * 2;
+    }
+
+    // a stretch of time, played once when the step comes up
+    if (show(pay, 5, 5) > 0.3) month = still ? 1 : Math.min(1, month + dt / 6); else if (!pay.visible) month = 0;
+    if (pay.visible) {
+      const s = clamp((month - 0.7) / 0.07); solo.visible = s > 0; solo.position.y = whole / 2 + drop(s) * 1.6;
+      for (const m of bits) { const { x, y, z, t } = m.userData, f = clamp((month - t + 0.04) / 0.04); m.visible = f > 0; m.position.set(x, y + drop(f) * 1.4, z); }
+    }
+
+    if (show(chain, 6, 6) > 0.3) grown = still ? LAST + 1 : Math.min(LAST + 1, grown + dt * 1.5); else if (!chain.visible) grown = 0;
+    if (chain.visible) {
+      const head = Math.max(3, Math.min(LAST, grown)); // the newest block stays on the right, older ones move out on the left
+      blocks.forEach((g, i) => { const t = i < 3 ? 1 : ease((grown - i) * 1.6), x = (i - head) * STEP + 1.92, out = ease((x + 2.75) / 0.6); g.visible = t * out > 0.002; g.position.set(x, drop(t) * 1.5, 0); g.scale.setScalar(Math.max(0.001, Math.min(t * 3, out))); });
+      yours.position.set(blocks[LAST].position.x, 1.75, 0); yours.material.opacity = ease((grown - LAST) * 2 - 1);
+    }
+
+    const [y, size, wide] = framed(phone ? PHONE : WIDE, at); return { y, size, wide };
+  };
+});
+</script>
+
+</body>
+</html>
