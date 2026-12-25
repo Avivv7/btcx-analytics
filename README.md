@@ -135,4 +135,4 @@ Issues and pull requests welcome: more metrics, Tor support for `nodes.py`, char
 MIT, see [LICENSE](LICENSE).
 
 Typography and clarity take cues from [bitcoin.org](https://bitcoin.org); this project is not affiliated with it.
-Titillium Web is bundled under the SIL Open Font License (`docs/assets/fonts/OFL.txt`).
+Titillium Web and Jost (lettering of the 3D models) are bundled under the SIL Open Font License (`docs/assets/fonts/OFL.txt`, `OFL-Jost.txt`).

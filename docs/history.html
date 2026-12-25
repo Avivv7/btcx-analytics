@@ -94,13 +94,13 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
 
   // the two papers of 2013
   const sheets = [["Proofs of Space", -0.95], ["When Space Is", 0.95, "of the Essence"]].map(([a, x, b]) => {
-    const page = picture(1.5, 2.1, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.fillStyle = "#111111"; g.textAlign = "center"; g.font = font(0.17); g.fillText(a, w / 2, 0.36); if (b) g.fillText(b, w / 2, 0.56); g.fillStyle = "#85857f"; for (let y = 0.82, i = 0; y < 1.9; y += 0.12, i++) g.fillRect(0.2, y, i % 5 === 4 ? 0.6 : 1.1, 0.045); });
+    const page = picture(1.5, 2.1, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.fillStyle = "#111111"; g.textAlign = "center"; g.font = font(0.18, 500); g.fillText(a, w / 2, 0.36); if (b) g.fillText(b, w / 2, 0.56); g.fillStyle = "#85857f"; for (let y = 0.82, i = 0; y < 1.9; y += 0.12, i++) g.fillRect(0.2, y, i % 5 === 4 ? 0.6 : 1.1, 0.045); });
     const m = mat(0xf4f4f1); const sheet = add(floors[0], box(1.5, 2.1, 0.05), [m, m, m, m, mat(0xffffff, { map: page }), m], x); sheet.castShadow = false; return sheet;
   });
   // what each coin stood on: pulled out for the two that fell, solid for BTCX
   const loose = [null, ["Code not made for it", "Miners could cheat", "The founder left"], ["Graphics cards took over", "Worn out SSDs", "A company held most coins"]].map((t, i) => t && t.map((x) => { const m = layer(floors[i], W, C.pale, LINE); note(m, x); return m; }));
   const solid = ["No SSD needed", "Hardened plot format", "No premine, no dev tax", "Built on Bitcoin Core"].map((x) => { const m = layer(floors[4], W, C.hot, LINE); note(m, x); return m; });
-  ground(floors[0], -0.38); ground(floors[4], -0.01);
+  ground(floors[0], -0.38); const topFloor = ground(floors[4], -0.01);
 
   // what is left of the best day: a glass column for the peak, a solid one for today
   const TALL = 3.1, columns = window.LEFT.map(([name, pct, own], i) => {
@@ -112,7 +112,7 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
   return ({ at, time }) => {
     const open = between(0.12, 0.85), stacked = [0, 0.8, 1.6, 0, 2.4];
     floors.forEach((f, i) => { f.position.y = mix(stacked[i], i * FLOOR, open); });
-    floors[3].visible = at > 2.2 && at < 4.9;
+    floors[3].visible = at > 2.2 && at < 4.9; topFloor.visible = at > 3;
 
     sheets.forEach((s, i) => { const t = between(0.4 + i * 0.12, 0.85 + i * 0.12); s.visible = t > 0.002; s.scale.setScalar(Math.max(0.001, t)); s.position.y = 0.4 + 1.45 * t + Math.sin(time * 0.9 + i * 2) * 0.05; s.rotation.set(-0.08, (i ? -0.16 : 0.12) + Math.sin(time * 0.6 + i) * 0.03, 0); });
 
