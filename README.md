@@ -98,8 +98,9 @@ The site has a home page and four areas:
 
 | Page | File | Content |
 |---|---|---|
-| Home | `docs/index.html` | What BTCX is, live figures, way into the four areas |
+| Home | `docs/index.html` | What BTCX is, live figures, way into the five areas |
 | Facts | `docs/facts.html` | Energy, who can mine, fair launch, Bitcoin vs BTCX |
+| How it works | `docs/how.html` | Plotting and finding a block, as a 3D model that follows the scroll |
 | Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions, all locations |
 | Network | `docs/network.html` | Capacity, block-signer concentration, rich list |
 | Research | `docs/research.html` | Proof-of-space papers, Burstcoin/Signum, Chia, what BTCX changes, all sources |

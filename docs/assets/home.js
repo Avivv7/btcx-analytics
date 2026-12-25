@@ -1,27 +1,4 @@
-/* Home page: scroll story, capacity in blocks, live figures. */
-// ---- story: the stage stays put while the page scrolls through the steps
-(function () {
-  const story = $("story"), steps = [...story.querySelectorAll(".step")], dots = $("dots"), n = steps.length - 1;
-  const length = () => parseFloat(getComputedStyle(story).height) - story.querySelector(".stage").offsetHeight - innerHeight * 0.3; // the last step stays a little
-  const start = () => story.offsetTop - document.querySelector(".nav").offsetHeight; // where the stage begins to stick
-  dots.innerHTML = steps.map((s, i) => `<button type="button" aria-label="${s.querySelector("h1, h2").textContent}"></button>`).join("");
-  const marks = [...dots.children];
-  marks.forEach((b, i) => b.addEventListener("click", () => scrollTo({ top: start() + length() * i / n })));
-  let now = -1;
-  const measure = () => story.style.setProperty("--above", `${Math.round(story.offsetTop)}px`);
-  function update() {
-    const at = Math.min(n, Math.max(0, (scrollY - start()) / Math.max(1, length()) * n)), i = Math.round(at);
-    window.storyAt = at; dispatchEvent(new CustomEvent("story", { detail: at }));
-    if (i === now) return;
-    now = i;
-    steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
-    marks.forEach((b, k) => b.setAttribute("aria-current", k === i ? "step" : "false"));
-  }
-  // if the 3D library cannot load, show the steps as a plain list
-  setTimeout(() => { if (!document.querySelector("#drive3d.ready") && scrollY < 50) story.classList.add("flat"); }, 8000);
-  addEventListener("scroll", update, { passive: true }); addEventListener("resize", () => { measure(); update(); }); measure(); update();
-})();
-
+/* Home page: capacity in blocks, live figures. */
 // ---- capacity since genesis, stacked from blocks of storage
 function drawStack() {
   const H = D.history, PER = 4, box = $("stack"), W = box.clientWidth, n = H.length, pib = (r) => r.capacity_tib / 1024;

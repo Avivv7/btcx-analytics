@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How BTCX mining works</title>
+<meta name="description" content="How proof of capacity works in Bitcoin-PoCX (BTCX): fill a drive once, read one row per block, and the best stored answer wins.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body class="home">
+<nav class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <ul class="links">
+    <li><a data-p="facts" href="facts.html">Facts</a></li>
+    <li><a data-p="how" href="how.html">How it works</a></li>
+    <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
+    <li><a data-p="network" href="network.html">Network</a></li>
+    <li><a data-p="research" href="research.html">Research</a></li>
+    <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
+</div></nav>
+
+<section class="story" id="story" aria-label="How a block is found, step by step">
+  <div class="stage">
+    <div id="drive3d" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="step on">
+        <h1>Work once. Then just look it up.</h1>
+        <p>Bitcoin miners calculate without a break. BTCX miners calculate once, store the results and read them when a block is due.</p>
+        <p class="hint">Scroll to fill the drive</p>
+      </div>
+      <div class="step">
+        <h2>First, fill the drive</h2>
+        <p>Your computer works out answers in advance and writes them to the disk. This is called plotting. It takes real computing work, but only once.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/2-plot-format.md">PoCX plot format</a></p>
+      </div>
+      <div class="step">
+        <h2>Each block picks a row</h2>
+        <p>The answers are sorted into 4,096 rows. The latest block decides which row counts next. Nobody can choose it.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/3-consensus-and-mining.md">PoCX consensus and mining</a></p>
+      </div>
+      <div class="step">
+        <h2>The drive reads only that row</h2>
+        <b class="fig">1 in 4,096</b>
+        <p>of the stored data, about 0.02 %. Then the drive can rest until the next block.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/3-consensus-and-mining.md">PoCX consensus and mining</a></p>
+      </div>
+      <div class="step">
+        <h2>The best answer wins</h2>
+        <p>Every answer in the row stands for a waiting time. Whoever holds the shortest one on the network makes the block. More space means more answers.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/3-consensus-and-mining.md">PoCX consensus and mining</a></p>
+      </div>
+      <div class="step">
+        <h2>Everyone can check it</h2>
+        <p>Other nodes recalculate just the winning answer. They need no plot of their own and no trust in the miner.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/3-consensus-and-mining.md">PoCX consensus and mining</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec" id="explore">
+    <h2>What next?</h2>
+    <div class="ways">
+      <a href="facts.html#mining"><b>Who can mine</b><span>What you need to take part</span></a>
+      <a href="network.html"><b>Network</b><span>Who finds the blocks today</span></a>
+      <a href="research.html"><b>Research</b><span>Who tried this before</span></a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="in"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a></div>
+  <div class="in cols">
+    <div class="method"><h4>Method and caveats:</h4>
+      <p>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>. Research figures link to their <a href="research.html#sources">sources</a>.</p>
+      <p>Capacity is an estimate. Node locations are approximate, and no IP addresses are published.</p>
+    </div>
+    <div><h4>Facts:</h4><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#why">Why it matters</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li><li><a href="how.html">How it works</a></li></ul></div>
+    <div><h4>Live data:</h4><ul><li><a href="nodes.html">Node map</a></li><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></div>
+    <div><h4>Research:</h4><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></div>
+  </div>
+  <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script>
+<script src="research.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/story.js"></script>
+<script type="module">
+// Plotting as a model: loose data settles into rows, one row is picked and read, the best answer wins.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const mount = document.getElementById("drive3d"), story = document.getElementById("story");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try { init(); } catch (e) { console.error(e); mount.remove(); story.classList.add("flat"); } // without WebGL the steps become a plain list
+
+function init() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  mount.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 1, 60);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(4, 10, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 24 });
+  scene.add(key);
+
+  const ease = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+
+  // ---- tray: the drive the rows are written to
+  const tray = new THREE.Group(); scene.add(tray);
+  const orange = new THREE.MeshStandardMaterial({ color: 0xff8a0a, roughness: 0.55, metalness: 0.05 }), slate = new THREE.MeshStandardMaterial({ color: 0x404040, roughness: 0.8 });
+  const box = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; tray.add(o); };
+  const T = 3.7;
+  box(T, 0.12, T, 0, -0.06, 0, slate);
+  for (const s of [-1, 1]) { box(T, 0.42, 0.12, 0, 0.09, s * (T / 2 + 0.06), orange); box(0.12, 0.42, T + 0.24, s * (T / 2 + 0.06), 0.09, 0, orange); }
+
+  // ---- cells: N x N answers in each of ROWS rows
+  const N = 12, ROWS = 10, PITCH = 0.285, RISE = 0.235, PICK = 6, COUNT = N * N * ROWS;
+  const cells = new THREE.InstancedMesh(new THREE.BoxGeometry(0.235, 0.17, 0.235), new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.1 }), COUNT);
+  cells.castShadow = cells.receiveShadow = true; cells.frustumCulled = false; scene.add(cells);
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  // on the light stage the data is graphite, on the dark one aluminium
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const GREYS = (dark ? [0x5d5d5d, 0x727272, 0x8b8b8b] : [0x2f2f2f, 0x404040, 0x545454]).map((c) => new THREE.Color(c)), DIM = new THREE.Color(dark ? 0x3b3b3b : 0xa9a9a6);
+  const HOT = new THREE.Color(0xff8a0a), PALE = new THREE.Color(0xffffff);
+  const WIN = 8 * N + 9; // the winning cell inside the picked row
+  const data = Array.from({ length: COUNT }, (_, i) => {
+    const row = Math.floor(i / (N * N)), j = i % (N * N), a = rnd(i, 1) * Math.PI * 2, r = 0.7 + 2.3 * Math.sqrt(rnd(i, 2));
+    return { row, j, x: (j % N - (N - 1) / 2) * PITCH, z: (Math.floor(j / N) - (N - 1) / 2) * PITCH, y: 0.1 + row * RISE,
+      cx: Math.cos(a) * r, cz: Math.sin(a) * r, cy: 0.9 + rnd(i, 3) * 2.7, spin: rnd(i, 4) * 6, grey: GREYS[Math.floor(rnd(i, 5) * 3)],
+      delay: (row + rnd(i, 6)) / ROWS * 0.7, wait: j === WIN ? 0.7 : 1.7 + rnd(i, 7) * (j % N > 7 && j / N > 7 ? 0.9 : 5) }; // low bars in front, so the winner stays in sight
+  });
+
+  // ---- scrolling drives everything; dragging turns the model
+  let opened = 0, scrolled = window.storyAt || 0, yaw = 0, drag = null, visible = true, time = 0;
+  addEventListener("story", (ev) => { scrolled = ev.detail; });
+  mount.addEventListener("pointerdown", (ev) => { if (ev.pointerType === "touch") return; drag = ev.clientX; mount.setPointerCapture(ev.pointerId); });
+  mount.addEventListener("pointermove", (ev) => { if (drag !== null) { yaw += (ev.clientX - drag) * 0.008; drag = ev.clientX; } });
+  for (const n of ["pointerup", "pointercancel"]) mount.addEventListener(n, () => { drag = null; });
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(mount);
+  function resize() {
+    const r = mount.getBoundingClientRect(); if (!r.width) return;
+    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(mount); resize();
+
+  const o = new THREE.Object3D(), c = new THREE.Color(), clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05); if (!visible) return;
+    const gap = scrolled - opened;
+    opened = reduceMotion ? scrolled : opened + Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 9)) + 0.0005, Math.abs(gap), dt * 3);
+    if (!reduceMotion) time += dt;
+    const at = (step) => Math.min(1, Math.max(0, (opened - step + 0.9) / 0.8));
+    const fill = at(1), pick = ease(at(2)), read = ease(at(3)), win = ease(at(4)), check = ease(at(5));
+    const lift = pick * (1 - read), out = 3.75 * read * (1 - check), sweep = (time * 0.55 % 1.6) * N; // reading head, runs along the row
+    data.forEach((d, i) => {
+      const t = ease((fill - d.delay) / 0.3), mine = d.row === PICK, best = mine && d.j === WIN;
+      const drift = time * 0.12, cx = d.cx * Math.cos(drift) - d.cz * Math.sin(drift), cz = d.cx * Math.sin(drift) + d.cz * Math.cos(drift);
+      let x = mix(cx, d.x, t), y = mix(d.cy + Math.sin(time + d.spin) * 0.08, d.y, t), z = mix(cz, d.z, t), h = 1, s = mix(0.62, 1, t);
+      if (d.row > PICK) y += 1.15 * lift;
+      if (mine) {
+        y += 0.55 * lift; x += out; z += out * 0.12;
+        h = mix(1, d.wait, win * (1 - check)); y += 0.085 * (h - 1);
+        if (best) { x = mix(x, 0, check); z = mix(z, 0, check); y = mix(y + 1.15 * win, 3.55, check); s = mix(1 + 0.9 * win, 4.2, check); }
+      }
+      o.position.set(x, y, z); o.scale.set(s, s * h, s);
+      const turn = (1 - t) * (d.spin + time * 0.4); o.rotation.set(turn, turn + (best ? check * time * 0.6 : 0), 0); o.updateMatrix(); cells.setMatrixAt(i, o.matrix);
+      c.copy(d.grey);
+      if (mine) {
+        const head = read * (1 - win) * (Math.abs(d.j % N - sweep) < 0.8 ? 1 : 0);
+        c.lerp(HOT, pick); c.lerp(PALE, head); if (!best) c.lerp(d.grey, win);
+      } else c.lerp(DIM, Math.max(pick, read) * 0.75 * (1 - check));
+      cells.setColorAt(i, c);
+    });
+    cells.instanceMatrix.needsUpdate = true; cells.instanceColor.needsUpdate = true;
+
+    const wide = Math.max(read * (1 - check), 0), dist = (12.2 + 2.6 * wide) * Math.max(1, 1.04 / camera.aspect);
+    const az = 0.62 + yaw + Math.sin(time * 0.3) * 0.08, pol = mix(1.08, 0.92, wide), tx = 1.75 * wide, cy = 1.45;
+    camera.position.set(tx + Math.sin(az) * Math.sin(pol) * dist, cy + Math.cos(pol) * dist, 0.2 * wide + Math.cos(az) * Math.sin(pol) * dist);
+    camera.lookAt(tx, cy, 0.2 * wide);
+    renderer.render(scene, camera);
+  });
+  mount.classList.add("ready");
+}
+</script>
+
+</body>
+</html>

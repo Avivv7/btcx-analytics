@@ -71,22 +71,14 @@
   input.addEventListener("input", render);
   pick(0);
 
-  // ---- moving between slides: dots and arrow keys; the snapping itself is CSS
-  const slides = [...document.querySelectorAll(".slide")], dots = $("dots");
-  dots.innerHTML = slides.map((s) => `<button type="button" aria-label="${s.querySelector("h1, h2").textContent}"></button>`).join("");
-  const marks = [...dots.children]; let now = 0;
-  const go = (i) => { if (slides[i]) slides[i].scrollIntoView({ block: "start" }); };
-  marks.forEach((b, i) => b.addEventListener("click", () => go(i)));
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    now = slides.indexOf(e.target); e.target.classList.add("on");
-    marks.forEach((b, k) => b.setAttribute("aria-current", k === now ? "step" : "false"));
-  }), { rootMargin: "-50% 0px -49% 0px" });
+  // ---- moving between slides with the arrow keys; the snapping itself is CSS
+  const slides = [...document.querySelectorAll(".slide")]; let now = 0;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { now = slides.indexOf(e.target); e.target.classList.add("on"); } }), { rootMargin: "-50% 0px -49% 0px" });
   slides.forEach((s) => io.observe(s));
   addEventListener("keydown", (e) => {
     if (e.target.closest("input, [role=tab]") || e.ctrlKey || e.metaKey || e.altKey) return;
     const d = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[e.key];
     if (!d || !slides[now + d] || slides[now].offsetHeight > innerHeight) return;
-    e.preventDefault(); go(now + d);
+    e.preventDefault(); slides[now + d].scrollIntoView({ block: "start" });
   });
 })();
