@@ -50,6 +50,11 @@ window.RESEARCH = {
 
     btc_energy:    { title: "Cambridge (preliminary): Bitcoin mining at about 190 TWh annualised, December 2025", url: "https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif" },
     btc_energy_ccaf: { title: "Cambridge Judge Business School: Bitcoin at 138 TWh per year (2025 report)", url: "https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/" },
+    btc_home:      { title: "Mining Disrupt: How to mine Bitcoin at home (20 Nov 2026); Antminer S21 XP at 3,645 W, not profitable at average US home rates", url: "https://miningdisrupt.com/guides/how-to-mine-bitcoin-at-home" },
+    btc_pools:     { title: "Hashrate Index: Bitcoin mining pools by blocks (Foundry 25.1 %, AntPool 20.8 %, F2Pool 15.2 %; retrieved 25 Dec 2026)", url: "https://hashrateindex.com/hashrate/pools" },
+    iea_elec:      { title: "IEA Electricity 2026: 28,200 TWh used worldwide in 2025; electricity is 21 % of final energy use", url: "https://www.iea.org/reports/electricity-2026/demand" },
+    devries:       { title: "Alex de Vries: Renewable Energy Will Not Solve Bitcoin's Sustainability Problem (Joule, 2019)", url: "https://www.sciencedaily.com/releases/2019/03/190314111002.htm" },
+    btc_surplus:   { title: "Bitcoin's Carbon Footprint Revisited: Proof of Work Mining for Renewable Energy Expansion (arXiv 2304.04578)", url: "https://arxiv.org/pdf/2304.04578" },
     seagate:       { title: "Seagate Exos X18 sustainability report: 0.3 W/TB idle, 0.5 W/TB operating", url: "https://www.seagate.com/esg/planet/product-sustainability/exos-x18-sustainability-report" }
   },
 

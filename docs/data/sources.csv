@@ -40,4 +40,9 @@ n,id,title,url
 39,own_node,This project: figures read from a Bitcoin-PoCX full node (scripts on GitHub),https://github.com/Avivv7/btcx-analytics
 40,btc_energy,"Cambridge (preliminary): Bitcoin mining at about 190 TWh annualised, December 2025",https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif
 41,btc_energy_ccaf,Cambridge Judge Business School: Bitcoin at 138 TWh per year (2025 report),https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/
-42,seagate,"Seagate Exos X18 sustainability report: 0.3 W/TB idle, 0.5 W/TB operating",https://www.seagate.com/esg/planet/product-sustainability/exos-x18-sustainability-report
+42,btc_home,"Mining Disrupt: How to mine Bitcoin at home (20 Nov 2026); Antminer S21 XP at 3,645 W, not profitable at average US home rates",https://miningdisrupt.com/guides/how-to-mine-bitcoin-at-home
+43,btc_pools,"Hashrate Index: Bitcoin mining pools by blocks (Foundry 25.1 %, AntPool 20.8 %, F2Pool 15.2 %; retrieved 25 Dec 2026)",https://hashrateindex.com/hashrate/pools
+44,iea_elec,"IEA Electricity 2026: 28,200 TWh used worldwide in 2025; electricity is 21 % of final energy use",https://www.iea.org/reports/electricity-2026/demand
+45,devries,"Alex de Vries: Renewable Energy Will Not Solve Bitcoin's Sustainability Problem (Joule, 2019)",https://www.sciencedaily.com/releases/2019/03/190314111002.htm
+46,btc_surplus,Bitcoin's Carbon Footprint Revisited: Proof of Work Mining for Renewable Energy Expansion (arXiv 2304.04578),https://arxiv.org/pdf/2304.04578
+47,seagate,"Seagate Exos X18 sustainability report: 0.3 W/TB idle, 0.5 W/TB operating",https://www.seagate.com/esg/planet/product-sustainability/exos-x18-sustainability-report
