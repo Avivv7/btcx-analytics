@@ -139,6 +139,12 @@ addEventListener("load", openHash); addEventListener("hashchange", openHash);
   if (b) b.addEventListener("click", () => { n.classList.toggle("open"); b.setAttribute("aria-expanded", n.classList.contains("open")); });
 })();
 
+// the donation address in the footer: a click copies it
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 1600); }
+  catch { getSelection().selectAllChildren(b); } // not allowed to copy: select it instead
+}));
+
 const R = window.RESEARCH;
 
 // slides fade in once they reach the middle of the screen (Get BTCX)

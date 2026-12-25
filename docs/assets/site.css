@@ -300,6 +300,7 @@ footer .brand { color: #fff; }
 footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; padding: 0; list-style: none; }
 footer li a { display: block; padding: 5px 0; }
 footer p { flex-basis: 100%; margin: 0; font-size: 15px; }
+footer .copy { padding: 0; border: 0; background: none; color: #fff; font: inherit; text-align: left; overflow-wrap: anywhere; user-select: text; cursor: pointer; } footer .copy:hover { color: var(--bright); } footer .copy.done::after { content: "  Copied"; color: var(--bright); }
 footer a { color: inherit; }
 footer a:hover { color: #fff; }
 
