@@ -81,6 +81,19 @@ Checks every address your node knows with a real BTCX handshake and writes `btcx
 (plain HTTP). `btcx_nodes.json` contains IP addresses: share the map and summary, not the raw
 file. Only nodes accepting incoming connections are visible, so the count is a lower bound.
 
+### 5. Public dashboard (`publish.py` + `docs/`)
+
+```bash
+python3 publish.py --db btcx_utxo.db       # add --no-nodes or --no-geo if you like
+open docs/index.html                       # local preview
+```
+
+`publish.py` runs all analyses and writes `docs/data.js`. Commit `docs/` and enable GitHub
+Pages once (Settings -> Pages -> Deploy from a branch -> `main`, folder `/docs`); the dashboard
+is then served at `https://<user>.github.io/btcx-analytics/`. Re-run and commit `data.js`
+whenever you want to refresh it. The export contains no IP addresses (nodes are aggregated by
+city, country and version).
+
 ## Caveats
 
 - **Addresses are not people.** One entity can use many addresses; one address can belong to a
