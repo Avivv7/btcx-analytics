@@ -354,13 +354,13 @@ details.more { margin-top: 26px; } details.more > summary { font-size: 17px; } d
 /* footer */
 footer { padding-top: 64px; background: var(--dark); color: var(--on-dark); }
 footer .brand { width: max-content; margin: 0 0 34px; color: #fff; }
-footer .cols { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 50px; padding-bottom: 60px; }
+footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px; padding-bottom: 60px; }
 footer h4 { font-size: 16px; font-weight: 600; line-height: 52px; color: #fff; }
 footer ul { margin: 0; padding: 0; list-style: none; }
 footer li a { display: block; padding: 5px 0; }
 footer a { color: inherit; }
 footer a:hover { color: #fff; }
-footer .method p { margin: 0 0 12px; } footer .method a, footer .bottom a { text-decoration: underline; }
+footer .bottom a { text-decoration: underline; }
 footer .bottom { padding: 25px 0; background: var(--darker); }
 footer .bottom .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; }
 footer .bottom b { font-weight: 600; }
@@ -368,7 +368,6 @@ footer .bottom b { font-weight: 600; }
 @media (max-width: 960px) {
   .grid2, .honest { grid-template-columns: minmax(0, 1fr); }
   .facts, footer .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  footer .method { grid-column: 1 / -1; }
   .burger { display: block; }
   .nav .links { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin: 0; padding: 10px 30px 20px; background: var(--head); border-bottom: 1px solid var(--line); }
   .nav.open .links { display: block; }
