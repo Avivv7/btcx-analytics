@@ -141,13 +141,11 @@ addEventListener("load", openHash); addEventListener("hashchange", openHash);
   if (st && D) st.innerHTML = `Data: block ${fmt(D.tip)}, ${D.tip_time}`;
 })();
 
-// Citations: stable numbers = position in RESEARCH.sources; links go to the list on research.html.
 const R = window.RESEARCH;
-const SRC_IDS = R ? Object.keys(R.sources) : [];
-function cite(ids, local) {
-  ids = [].concat(ids).filter((i) => R && R.sources[i]);
-  if (!ids.length) return "";
-  const base = local ? "" : "research.html";
-  return `<sup class="src">${ids.map((i) => `<a href="${base}#src-${i}" title="${R.sources[i].title.replace(/"/g, "&quot;")}">[${SRC_IDS.indexOf(i) + 1}]</a>`).join("")}</sup>`;
+
+// slides fade in once they reach the middle of the screen (Trade, Research)
+function revealSlides() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("on"); }), { rootMargin: "0px 0px -35% 0px" });
+  document.querySelectorAll(".slide").forEach((s) => io.observe(s));
 }
 const sig2 = (x) => { const p = Math.pow(10, Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };

@@ -59,13 +59,13 @@
 
 <main class="deck">
   <section class="slide" id="coins">
-    <div class="say"><h2>Swap BTCX for four other coins</h2><p>Bitcoin and Litecoin are there from the start. Dogecoin and Pepecoin appear when you switch on “Show all coins” in the settings.</p><p class="source">Source: <a href="https://github.com/PoC-Consortium/satchel#readme">Satchel on GitHub</a></p></div>
+    <div class="say"><h2>Swap BTCX for four other coins</h2><p>Bitcoin, Litecoin, Dogecoin and Pepecoin. Straight from your wallet to theirs.</p><p class="source">Source: <a href="https://github.com/PoC-Consortium/satchel#readme">Satchel on GitHub</a></p></div>
     <div class="show"><div class="swaps"><div class="coin own"><b>BTCX</b></div><ul><li><div class="coin"><b>BTC</b></div>Bitcoin</li><li><div class="coin"><b>LTC</b></div>Litecoin</li><li><div class="coin"><b>DOGE</b></div>Dogecoin</li><li><div class="coin"><b>PEP</b></div>Pepecoin</li></ul></div></div>
   </section>
 
   <section class="slide" id="ethos">
     <div class="say"><h2>True to where crypto began</h2><p>The cypherpunks wanted people to deal with each other directly, protected by code. Atomic swaps do that, and the idea has been public since 2013.</p><p class="source">Source: <a href="https://arxiv.org/abs/1902.04471">History of atomic swaps, arXiv</a></p></div>
-    <div class="show"><ol class="years"><li><b>1993</b><span>“Cypherpunks write code”, says their manifesto</span></li><li><b>2009</b><span>Bitcoin: money without a bank</span></li><li><b>2013</b><span>Atomic swaps are described on the Bitcoin forum</span></li><li><b>2017</b><span>First swaps between Decred, Litecoin and Bitcoin</span></li><li class="now"><b>Today</b><span>Satchel brings them to BTCX</span></li></ol></div>
+    <div class="show"><ol class="years"><li><b>2009</b><span>Bitcoin: money without a bank</span></li><li><b>2013</b><span>Atomic swaps are described on the Bitcoin forum</span></li><li><b>2017</b><span>First swaps between Decred, Litecoin and Bitcoin</span></li><li class="now"><b>Today</b><span>Satchel brings them to BTCX</span></li></ol></div>
   </section>
 
   <section class="slide" id="exchanges">
@@ -95,7 +95,7 @@ cargo test</pre><figcaption>You need Rust. The desktop app takes a few more step
   <div class="in cols">
     <div><h4>BTCX:</h4><ul><li><a href="how.html">How it works</a></li><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li><li><a href="nodes.html">Node map</a></li></ul></div>
     <div><h4>Trade:</h4><ul><li><a href="trade.html">Atomic swaps</a></li><li><a href="trade.html#coins">What you can swap</a></li><li><a href="trade.html#exchanges">Why no listing fees</a></li><li><a href="trade.html#verify">Check Satchel yourself</a></li></ul></div>
-    <div><h4>Research:</h4><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></div>
+    <div><h4>Research:</h4><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#sources">Data and sources</a></li><li><a href="papers/bitcoin-pocx-whitepaper-2.1.pdf">BTCX whitepaper (PDF)</a></li></ul></div>
   </div>
   <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
 </footer>
@@ -105,12 +105,8 @@ cargo test</pre><figcaption>You need Rust. The desktop app takes a few more step
 <script src="assets/core.js"></script>
 <script src="assets/story.js"></script>
 <script>
-// slides fade in once they reach the middle of the screen
-(function () {
-  $("v-months").innerHTML = [["BitMEX", 9], ["BitMart", 8], ["AscendEX", 6]].map(([k, n]) => `<div><b>${k}</b><span role="img" aria-label="${n} of 12 months">${Array.from({ length: 12 }, (_, i) => `<i class="${i < n ? "" : "gone"}"></i>`).join("")}</span></div>`).join("");
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("on"); }), { rootMargin: "0px 0px -35% 0px" });
-  document.querySelectorAll(".slide").forEach((s) => io.observe(s));
-})();
+$("v-months").innerHTML = [["BitMEX", 9], ["BitMart", 8], ["AscendEX", 6]].map(([k, n]) => `<div><b>${k}</b><span role="img" aria-label="${n} of 12 months">${Array.from({ length: 12 }, (_, i) => `<i class="${i < n ? "" : "gone"}"></i>`).join("")}</span></div>`).join("");
+revealSlides();
 </script>
 <script type="module">
 // An atomic swap as a model: two blockchains, two locked boxes, one secret that opens both.

@@ -104,11 +104,14 @@ The site has a home page and these areas:
 | Trade | `docs/trade.html` | Atomic swaps with Satchel as a 3D model, supported coins, why no listing fees, how to verify |
 | Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions |
 | Network | `docs/network.html` | Capacity, block-signer concentration, rich list (currently not in the menu) |
-| Research | `docs/research.html` | Proof-of-space papers, Burstcoin/Signum, Chia, what BTCX changes, all sources |
+| Research | `docs/research.html` | Burstcoin/Signum, Chia, what BTCX changes, all papers as PDF |
+
+The BTCX whitepaper in `docs/papers/` is a PDF we made from the official Markdown text (MIT licence).
+All other papers link to the PDFs at their publishers.
 
 Research figures live in **`docs/research.js`** (one file, every figure with a source URL).
 `node tools/export_research.js` writes static copies to `docs/data/` (JSON and CSV). Every
-table on the site also has CSV/JSON download buttons.
+table on the Network page also has CSV/JSON download buttons.
 
 The map uses Natural Earth borders (public domain) via the `world-atlas` npm package:
 `node tools/build_world.js docs` rebuilds `docs/world.js` (1:50m) and `docs/world10.js`

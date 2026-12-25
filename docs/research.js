@@ -12,6 +12,8 @@ window.RESEARCH = {
     abfg_doi:      { title: "Proofs of Space: When Space Is of the Essence, SCN 2014, pp. 538–557 (Springer DOI)", url: "https://doi.org/10.1007/978-3-319-10879-7_31" },
     spacemint:     { title: "Park, Kwon, Fuchsbauer, Gaži, Alwen, Pietrzak: SpaceMint (IACR ePrint 2015/528)", url: "https://eprint.iacr.org/2015/528" },
     hellman:       { title: "Abusalah et al.: Beyond Hellman's Time-Memory Trade-Offs with Applications to Proofs of Space (IACR ePrint 2017/893)", url: "https://eprint.iacr.org/2017/893" },
+    chia_green:    { title: "Cohen, Pietrzak: The Chia Network Blockchain (9 July 2019)", url: "https://docs.chia.net/files/Precursor-ChiaGreenPaper.pdf" },
+    pos_insecure:  { title: "Baig, Pietrzak: On the (in)security of Proofs-of-Space based Longest-Chain Blockchains (arXiv 2505.14891)", url: "https://arxiv.org/abs/2505.14891" },
     wiki_pos:      { title: "Wikipedia: Proof of space", url: "https://en.wikipedia.org/wiki/Proof_of_space" },
 
     burst_repo:    { title: "Burstcoin reference repository (README: NXT based, no IPO, no premine, 2014 release log)", url: "https://github.com/fuseburst/burstcoin" },
@@ -43,6 +45,7 @@ window.RESEARCH = {
     chia_pos2:     { title: "XCH.today: the new Proof of Space 2.0 format has been in development for almost two years", url: "https://xch.today/2026/02/09/top-10-chia-predictions-for-2026/" },
 
     btcx_ann:      { title: "Bitcoin-PoCX announcement on Bitcointalk (specs, fair launch, features)", url: "https://bitcointalk.org/index.php?topic=5580168.0" },
+    btcx_paper:    { title: "Bitcoin-PoCX whitepaper, version 2.1 (December 2026)", url: "https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/whitepaper.md" },
     btcx_docs:     { title: "Bitcoin-PoCX documentation", url: "https://poc-consortium.github.io/bitcoin-pocx-docs/" },
     phoenix_android: { title: "Phoenix PoCX wallet v2.0.0-rc7: Android mining and plotting", url: "https://newreleases.io/project/github/PoC-Consortium/phoenix-pocx/release/v2.0.0-rc7" },
     phoenix_rel:   { title: "Phoenix PoCX releases (GitHub)", url: "https://github.com/PoC-Consortium/phoenix-pocx/releases" },
@@ -58,23 +61,22 @@ window.RESEARCH = {
     seagate:       { title: "Seagate Exos X18 sustainability report: 0.3 W/TB idle, 0.5 W/TB operating", url: "https://www.seagate.com/esg/planet/product-sustainability/exos-x18-sustainability-report" }
   },
 
+  // every paper on research.html; pdf links go straight to the file
   papers: [
-    { key: "Dziembowski et al.", year: 2013, title: "Proofs of Space",
-      authors: "Stefan Dziembowski, Sebastian Faust, Vladimir Kolmogorov, Krzysztof Pietrzak",
-      where: "University of Warsaw, Ruhr-University Bochum, IST Austria",
-      published: "IACR ePrint 2013/796 (2013) · CRYPTO 2015, LNCS 9216, pp. 585–605",
-      idea: "Replaces computation with disk space: the prover fills a large amount of storage once and later proves, cheaply and repeatedly, that the data is still there. Security is built on hard-to-pebble graphs and Merkle trees.",
-      pdf: "https://eprint.iacr.org/2013/796.pdf", page: "dfkp_eprint", doi: "dfkp_doi", alt: "dfkp_crypto" },
-    { key: "Ateniese et al.", year: 2013, title: "Proofs of Space: When Space Is of the Essence",
-      authors: "Giuseppe Ateniese, Ilario Bonacina, Antonio Faonio, Nicola Galesi",
-      where: "Sapienza University of Rome and others",
-      published: "IACR ePrint 2013/805 (2013) · SCN 2014, pp. 538–557",
-      idea: "An independent formulation where the prover must really hold the space, not trade it for extra computation. Uses pebbling games from complexity theory to prove lower bounds on the space needed.",
-      pdf: "https://eprint.iacr.org/2013/805.pdf", page: "abfg_eprint", doi: "abfg_doi" }
-  ],
-  further: [
-    { title: "SpaceMint: A Cryptocurrency Based on Proofs of Space", year: 2015, src: "spacemint", note: "First full design of a proof-of-space currency; also discusses the time-memory trade-off that later hit Burst's PoC1 plots." },
-    { title: "Beyond Hellman's Time-Memory Trade-Offs with Applications to Proofs of Space", year: 2017, src: "hellman", note: "The construction Chia's plot format is built on." }
+    { year: 2026, title: "Bitcoin-PoCX: Energy-Efficient Consensus for Bitcoin Core", authors: "PoC Consortium, version 2.1", own: true,
+      note: "The BTCX whitepaper: how Bitcoin Core was changed to run on disk space.", pdf: "papers/bitcoin-pocx-whitepaper-2.1.pdf", src: "btcx_paper" },
+    { year: 2013, title: "Proofs of Space", authors: "Dziembowski, Faust, Kolmogorov, Pietrzak",
+      note: "The founding paper: prove that you hold disk space instead of burning computation.", pdf: "https://eprint.iacr.org/2013/796.pdf", src: "dfkp_eprint" },
+    { year: 2013, title: "Proofs of Space: When Space Is of the Essence", authors: "Ateniese, Bonacina, Faonio, Galesi",
+      note: "The same idea, found independently in the same year.", pdf: "https://eprint.iacr.org/2013/805.pdf", src: "abfg_eprint" },
+    { year: 2015, title: "SpaceMint: A Cryptocurrency Based on Proofs of Space", authors: "Park, Kwon, Fuchsbauer, Gaži, Alwen, Pietrzak",
+      note: "The first academic design of a whole currency on disk space.", pdf: "https://eprint.iacr.org/2015/528.pdf", src: "spacemint" },
+    { year: 2017, title: "Beyond Hellman's Time-Memory Trade-Offs", authors: "Abusalah, Alwen, Cohen, Khilko, Pietrzak, Reyzin",
+      note: "How to stop miners from replacing disk space with computation. Chia builds on it.", pdf: "https://eprint.iacr.org/2017/893.pdf", src: "hellman" },
+    { year: 2019, title: "The Chia Network Blockchain", authors: "Cohen, Pietrzak",
+      note: "Chia's design: disk space combined with a proof that time has passed.", pdf: "https://docs.chia.net/files/Precursor-ChiaGreenPaper.pdf", src: "chia_green" },
+    { year: 2025, title: "On the (in)security of Proofs-of-Space based Longest-Chain Blockchains", authors: "Baig, Pietrzak",
+      note: "The critical view: disk space alone cannot secure a chain when capacity changes a lot. It needs something extra that enforces time.", pdf: "https://arxiv.org/pdf/2505.14891", src: "pos_insecure" }
   ],
 
   timeline: [
@@ -97,6 +99,12 @@ window.RESEARCH = {
   ],
 
   burst: {
+    // the three points shown on the page
+    why: [
+      { t: "The founder left", d: "The anonymous creator disappeared about a year after launch.", src: "burst_hist" },
+      { t: "Miners could cheat on space", d: "The first plot format let them store less and recalculate the rest.", src: "poc2" },
+      { t: "The code was not made for it", d: "It was a fork of NXT, a coin without mining.", src: "burst_repo" }
+    ],
     lessons: [
       { t: "The founder vanished", d: "The anonymous creator left about a year after launch; the community had to take over development in 2016.", src: ["burst_hist"] },
       { t: "A weakness in the plot format", d: "PoC1 plots allowed a time-memory trade-off: a miner could store less and recompute the rest. PoC2 fixed it, but every plot had to be converted.", src: ["poc2", "spacemint"] },
@@ -116,6 +124,11 @@ window.RESEARCH = {
   },
 
   chia: {
+    why: [
+      { t: "A company held most coins", d: "21 million were created for Chia Network at launch.", src: "chia_faq" },
+      { t: "Filling drives wore out SSDs", d: "About 44,000 of them, by Chia's own estimate.", src: "backblaze" },
+      { t: "Graphics cards replaced disk space", d: "Compressed plots need less storage but much more energy.", src: "chia_compress" }
+    ],
     lessons: [
       { t: "A launch that broke the hardware market", d: "Hard-drive prices rose by up to 100 % in China within weeks; at its growth rate the network would have filled all the world's storage in 164 days.", src: ["chia_hdd", "chia_growth"] },
       { t: "Plotting burned through SSDs", d: "Plot creation writes terabytes of temporary data. Chia's own estimate: about 44,000 SSDs worn out. Some manufacturers voided warranties.", src: ["backblaze", "chia_warranty"] },
@@ -138,7 +151,7 @@ window.RESEARCH = {
 
   // "Share of peak still left": same unit for everything, so one chart.
   remaining: [
-    { name: "Chia netspace", peak: 35, now: 3.45, unit: "EiB", src: ["chia_peak", "chia_now"] },
+    { name: "Chia capacity", peak: 35, now: 3.45, unit: "EiB", src: ["chia_peak", "chia_now"] },
     { name: "Chia price", peak: 1934.51, now: 1.42, unit: "USD", src: ["chia_ath", "chia_now2"] },
     { name: "Burst/Signum price", peak: 0.1219, now: 0.00065, unit: "USD", src: ["burst_ath", "signa_mcap"] }
   ],

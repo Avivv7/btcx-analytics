@@ -29,6 +29,14 @@
       "title": "Abusalah et al.: Beyond Hellman's Time-Memory Trade-Offs with Applications to Proofs of Space (IACR ePrint 2017/893)",
       "url": "https://eprint.iacr.org/2017/893"
     },
+    "chia_green": {
+      "title": "Cohen, Pietrzak: The Chia Network Blockchain (9 July 2019)",
+      "url": "https://docs.chia.net/files/Precursor-ChiaGreenPaper.pdf"
+    },
+    "pos_insecure": {
+      "title": "Baig, Pietrzak: On the (in)security of Proofs-of-Space based Longest-Chain Blockchains (arXiv 2505.14891)",
+      "url": "https://arxiv.org/abs/2505.14891"
+    },
     "wiki_pos": {
       "title": "Wikipedia: Proof of space",
       "url": "https://en.wikipedia.org/wiki/Proof_of_space"
@@ -141,6 +149,10 @@
       "title": "Bitcoin-PoCX announcement on Bitcointalk (specs, fair launch, features)",
       "url": "https://bitcointalk.org/index.php?topic=5580168.0"
     },
+    "btcx_paper": {
+      "title": "Bitcoin-PoCX whitepaper, version 2.1 (December 2026)",
+      "url": "https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/whitepaper.md"
+    },
     "btcx_docs": {
       "title": "Bitcoin-PoCX documentation",
       "url": "https://poc-consortium.github.io/bitcoin-pocx-docs/"
@@ -192,43 +204,61 @@
   },
   "papers": [
     {
-      "key": "Dziembowski et al.",
+      "year": 2026,
+      "title": "Bitcoin-PoCX: Energy-Efficient Consensus for Bitcoin Core",
+      "authors": "PoC Consortium, version 2.1",
+      "own": true,
+      "note": "The BTCX whitepaper: how Bitcoin Core was changed to run on disk space.",
+      "pdf": "papers/bitcoin-pocx-whitepaper-2.1.pdf",
+      "src": "btcx_paper"
+    },
+    {
       "year": 2013,
       "title": "Proofs of Space",
-      "authors": "Stefan Dziembowski, Sebastian Faust, Vladimir Kolmogorov, Krzysztof Pietrzak",
-      "where": "University of Warsaw, Ruhr-University Bochum, IST Austria",
-      "published": "IACR ePrint 2013/796 (2013) · CRYPTO 2015, LNCS 9216, pp. 585–605",
-      "idea": "Replaces computation with disk space: the prover fills a large amount of storage once and later proves, cheaply and repeatedly, that the data is still there. Security is built on hard-to-pebble graphs and Merkle trees.",
+      "authors": "Dziembowski, Faust, Kolmogorov, Pietrzak",
+      "note": "The founding paper: prove that you hold disk space instead of burning computation.",
       "pdf": "https://eprint.iacr.org/2013/796.pdf",
-      "page": "dfkp_eprint",
-      "doi": "dfkp_doi",
-      "alt": "dfkp_crypto"
+      "src": "dfkp_eprint"
     },
     {
-      "key": "Ateniese et al.",
       "year": 2013,
       "title": "Proofs of Space: When Space Is of the Essence",
-      "authors": "Giuseppe Ateniese, Ilario Bonacina, Antonio Faonio, Nicola Galesi",
-      "where": "Sapienza University of Rome and others",
-      "published": "IACR ePrint 2013/805 (2013) · SCN 2014, pp. 538–557",
-      "idea": "An independent formulation where the prover must really hold the space, not trade it for extra computation. Uses pebbling games from complexity theory to prove lower bounds on the space needed.",
+      "authors": "Ateniese, Bonacina, Faonio, Galesi",
+      "note": "The same idea, found independently in the same year.",
       "pdf": "https://eprint.iacr.org/2013/805.pdf",
-      "page": "abfg_eprint",
-      "doi": "abfg_doi"
-    }
-  ],
-  "further": [
-    {
-      "title": "SpaceMint: A Cryptocurrency Based on Proofs of Space",
-      "year": 2015,
-      "src": "spacemint",
-      "note": "First full design of a proof-of-space currency; also discusses the time-memory trade-off that later hit Burst's PoC1 plots."
+      "src": "abfg_eprint"
     },
     {
-      "title": "Beyond Hellman's Time-Memory Trade-Offs with Applications to Proofs of Space",
+      "year": 2015,
+      "title": "SpaceMint: A Cryptocurrency Based on Proofs of Space",
+      "authors": "Park, Kwon, Fuchsbauer, Gaži, Alwen, Pietrzak",
+      "note": "The first academic design of a whole currency on disk space.",
+      "pdf": "https://eprint.iacr.org/2015/528.pdf",
+      "src": "spacemint"
+    },
+    {
       "year": 2017,
-      "src": "hellman",
-      "note": "The construction Chia's plot format is built on."
+      "title": "Beyond Hellman's Time-Memory Trade-Offs",
+      "authors": "Abusalah, Alwen, Cohen, Khilko, Pietrzak, Reyzin",
+      "note": "How to stop miners from replacing disk space with computation. Chia builds on it.",
+      "pdf": "https://eprint.iacr.org/2017/893.pdf",
+      "src": "hellman"
+    },
+    {
+      "year": 2019,
+      "title": "The Chia Network Blockchain",
+      "authors": "Cohen, Pietrzak",
+      "note": "Chia's design: disk space combined with a proof that time has passed.",
+      "pdf": "https://docs.chia.net/files/Precursor-ChiaGreenPaper.pdf",
+      "src": "chia_green"
+    },
+    {
+      "year": 2025,
+      "title": "On the (in)security of Proofs-of-Space based Longest-Chain Blockchains",
+      "authors": "Baig, Pietrzak",
+      "note": "The critical view: disk space alone cannot secure a chain when capacity changes a lot. It needs something extra that enforces time.",
+      "pdf": "https://arxiv.org/pdf/2505.14891",
+      "src": "pos_insecure"
     }
   ],
   "timeline": [
@@ -385,6 +415,23 @@
     }
   ],
   "burst": {
+    "why": [
+      {
+        "t": "The founder left",
+        "d": "The anonymous creator disappeared about a year after launch.",
+        "src": "burst_hist"
+      },
+      {
+        "t": "Miners could cheat on space",
+        "d": "The first plot format let them store less and recalculate the rest.",
+        "src": "poc2"
+      },
+      {
+        "t": "The code was not made for it",
+        "d": "It was a fork of NXT, a coin without mining.",
+        "src": "burst_repo"
+      }
+    ],
     "lessons": [
       {
         "t": "The founder vanished",
@@ -467,6 +514,23 @@
     ]
   },
   "chia": {
+    "why": [
+      {
+        "t": "A company held most coins",
+        "d": "21 million were created for Chia Network at launch.",
+        "src": "chia_faq"
+      },
+      {
+        "t": "Filling drives wore out SSDs",
+        "d": "About 44,000 of them, by Chia's own estimate.",
+        "src": "backblaze"
+      },
+      {
+        "t": "Graphics cards replaced disk space",
+        "d": "Compressed plots need less storage but much more energy.",
+        "src": "chia_compress"
+      }
+    ],
     "lessons": [
       {
         "t": "A launch that broke the hardware market",
@@ -563,7 +627,7 @@
   },
   "remaining": [
     {
-      "name": "Chia netspace",
+      "name": "Chia capacity",
       "peak": 35,
       "now": 3.45,
       "unit": "EiB",
