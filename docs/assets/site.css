@@ -137,7 +137,6 @@ html:has(.deck-page) { scroll-padding-top: 71px; }
 .slide .source { margin: 26px 0 0 !important; font-size: 15px !important; color: var(--muted); } .source a, .slide figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; } .source a:hover, .slide figcaption a:hover { color: var(--hot); }
 .slide figure { margin: 0; } .slide figcaption { margin-top: 20px; font-size: 16px; color: var(--muted); }
 .slide .say, .slide .show { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .7s; } .slide .show { transition-delay: .15s; } .slide.on .say, .slide.on .show { opacity: 1; transform: none; }
-.slide .hint { font-size: 16px !important; color: var(--muted); } .slide .hint::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 14px 4px 3px; border: solid var(--bright); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 7px; } .wall i { aspect-ratio: 2; border-radius: 2px; background: var(--stage-block); opacity: 0; transition: opacity .3s calc(var(--i) * 4ms), background .4s 1s; } .slide.on .wall i { opacity: 1; } .slide.on .wall .hot { background: var(--bright); }
 .wall.share { grid-template-columns: repeat(20, 1fr); } .wall.share i { aspect-ratio: 1.15; background: var(--stage-block); }
 .scale { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 34px; align-items: end; } .scale b { display: block; font-size: 32px; font-weight: 400; line-height: 1.25; color: var(--stage-ink); }
