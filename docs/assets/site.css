@@ -93,7 +93,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .brand img { display: block; }
 .nav .links { display: flex; align-items: center; flex: 1; gap: 32px; margin: 0 0 0 50px; padding: 0; list-style: none; }
 .nav .links li { position: relative; }
-.nav .links .gh { margin-left: auto; }
 .nav .links a { display: block; padding: 12px 0; color: var(--ink); white-space: nowrap; }
 .nav .links a:hover, .nav .links a.on { color: var(--orange); text-decoration: none; }
 .burger { display: none; width: 44px; height: 44px; margin-left: auto; padding: 10px; border: 0; background: none; color: var(--ink); cursor: pointer; }
