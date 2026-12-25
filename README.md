@@ -99,12 +99,12 @@ The site has a home page and these areas:
 | Page | File | Content |
 |---|---|---|
 | Home | `docs/index.html` | What BTCX is, live figures, way into the other pages |
-| Facts | `docs/facts.html` | Energy, who can mine, fair launch, Bitcoin vs BTCX |
+| Comparison | `docs/comparison.html` | Interactive Bitcoin vs BTCX, energy, who can mine, fair launch (`facts.html` redirects here) |
 | How it works | `docs/how.html` | Plotting and finding a block, as a 3D model that follows the scroll |
-| Trade | `docs/trade.html` | Atomic swaps with Satchel as a 3D model, supported coins, why no listing fees, how to verify |
 | Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions |
 | Network | `docs/network.html` | Capacity, block-signer concentration, rich list (currently not in the menu) |
 | Research | `docs/research.html` | Burstcoin/Signum, Chia, what BTCX changes, all papers as PDF |
+| Get BTCX | `docs/get-btcx.html` | Atomic swaps with Satchel as a 3D model, supported coins, why no listing fees, how to verify |
 
 The BTCX whitepaper in `docs/papers/` is a PDF we made from the official Markdown text (MIT licence).
 All other papers link to the PDFs at their publishers.

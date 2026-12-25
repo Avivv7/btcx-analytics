@@ -1,4 +1,4 @@
-/* Research data for facts.html and research.html.
+/* Research data for comparison.html and research.html.
    Every figure carries a source id; every source has a URL. Edit here, both pages update,
    and the "Download" buttons export exactly these records. Retrieved December 2026. */
 window.RESEARCH = {

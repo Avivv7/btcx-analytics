@@ -143,7 +143,7 @@ addEventListener("load", openHash); addEventListener("hashchange", openHash);
 
 const R = window.RESEARCH;
 
-// slides fade in once they reach the middle of the screen (Trade, Research)
+// slides fade in once they reach the middle of the screen (Get BTCX, Research)
 function revealSlides() {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("on"); }), { rootMargin: "0px 0px -35% 0px" });
   document.querySelectorAll(".slide").forEach((s) => io.observe(s));
