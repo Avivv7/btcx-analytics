@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>BTCX Analytics</title>
+  <!-- three rows of stored data; the orange one is being read -->
+  <path d="M29 27.0L54 39.5L29 52.0L4 39.5Z" fill="#ffffff"/><path d="M4 39.5L29 52.0V60.0L4 47.5Z" fill="#b4b4b4"/><path d="M54 39.5L29 52.0V60.0L54 47.5Z" fill="#d6d6d6"/><path d="M39 20.0L64 32.5L39 45.0L14 32.5Z" fill="#ffb347"/><path d="M14 32.5L39 45.0V53.0L14 40.5Z" fill="#ff9500"/><path d="M64 32.5L39 45.0V53.0L64 40.5Z" fill="#f07800"/><path d="M29 3.0L54 15.5L29 28.0L4 15.5Z" fill="#ffffff"/><path d="M4 15.5L29 28.0V36.0L4 23.5Z" fill="#b4b4b4"/><path d="M54 15.5L29 28.0V36.0L54 23.5Z" fill="#d6d6d6"/>
+</svg>
