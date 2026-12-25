@@ -95,12 +95,13 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, still, clamp, ease, mix, between, mat, box, add, group, label, note, layer, ground }) => {
+stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, still, clamp, ease, mix, between, mat, box, add, group, label, note, bracket, layer, ground }) => {
   const N = window.COMPARE;
   // ---- 1. the stack: shared layers below, two engines above
-  const stack = group(), HALF = 1.6, SIDE = 0.86;
-  const base = ["Bitcoin Core code", "No premine", "4-year halving", "21 million coins"].map((t) => { const m = layer(stack, SIDE * 2 + HALF, C.base); m.userData.note = note(m, t, 1); return m; });
-  const engine = [["Pool pays you", "You keep control"], ["Every 10 minutes", "Every 2 minutes"], ["Power plants", "A few watts"], ["Special machines", "Hard drives"]].map((pair) => pair.map((t, k) => { const m = layer(stack, HALF, k ? C.hot : C.grey); m.userData.note = note(m, t, k ? 1 : -1); return m; }));
+  const stack = group(), HALF = 2.1, SIDE = 1.11, GAP = 0.62; // GAP: between what is shared and what differs
+  const base = ["Bitcoin Core code", "No premine", "Halving every four years", "21 million coins"].map((t) => { const m = layer(stack, SIDE * 2 + HALF, C.base); note(m, t); return m; });
+  const engine = [["Pool pays you", "You keep control"], ["Every 10 minutes", "Every 2 minutes"], ["Power plants", "A few watts"], ["Special machines", "Hard drives"]].map((pair) => pair.map((t, k) => { const m = layer(stack, HALF, k ? C.hot : C.grey); note(m, t); return m; }));
+  const different = bracket(stack, "Different"), same = bracket(stack, "The same");
   const stackFloor = ground(stack, -0.25);
   const names = [label(stack, "Bitcoin", 0, 0, 0), label(stack, "BTCX", 0, 0, 0)];
   // what does the work: a mining machine with fans, and a hard drive
@@ -146,17 +147,20 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
     const last = at > 5, s1 = last ? between(7.42, 7.8) : 1 - between(2.4, 2.62);
     stack.visible = s1 > 0.002; stack.scale.setScalar(Math.max(0.001, s1));
     if (stack.visible) {
-      const same = between(0.35, 0.85) * (1 - between(1.45, 1.85)), work = between(1.5, 1.95), split = last ? 0 : same, tool = last ? 1 : work;
+      const apart = between(0.35, 0.85) * (1 - between(1.45, 1.85)), work = between(1.5, 1.95), split = last ? 0 : apart, tool = last ? 1 : work;
       base.forEach((m, i) => { m.position.set(0, i * mix(0.52, 0.86, split) + (last ? 0 : -0.2 * work), Math.sin(i * 2.1) * 0.12 * split); });
       engine.forEach((pair, i) => pair.forEach((m, k) => {
-        const lift = 2.08 + i * 0.52 + split * 3.4 + (last ? 0 : -0.2 * work); m.position.set((k ? 1 : -1) * SIDE, lift, 0); m.scale.setScalar(Math.max(0.001, 1 - split)); m.visible = split < 0.99;
+        const lift = 2.08 + GAP + i * 0.52 + split * 3.4 + (last ? 0 : -0.2 * work); m.position.set((k ? 1 : -1) * SIDE, lift, 0); m.scale.setScalar(Math.max(0.001, 1 - split)); m.visible = split < 0.99;
         if (i === 3 && !last) m.position.z = 0.2 * work;
       }));
       stackFloor.position.y = -0.25 - (last ? 0 : 0.2 * work);
-      const topY = 4.05 + split * 3.4;
+      const topY = 4.05 + GAP + split * 3.4;
       names.forEach((n, k) => { n.position.set((k ? 1 : -1) * SIDE, topY + 0.3 + 0.95 * tool, 0); n.material.opacity = 1 - split; });
-      [asic, drive].forEach((g, k) => { g.visible = tool > 0.01 && split < 0.5; g.scale.setScalar(Math.max(0.001, tool * 0.88)); g.position.set((k ? 1 : -1) * SIDE, (k ? 4.15 : 4.32) + (1 - tool) * 0.8 - (last ? 0 : 0.2), 0); });
-      const others = last ? 1 : 1 - work; base.forEach((m) => { m.userData.note.material.opacity = others; }); engine.forEach((pair, i) => pair.forEach((m) => { m.userData.note.material.opacity = i === 3 ? 1 : others; })); // while the tools are explained, only their layer is named
+      [asic, drive].forEach((g, k) => { g.visible = tool > 0.01 && split < 0.5; g.scale.setScalar(Math.max(0.001, tool * 0.88)); g.position.set((k ? 1 : -1) * SIDE, GAP + (k ? 4.15 : 4.32) + (1 - tool) * 0.8 - (last ? 0 : 0.2), 0); });
+     
+      const low = last ? 0 : -0.2 * work, edge = SIDE + HALF / 2;
+      different.set(edge, 2.08 + GAP + 3 * 0.52 + 0.24 + low, 2.08 + GAP - 0.24 + low, -0.85); different.opacity = 1 - split * 4;
+      same.set(edge, 3 * mix(0.52, 0.86, split) + 0.24 + low, -0.24 + low, -0.85);
       fans.forEach((f) => { f.rotation.z = -time * 14; }); disc.rotation.y = -time * 1.5; drive.rotation.x = 0.28;
     }
 
@@ -195,7 +199,8 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
     }
 
     const flat = between(4.5, 4.9) * (1 - between(5.5, 5.9)), high = between(6.5, 6.9) * (1 - between(7.45, 7.8)), low = Math.max(between(2.45, 2.8) * (1 - between(7.45, 7.8)), between(0.35, 0.85) * (1 - between(1.45, 1.85)) * 0.8);
-    return { shift: -0.03 * between(1.5, 1.95) * (1 - between(2.45, 2.8)), right: mix(0.42, 0.14, flat), up: mix(mix(0.26, 0.1, flat), 0.5, high), y: mix(mix(2.3, 1.75, low), 1.0, high) };
+    const beside = at > 5 ? between(7.4, 7.7) : 1 - between(2.35, 2.75);
+    return { noted: beside, wide: mix(6.6, 5.1, beside), size: mix(7.7, 7.4, beside), right: mix(0.42, 0.14, flat), up: mix(mix(0.26, 0.1, flat), 0.5, high), y: mix(mix(2.62, 1.75, low), 1.0, high) };
   };
 });
 </script>

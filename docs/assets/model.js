@@ -33,17 +33,20 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
       draw(); redraw.push(draw); return t;
     }
     const font = (size, weight = 600) => `${weight} ${size}px "Titillium Web", Arial, sans-serif`;
-    document.fonts?.load(font(40)).then(() => redraw.forEach((d) => d()));
+    document.fonts?.load(font(40)).then(() => { redraw.forEach((d) => d()); resize(); });
 
     // writing is ordinary page text laid over the model, so it stays level and sharp
-    const board = mount.appendChild(document.createElement("div")), labels = [], notes = []; board.className = "notes";
+    const board = mount.appendChild(document.createElement("div")), labels = [], spans = []; board.className = "notes";
     const text = (cls, words) => { const e = board.appendChild(document.createElement("div")); e.className = cls; e.appendChild(document.createElement("span")).textContent = words; return e; };
     function label(parent, words, x, y, z, small) { // floats at a point of the model
       const o = new THREE.Object3D(); o.position.set(x, y, z); o.material = { opacity: 1 }; parent.add(o); labels.push({ o, e: text(small ? "mark small" : "mark", words) }); return o;
     }
-    function note(target, words, side, strong) { // stands beside the model, a thin line leads to the part
-      const { width: w, depth: d } = target.geometry.parameters.box, o = new THREE.Object3D(); o.position.set(side * w / 2, 0, -side * d / 2); o.material = { opacity: 1 }; target.add(o);
-      notes.push({ o, side, e: text(`note ${side < 0 ? "left" : "right"}${strong ? " strong" : ""}`, words) }); return o;
+    function note(slab, words) { // on the front of a slab, which faces the reader
+      const o = new THREE.Object3D(), c = slab.material.color; o.position.z = slab.geometry.parameters.box.depth / 2; o.material = { opacity: 1 }; slab.add(o);
+      labels.push({ o, e: text(c.r + c.g + c.b > 0.4 ? "note" : "note light", words) });
+    }
+    function bracket(parent, words) { // spans several slabs on their right side and says what they have in common
+      const ends = [group(parent), group(parent)], s = { opacity: 1, ends, e: text("bracket", words), set(x, top, bottom, z) { ends[0].position.set(x, top, z); ends[1].position.set(x, bottom, z); } }; spans.push(s); return s;
     }
     // a slab of anodised metal
     function layer(parent, w, color, { h = 0.48, d = 1.7 } = {}) { const m = add(parent, box(w, h, d, 0.045, 4), mat(color)); m.geometry.parameters.box = { width: w, depth: d }; return m; }
@@ -57,17 +60,13 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
       o.getWorldPosition(spot).project(camera); return { x: (spot.x + 1) / 2 * width, y: (1 - spot.y) / 2 * height, a };
     }
     function write() {
-      for (const { o, e } of labels) { const p = place(o), a = p ? p.a * clamp(o.material.opacity) : 0; e.style.opacity = a; if (a) e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`; }
-      const reach = width < 560 ? 9 : 34;
-      for (const side of [-1, 1]) {
-        const mine = notes.filter((n) => n.side === side); let edge = -Infinity;
-        for (const n of mine) { n.p = place(n.o); if (n.p) n.p.a *= clamp(n.o.material.opacity) * clamp(Math.min(n.p.y, height - n.p.y) / 24); if (n.p) edge = Math.max(edge, n.p.x * side); }
-        for (const { p, e } of mine) { e.style.opacity = p ? p.a : 0; if (!p) continue; const x = edge * side + side * reach; e.style.transform = `translate(${x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; e.style.setProperty("--line", `${Math.abs(x - p.x).toFixed(1)}px`); }
-      }
+      for (const { o, e } of labels) { const p = place(o), a = p ? p.a * clamp(o.material.opacity) * clamp(Math.min(p.y, height - p.y) / 10) : 0; e.style.opacity = a; if (a) e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`; }
+      for (const s of spans) { const p = place(s.ends[0]), q = place(s.ends[1]), a = p && q ? p.a * clamp(s.opacity) : 0; s.e.style.opacity = a; if (a) { s.e.style.transform = `translate(${(p.x + 10).toFixed(1)}px, ${p.y.toFixed(1)}px)`; s.e.style.height = `${(q.y - p.y).toFixed(1)}px`; } }
     }
 
     // scrolling drives everything; dragging turns the model
     let at = window.storyAt || 0, scrolled = at, speed = 0, yaw = 0, drag = null, visible = true, time = 0, width = 1, height = 1;
+    const room = { left: 0, spans: 0 }; // pixels taken by the text beside the model on the left, and by the brackets on the right
     addEventListener("story", (ev) => { scrolled = ev.detail; });
     mount.addEventListener("pointerdown", (ev) => { if (ev.pointerType === "touch") return; drag = ev.clientX; mount.setPointerCapture(ev.pointerId); });
     mount.addEventListener("pointermove", (ev) => { if (drag !== null) { yaw += (ev.clientX - drag) * 0.008; drag = ev.clientX; } });
@@ -76,11 +75,14 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
     function resize() {
       const r = mount.getBoundingClientRect(); if (!r.width) return;
       width = r.width; height = r.height; renderer.setSize(width, height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+      const words = story.querySelector(".step").getBoundingClientRect(), beside = r.width < story.clientWidth - 1; // on phones the text is below
+      room.left = beside ? Math.max(8, words.right - r.left + 20) : 8;
+      room.spans = Math.max(0, ...spans.map((s) => s.e.firstChild.offsetWidth + 32));
     }
-    new ResizeObserver(resize).observe(mount); resize();
 
     const between = (a, b) => ease((at - a) / (b - a)); // scroll from step a to step b, eased
-    const frame = build({ THREE, scene, colors, dark, still, clamp, ease, mix, between, mat, box, add, group, picture, font, label, note, layer, ground });
+    const frame = build({ THREE, scene, colors, dark, still, clamp, ease, mix, between, mat, box, add, group, picture, font, label, note, bracket, layer, ground });
+    new ResizeObserver(resize).observe(mount); resize();
     const ticker = new THREE.Clock(), lean = new THREE.Matrix4();
     renderer.setAnimationLoop(() => {
       const dt = Math.min(ticker.getDelta(), 0.05); if (!visible) return;
@@ -90,9 +92,11 @@ function stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, build) {
       if (!still) time += dt;
       if (drag === null) yaw *= Math.exp(-dt * 5); // let go, and it turns back
       // the front is seen straight on, so its edges stay level; depth is drawn by leaning everything behind it to the right and up
-      const { y, right = 0.42, up = 0.26, size = 7.7, shift = 0 } = frame({ at, dt, time }), r = size / 2 / Math.tan(LENS * Math.PI / 360) * Math.max(1, 1.12 / camera.aspect);
+      // wide: width of the model in its own units; noted: 1 while brackets stand beside it. It grows until it fills the room between text and edge
+      const { y, right = 0.42, up = 0.26, size = 7.7, wide = 6.6, noted = 0 } = frame({ at, dt, time }), before = room.left, free = width - 8 - room.spans * noted - before;
+      const unit = Math.min(height / size, free / wide), r = height / unit / 2 / Math.tan(LENS * Math.PI / 360); board.style.setProperty("--on-slab", `${Math.min(19, Math.max(10.5, unit * 0.215)).toFixed(1)}px`);
       camera.position.set(Math.sin(yaw) * r, y, Math.cos(yaw) * r); camera.lookAt(0, y, 0);
-      camera.setViewOffset(width, height, shift * width, 0, width, height); // shift: makes room for notes on the right
+      camera.setViewOffset(width, height, width / 2 - before - free / 2, 0, width, height);
       camera.projectionMatrix.multiply(lean.set(1, 0, -right, -right * r, 0, 1, -up, -up * r, 0, 0, 1, 0, 0, 0, 0, 1)); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       light.position.set(-1.1, y + 11, 5.5); light.target.position.set(0, y - 2, 0);
       renderer.render(scene, camera); write();

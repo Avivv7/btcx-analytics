@@ -90,7 +90,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, clamp, ease, mix, between, mat, box, add, group, picture, font, label, note, layer, ground }) => {
   const W = 3.5, NAME = { h: 0.74, d: 1.9 }, LINE = { h: 0.46, d: 1.9 }, FLOOR = 7.6; // FLOOR: distance between two chapters once the tower is open
   const floors = Array.from({ length: 5 }, () => group());
-  const names = [["2013  First papers", C.base], ["2014  Burstcoin", C.grey], ["2021  Chia", C.grey], null, ["2026  BTCX", C.hot]].map((n, i) => { if (!n) return null; const m = layer(floors[i], W, n[1], NAME); note(m, n[0], 1, true); return m; });
+  const names = [["2013  First papers", C.base], ["2014  Burstcoin", C.grey], ["2021  Chia", C.grey], null, ["2026  BTCX", C.hot]].map((n, i) => { if (!n) return null; const m = layer(floors[i], W, n[1], NAME); note(m, n[0]); return m; });
 
   // the two papers of 2013
   const sheets = [["Proofs of Space", -0.95], ["When Space Is", 0.95, "of the Essence"]].map(([a, x, b]) => {
@@ -98,8 +98,8 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
     const m = mat(0xf4f4f1); const sheet = add(floors[0], box(1.5, 2.1, 0.05), [m, m, m, m, mat(0xffffff, { map: page }), m], x); sheet.castShadow = false; return sheet;
   });
   // what each coin stood on: pulled out for the two that fell, solid for BTCX
-  const loose = [null, ["Unsuited code", "Cheating on space", "Founder left"], ["Graphics cards", "Worn out SSDs", "Company-held coins"]].map((t, i) => t && t.map((x) => { const m = layer(floors[i], W, C.pale, LINE); note(m, x, 1); return m; }));
-  const solid = ["No SSD needed", "Hardened plots", "No premine", "Bitcoin Core code"].map((x) => { const m = layer(floors[4], W, C.hot, LINE); note(m, x, 1); return m; });
+  const loose = [null, ["Code not made for it", "Miners could cheat", "The founder left"], ["Graphics cards took over", "Worn out SSDs", "A company held most coins"]].map((t, i) => t && t.map((x) => { const m = layer(floors[i], W, C.pale, LINE); note(m, x); return m; }));
+  const solid = ["No SSD needed", "Hardened plot format", "No premine, no dev tax", "Built on Bitcoin Core"].map((x) => { const m = layer(floors[4], W, C.hot, LINE); note(m, x); return m; });
   ground(floors[0], -0.38); ground(floors[4], -0.01);
 
   // what is left of the best day: a glass column for the peak, a solid one for today
@@ -133,7 +133,7 @@ stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, 
 
     // the camera climbs with the story and rests at every chapter
     const k = Math.min(4, Math.floor(at)), climb = k + ease((at - k - 0.12) / 0.76), stops = [1.2, 1.35, FLOOR + 1.35, 2 * FLOOR + 1.35, 3 * FLOOR + 1.5, 4 * FLOOR + 1.3], i = Math.min(4, Math.floor(climb));
-    return { y: mix(stops[i], stops[i + 1], climb - i), shift: 0.09 * (1 - between(3.4, 3.8) * (1 - between(4.2, 4.6))) };
+    return { y: mix(stops[i], stops[i + 1], climb - i), wide: 5 };
   };
 });
 </script>
