@@ -17,7 +17,7 @@ function drawStack() {
   $("stack-cap").textContent = `Estimated capacity since the first block in May 2026, two weeks per column. One block stands for ${PER} PiB.`;
 }
 if (D) {
-  const S = D.signers, last = D.history[D.history.length - 1], two = S.top.slice(0, 2).reduce((a, s) => a + s.share, 0), pib = last.capacity_tib / 1024;
+  const last = D.history[D.history.length - 1], pib = last.capacity_tib / 1024;
   const E = R ? R.energy : null, tb = last.capacity_tib * 1.099511627776;
   if (E) {
     $("s-power").textContent = `${fmt(tb * E.w_per_tb_low / 1000)} to ${fmt(tb * E.w_per_tb_high / 1000)} kW`;
@@ -26,7 +26,6 @@ if (D) {
   $("s-cap").textContent = `${fmt(pib)} PiB`;
   $("s-coins").textContent = fmt(D.rich ? D.rich.total_btcx : D.issued_btcx);
   if (D.nodes) $("card-nodes").textContent = `${fmt(D.nodes.reachable)} reachable in ${fmt(D.nodes.countries.length)} countries`;
-  $("now-text").innerHTML = `BTCX is young: two addresses signed ${fmt(two)} % of the blocks in the last ${Math.round(S.blocks / 720)} days. <a href="network.html#signers">See who signs the blocks</a>`;
   $("live").innerHTML = [["Network capacity", `${fmt(pib, 1)} PiB`], D.nodes && ["Reachable nodes", fmt(D.nodes.reachable)], ["BTCX issued", `${fmt(D.issued_btcx / 1e6, 2)}M`], ["Block height", fmt(D.tip)]]
     .filter(Boolean).map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
   drawStack();

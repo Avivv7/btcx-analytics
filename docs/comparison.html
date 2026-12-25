@@ -7,8 +7,9 @@
 <meta name="description" content="Bitcoin-PoCX (BTCX) at a glance: how much energy it uses, why that matters, who can mine it, how it launched and how it differs from Bitcoin.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
-<body class="deck-page">
+<body class="home stage-page">
 <nav class="nav"><div class="in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a>
   <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -22,62 +23,178 @@
   </ul>
 </div></nav>
 
-<main class="deck" id="deck">
-  <section class="slide versus-slide on" id="compare">
-    <div class="say"><h1>Same foundation. Different engine.</h1><p>The dark layers are the same in both. Pick any layer to compare.</p></div>
-    <div class="show"><div class="tower" id="tower"></div></div>
-    <div class="panel" id="panel" role="tabpanel" aria-live="polite"><h2></h2><label class="dial"><span></span><output></output><input type="range"></label><div class="versus"><div><h3>Bitcoin</h3><div class="out"></div></div><div><h3>BTCX</h3><div class="out"></div></div></div><p class="source">Source: <a href="https://bitcointalk.org/index.php?topic=5580168.0">Bitcoin-PoCX announcement</a></p></div>
-  </section>
-
-  <section class="slide" id="why">
-    <div class="say"><h2>0.5 % of the world's electricity</h2><p>That is what Bitcoin mining uses. Energy is precious and will stay precious. We think this cannot last.</p><p class="source">Source: <a href="https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/">University of Cambridge, 2025</a></p></div>
-    <div class="show"><figure><div class="wall share" id="v-share" role="img" aria-label="One of 200 blocks is highlighted: 0.5 percent"></div><figcaption>All the electricity in the world. The dark block is Bitcoin.</figcaption></figure></div>
-  </section>
-
-  <section class="slide" id="renewables">
-    <div class="say"><h2>Renewables don't solve it</h2><p>Miners run day and night, the sun doesn't. And clean power used for mining is missing somewhere else.</p><p class="source">Source: <a href="https://www.sciencedaily.com/releases/2019/03/190314111002.htm">Alex de Vries, Joule 2019</a></p></div>
-    <div class="show"><figure><svg class="sun" viewBox="0 0 520 300" role="img" aria-label="Sketch: solar power rises and falls over a day while mining needs the same power around the clock"><path class="day" d="M110 250C170 250 190 60 260 60S350 250 410 250Z"/><path class="axis" d="M10 250H510"/><path class="need" pathLength="1" d="M10 130H510"/><text x="260" y="44" text-anchor="middle">Solar power</text><text class="o" x="10" y="116">Mining</text><text x="10" y="278">0:00</text><text x="260" y="278" text-anchor="middle">12:00</text><text x="510" y="278" text-anchor="end">24:00</text></svg><figcaption>One day, as a sketch</figcaption></figure></div>
-  </section>
-
-  <section class="slide" id="barrier">
-    <div class="say"><h2>Few can still take part</h2><p>Bitcoin mining needs special machines and very cheap power. Three pools now find about 60 % of the blocks.</p><p class="source">Source: <a href="https://hashrateindex.com/hashrate/pools">Hashrate Index, 25 Dec 2026</a></p></div>
-    <div class="show"><figure><div class="pools" id="v-pools"></div><figcaption id="why-btcx"></figcaption></figure></div>
-  </section>
-
-  <section class="slide" id="energy">
-    <div class="say"><h2>A tiny fraction of Bitcoin's power</h2><p id="f-energy">BTCX runs on hard drives that mostly wait.</p><p class="source">Source: <a href="https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif">Cambridge figures, Dec 2025</a></p></div>
-    <div class="show"><div class="scale" id="v-energy"></div></div>
-  </section>
-
-  <section class="slide" id="mining">
-    <div class="say"><h2>Anyone with free storage can mine</h2><p>Your share of the blocks grows with the space you add, not with the power you burn.</p><p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/releases">Phoenix PoCX wallet</a></p></div>
-    <div class="show"><ul class="gear"><li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M9 20h6M12 16v4"/></svg><b>The computer you have</b></li><li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><circle cx="12" cy="10" r="4.500"/><path d="M12 10l4 7"/></svg><b>Old hard drives</b></li><li><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19"/><path d="M11 18.500h2"/></svg><b>Android phones</b></li></ul></div>
-  </section>
-
-  <section class="slide" id="launch">
-    <div class="say"><h2>Every coin was mined</h2><p>No premine, no ICO, no dev tax.<span id="launch-check"></span></p><p class="source">Source: <a href="https://github.com/Avivv7/btcx-analytics">our own node, scripts on GitHub</a></p></div>
-    <div class="show"><div class="equation" id="equation"></div></div>
-  </section>
-
-  <section class="slide" id="next">
-    <div class="say"><h2>The idea is older than BTCX</h2><p>Burstcoin and Chia tried it first. See what went wrong, and what BTCX learned from it.</p><div class="cta"><a class="pill" href="history.html">Read the history</a><a class="ghost" href="get-btcx.html">Get BTCX</a></div></div>
-    <div class="show"><ul class="gear"><li><em>2014</em><b>Burstcoin</b></li><li><em>2021</em><b>Chia</b></li><li><em>2026</em><b>BTCX</b></li></ul></div>
-  </section>
-</main>
+<section class="story long" id="story" aria-label="Bitcoin and BTCX compared, step by step">
+  <div class="stage">
+    <div id="drive3d" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="step on" id="compare">
+        <h1>Same foundation. Different engine.</h1>
+        <p>BTCX keeps Bitcoin's rules. What changes is how blocks are found.</p>
+      </div>
+      <div class="step" id="launch">
+        <h2>What stays the same</h2>
+        <p>The code, the 21 million coins, the halving. And nobody got coins in advance.<span id="launch-check"></span></p>
+        <p class="source">Source: <a href="https://github.com/Avivv7/btcx-analytics">our own node, scripts on GitHub</a></p>
+      </div>
+      <div class="step" id="mining">
+        <h2>What you mine with</h2>
+        <p>Bitcoin needs special machines. For BTCX, free space is enough: on the computer you have, an old hard drive, even an Android phone.</p>
+        <p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/releases">Phoenix PoCX wallet</a></p>
+      </div>
+      <div class="step" id="blocks">
+        <h2>Five blocks instead of one</h2>
+        <p>Bitcoin finds a block about every 10 minutes, BTCX about every 2. Each one pays less, so new coins follow the same schedule.</p>
+        <p class="source">Source: <a href="https://bitcointalk.org/index.php?topic=5580168.0">BTCX announcement</a></p>
+      </div>
+      <div class="step" id="energy">
+        <h2>The power it takes</h2>
+        <b class="fig" id="s-ratio"></b>
+        <p id="s-energy">as much electricity for Bitcoin as for all BTCX disks together.</p>
+        <p class="source">Source: <a href="https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif">Cambridge figures, Dec 2025</a></p>
+      </div>
+      <div class="step" id="why">
+        <h2>0.5 % of the world's electricity</h2>
+        <p>That is what Bitcoin mining uses. Energy is precious and will stay precious. We think this cannot last.</p>
+        <p class="source">Source: <a href="https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/">University of Cambridge, 2025</a></p>
+      </div>
+      <div class="step" id="renewables">
+        <h2>Renewables don't solve it</h2>
+        <p>Miners run day and night, the sun doesn't. And clean power used for mining is missing somewhere else.</p>
+        <p class="source">Source: <a href="https://www.sciencedaily.com/releases/2019/03/190314111002.htm">Alex de Vries, Joule 2019</a></p>
+      </div>
+      <div class="step" id="barrier">
+        <h2>Few can still take part</h2>
+        <p>Bitcoin mining needs special machines and very cheap power. Three pools now find about 60 % of the blocks.</p>
+        <p class="aside" id="why-btcx"></p>
+        <p class="source">Source: <a href="https://hashrateindex.com/hashrate/pools">Hashrate Index, 25 Dec 2026</a></p>
+      </div>
+      <div class="step" id="next">
+        <h2>Bitcoin's rules, without the power plants</h2>
+        <p>The idea is older than BTCX. See who tried it before, or get your first coins.</p>
+        <div class="cta"><a class="pill" href="get-btcx.html">Get BTCX</a><a class="ghost" href="history.html">Read the history</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
-  <div class="in"><a class="brand" href="index.html"><img src="logo-dark.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a></div>
-  <div class="in cols">
-    <div><h4>BTCX:</h4><ul><li><a href="how.html">How it works</a></li><li><a href="comparison.html">Comparison</a></li><li><a href="comparison.html#energy">Energy</a></li><li><a href="comparison.html#mining">Who can mine</a></li><li><a href="comparison.html#launch">Fair launch</a></li><li><a href="nodes.html">Node map</a></li></ul></div>
-    <div><h4>History:</h4><ul><li><a href="history.html#papers">The papers</a></li><li><a href="history.html#burst">Burstcoin / Signum</a></li><li><a href="history.html#chia">Chia</a></li><li><a href="history.html#sources">Data and sources</a></li><li><a href="papers/bitcoin-pocx-whitepaper-2.1.pdf">BTCX whitepaper (PDF)</a></li></ul></div>
-    <div><h4>Get BTCX:</h4><ul><li><a href="get-btcx.html">Swap for BTCX</a></li><li><a href="get-btcx.html#coins">What you can swap</a></li><li><a href="get-btcx.html#exchanges">Why no listing fees</a></li><li><a href="get-btcx.html#verify">Check Satchel yourself</a></li></ul></div>
-  </div>
-  <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
+  <div class="in"><a class="brand" href="index.html"><img src="logo-dark.svg" alt="" width="38" height="38"><span><b>BTCX</b></span></a>
+    <ul><li><a href="how.html">How it works</a></li><li><a href="comparison.html">Comparison</a></li><li><a href="comparison.html#energy">Energy</a></li><li><a href="comparison.html#mining">Who can mine</a></li><li><a href="comparison.html#launch">Fair launch</a></li><li><a href="nodes.html">Node map</a></li></ul>
+    <p>Independent community project, not affiliated with the PoC Consortium.</p></div>
 </footer>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
 <script src="research.js"></script>
 <script src="assets/core.js"></script>
 <script src="assets/comparison.js"></script>
+<script src="assets/story.js"></script>
+<script src="assets/model.js"></script>
+<script type="module">
+// Bitcoin and BTCX as a model that follows the scroll: a stack of layers, then blocks, energy, a solar day and the pools.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, still, clamp, ease, mix, between, mat, box, add, group, label, layer }) => {
+  const N = window.COMPARE;
+  // ---- 1. the stack: shared layers below, two engines above
+  const stack = group(), HALF = 2.2, SIDE = 1.2;
+  const base = ["Bitcoin Core code", "No premine", "Halving every four years", "21 million coins"].map((t) => layer(stack, t, HALF * 2 + 0.2, C.base, "#ffffff"));
+  const engine = [["Pool pays you", "You keep control"], ["Every 10 minutes", "Every 2 minutes"], ["Power plants", "A few watts"], ["Special machines", "Hard drives"]].map(([a, b]) => [layer(stack, a, HALF, C.grey, "#111111"), layer(stack, b, HALF, C.hot, "#111111")]);
+  const names = [label(stack, "Bitcoin", 0, 0, 0), label(stack, "BTCX", 0, 0, 0)];
+  // what does the work: a mining machine with fans, and a hard drive
+  const asic = new THREE.Group(), drive = new THREE.Group(); stack.add(asic, drive);
+  add(asic, box(1.5, 0.75, 0.8), mat(C.grey));
+  const fans = [-0.38, 0.38].map((x) => { add(asic, new THREE.CylinderGeometry(0.31, 0.31, 0.04, 40), mat(0x1c1c1c), x, 0, 0.41).rotation.x = Math.PI / 2; const f = new THREE.Group(); f.position.set(x, 0, 0.45); asic.add(f); for (let i = 0; i < 5; i++) { const b = add(f, box(0.09, 0.26, 0.02), mat(0xb9b9b6)); b.position.set(Math.sin(i * 1.2566) * 0.14, Math.cos(i * 1.2566) * 0.14, 0); b.rotation.z = -i * 1.2566; } return f; });
+  add(drive, box(1.15, 0.26, 1.5), mat(C.hot)); const disc = add(drive, new THREE.CylinderGeometry(0.5, 0.5, 0.05, 56), mat(0xd6d6d3, { roughness: 0.25, metalness: 0.6 }), 0, 0.17, -0.12); add(disc, new THREE.CylinderGeometry(0.12, 0.12, 0.06, 32), mat(C.hot), 0, 0.02, 0); add(disc, box(0.05, 0.01, 0.3), mat(0x8a8a88), 0.28, 0.03, 0); add(drive, box(0.07, 0.04, 0.62), mat(0x8a8a88), 0.36, 0.22, 0.34).rotation.y = 0.5;
+
+  // ---- 2. one hour of blocks: 6 and 30
+  const race = group(), RS = 0.62, cube = box(0.52, 0.52, 0.52);
+  const lane = (n, cols, x0, color) => Array.from({ length: n }, (_, i) => { const m = add(race, cube, mat(color)); m.userData = { x: x0 + (i % cols) * RS, y: Math.floor(i / cols) * RS, t: (i + 1) / n }; return m; });
+  const laneA = lane(6, 1, -2.35, C.grey), laneB = lane(30, 5, -0.55, C.hot);
+  label(race, "Bitcoin", -2.35, -0.72, 0.4); label(race, "BTCX", 0.69, -0.72, 0.4);
+  let hour = 0;
+
+  // ---- 3. power as volume, true to scale; then the same cube among all the world's electricity
+  const power = group(), EDGE = Math.cbrt(N.ratio), BIG = 3.3, CELL = 0.3;
+  const giant = add(power, box(1, 1, 1), mat(C.strong)), tiny = add(power, box(1, 1, 1), mat(C.hot));
+  const pole = add(power, box(0.018, 1, 0.018), mat(C.hot)); pole.castShadow = false;
+  const tagBtc = label(power, "Bitcoin", 0, 0, 0), tagBtcx = label(power, "BTCX", 0, 0, 0);
+  const HOME = 109, world = new THREE.InstancedMesh(box(0.24, 0.24, 0.24), mat(C.pale), 200); world.castShadow = world.receiveShadow = true; world.frustumCulled = false; power.add(world);
+  const cell = (i) => [(i % 20 - 9.5) * CELL, (9 - Math.floor(i / 20)) * CELL + 0.12];
+
+  // ---- 4. a day of sun: what panels deliver, and what is missing for mining
+  const day = group(), W = 0.245, NEED = 1.35, unit = box(0.2, 1, 0.9);
+  const hours = Array.from({ length: 24 }, (_, h) => { const s = Math.max(0, Math.sin((h + 0.5 - 6) / 12 * Math.PI)) * 2.5, x = (h - 11.5) * W; return { h, s, x, sun: add(day, unit, mat(C.pale), x), gap: s < NEED ? add(day, unit, mat(C.strong), x) : null }; });
+  const ball = add(day, new THREE.SphereGeometry(0.34, 40, 28), new THREE.MeshBasicMaterial({ color: dark ? 0xffffff : 0xfffdf5 })); ball.castShadow = false;
+  label(day, "0:00", -2.7, -0.3, 0.6, 1.6, 0.2); label(day, "12:00", 0, -0.3, 0.6, 1.6, 0.2); label(day, "24:00", 2.7, -0.3, 0.6, 1.6, 0.2);
+  const missing = [label(day, "missing", -2.05, NEED + 0.38, -0.45, 2, 0.24), label(day, "missing", 2.05, NEED + 0.38, -0.45, 2, 0.24)];
+  let clock = 0;
+
+  // ---- 5. a hundred blocks, and who finds them
+  const pools = group(), PS = 0.36, heap = new THREE.InstancedMesh(box(0.31, 0.31, 0.31), mat(0xffffff), 100); heap.castShadow = heap.receiveShadow = true; heap.frustumCulled = false; pools.add(heap);
+  const spot = [], shades = [];
+  N.pools.forEach(([name, share], p) => { const n = Math.round(share), cx = (p - 1) * 1.95; for (let i = 0; i < n; i++) { spot.push([cx + (i % 3 - 1) * PS, Math.floor(i / 9) * PS, -0.6 + (Math.floor(i / 3) % 3 - 1) * PS]); shades.push(C.strong); } label(pools, `${name} ${n} %`, cx, Math.ceil(n / 9) * PS + 0.3, -1.1, 2.6, 0.23).userData.late = true; });
+  for (let i = 0; spot.length < 100; i++) { spot.push([(i % 13 - 6) * 0.42, 0, 0.75 + Math.floor(i / 13) * 0.5]); shades.push(C.pale); }
+  shades.forEach((c, i) => heap.setColorAt(i, new THREE.Color(c)));
+
+  const o = new THREE.Object3D(), ratioText = document.getElementById("s-ratio");
+  const show = (g, from, to) => { const s = between(from - 0.58, from - 0.2) * (1 - between(to + 0.4, to + 0.62)); g.visible = s > 0.002; g.scale.setScalar(Math.max(0.001, s)); return s; };
+  return ({ at, dt, time }) => {
+    // the stack, at the start and again at the end
+    const last = at > 5, s1 = last ? between(7.42, 7.8) : 1 - between(2.4, 2.62);
+    stack.visible = s1 > 0.002; stack.scale.setScalar(Math.max(0.001, s1));
+    if (stack.visible) {
+      const same = between(0.35, 0.85) * (1 - between(1.45, 1.85)), work = between(1.5, 1.95), split = last ? 0 : same, tool = last ? 1 : work;
+      base.forEach((m, i) => { m.position.set(0, i * mix(0.52, 0.86, split) + (last ? 0 : -0.2 * work), Math.sin(i * 2.1) * 0.12 * split); });
+      engine.forEach((pair, i) => pair.forEach((m, k) => {
+        const lift = 2.08 + i * 0.52 + split * 3.4 + (last ? 0 : -0.2 * work); m.position.set((k ? 1 : -1) * SIDE, lift, 0); m.scale.setScalar(Math.max(0.001, 1 - split)); m.visible = split < 0.99;
+        if (i === 3 && !last) m.position.z = 0.45 * work;
+      }));
+      const topY = 4.05 + split * 3.4;
+      names.forEach((n, k) => { n.position.set((k ? 1 : -1) * SIDE, topY + 0.3 + 0.95 * tool, 0); n.material.opacity = 1 - split; });
+      [asic, drive].forEach((g, k) => { g.visible = tool > 0.01 && split < 0.5; g.scale.setScalar(Math.max(0.001, tool)); g.position.set((k ? 1 : -1) * SIDE, (k ? 4.15 : 4.32) + (1 - tool) * 0.8 - (last ? 0 : 0.2), 0); });
+      fans.forEach((f) => { f.rotation.z = -time * 14; }); disc.rotation.y = -time * 1.5; drive.rotation.x = 0.28;
+    }
+
+    // an hour of blocks, played once when the step comes up
+    if (show(race, 3, 3) > 0.3) hour = still ? 1 : Math.min(1, hour + dt / 6); else if (!race.visible) hour = 0;
+    if (race.visible) { race.position.y = 0.55; for (const m of [...laneA, ...laneB]) { const { x, y, t } = m.userData, fall = clamp((hour - t + 0.03) / 0.03); m.visible = fall > 0; m.position.set(x, y + (1 - fall) * (1 - fall) * 1.6, 0); } }
+
+    // power: both cubes start equal, then Bitcoin's grows to its true volume while the view pulls back
+    const p = show(power, 4, 5), grow = ease((at - 3.7) / 0.62), far = between(4.5, 4.92);
+    if (power.visible) {
+      const edge = Math.pow(EDGE, grow), big = mix(1.3, BIG, grow), small = big / edge, [cx, cy] = cell(HOME);
+      const size = mix(big, 0.24, far); giant.scale.setScalar(size); giant.position.set(mix(mix(-1.1, -0.75, grow), cx, far), mix(big / 2, cy, far), 0);
+      const tx = mix(1.1, 2.1, grow); tiny.scale.setScalar(Math.max(0.001, small * (1 - far))); tiny.position.set(tx, small / 2, 0.6);
+      const mast = 0.75 * grow * (1 - far); pole.scale.y = Math.max(0.001, mast); pole.position.set(tx, small + mast / 2 + 0.06, 0.6);
+      tagBtc.position.set(giant.position.x, big + 0.3, -big / 2); tagBtc.material.opacity = 1 - far * 2; tagBtcx.position.set(tx, small + mast + 0.28, 0.6); tagBtcx.material.opacity = 1 - far * 2;
+      world.visible = far > 0.01;
+      if (world.visible) { for (let i = 0; i < 200; i++) { const [x, y] = cell(i), t = i === HOME ? 0 : ease(far * 2.2 - Math.hypot(x - cx, y - cy) / 5); o.position.set(x, y, 0); o.scale.setScalar(Math.max(0.0001, t)); o.updateMatrix(); world.setMatrixAt(i, o.matrix); } world.instanceMatrix.needsUpdate = true; }
+      if (ratioText) { const r = Math.pow(edge, 3), k = Math.pow(10, Math.max(0, Math.floor(Math.log10(r)) - 1)); ratioText.textContent = `${(Math.round(r / k) * k).toLocaleString("en-US")} times`; }
+    }
+
+    // the sun crosses the sky; its hours fill up, and the missing part stays dark
+    if (show(day, 6, 6) > 0.3) clock = still ? 24 : clock + dt * 4; else if (!day.visible) clock = 0;
+    if (day.visible) {
+      day.position.y = 0.5; const now = clock % 24, a = (now - 6) / 12 * Math.PI, seen = still ? 24 : clock;
+      ball.position.set((now - 12) * W, Math.sin(a) * 3.1 + 0.25, -0.7); ball.visible = Math.sin(a) > -0.02;
+      hours.forEach(({ h, s, sun, gap }) => { const t = ease(seen - h), v = Math.max(0.001, s * t); sun.scale.y = v; sun.position.y = v / 2; sun.visible = s > 0; if (gap) { const m = Math.max(0.001, (NEED - s) * t); gap.scale.y = m; gap.position.y = s + m / 2; } });
+      missing[0].material.opacity = ease(seen - 4); missing[1].material.opacity = ease(seen - 21);
+    }
+
+    // a hundred equal blocks gather in a few hands
+    show(pools, 7, 7);
+    if (pools.visible) {
+      const pile = clamp((at - 6.72) / 0.5); pools.position.y = 0.35;
+      for (let i = 0; i < 100; i++) { const t = ease(pile * 1.5 - (i % 10) * 0.05), k = i * 37 % 100, fx = (k % 10 - 4.5) * 0.5, fz = (Math.floor(k / 10) - 4.5) * 0.34; o.position.set(mix(fx, spot[i][0], t), spot[i][1] * t + Math.sin(t * Math.PI) * 0.9 + 0.155, mix(fz, spot[i][2], t)); o.scale.setScalar(1); o.updateMatrix(); heap.setMatrixAt(i, o.matrix); }
+      heap.instanceMatrix.needsUpdate = true; pools.children.forEach((c) => { if (c.userData.late) c.material.opacity = ease(pile * 3 - 2); });
+    }
+
+    const flat = between(4.5, 4.9) * (1 - between(5.5, 5.9)), high = between(6.5, 6.9) * (1 - between(7.45, 7.8)), low = Math.max(between(2.45, 2.8) * (1 - between(7.45, 7.8)), between(0.35, 0.85) * (1 - between(1.45, 1.85)) * 0.8);
+    return { az: mix(0.36, 0.14, flat), pol: mix(1.24, 1.0, high), y: mix(mix(2.45, 1.75, low), 1.0, high) };
+  };
+});
+</script>
+
 </body>
 </html>

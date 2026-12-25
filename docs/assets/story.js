@@ -1,4 +1,4 @@
-/* Scroll story, shared by the home page and "How it works". */
+/* Scroll story, shared by all pages with a 3D model. */
 // ---- story: the stage stays put while the page scrolls through the steps
 (function () {
   const story = $("story"), steps = [...story.querySelectorAll(".step")], n = steps.length - 1;
@@ -13,6 +13,9 @@
     now = i;
     steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
   }
+  // links to a step, such as comparison.html#energy, scroll to where it is on stage
+  const jump = () => { const i = steps.findIndex((s) => s.id && s.id === location.hash.slice(1)); if (i >= 0 && !story.classList.contains("flat")) scrollTo({ top: start() + length() * Math.min(1, (i + (i ? 0.25 : 0)) / n), behavior: "instant" }); };
+  addEventListener("load", () => setTimeout(jump)); addEventListener("hashchange", jump);
   // if the 3D library cannot load, show the steps as a plain list
   setTimeout(() => { if (!document.querySelector("#drive3d.ready") && scrollY < 50) story.classList.add("flat"); }, 8000);
   addEventListener("scroll", update, { passive: true }); addEventListener("resize", () => { measure(); update(); }); measure(); update();

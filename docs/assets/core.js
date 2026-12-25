@@ -137,22 +137,11 @@ addEventListener("load", openHash); addEventListener("hashchange", openHash);
   document.querySelectorAll(".nav .links a[data-p]").forEach((a) => { if (a.dataset.p === page) a.classList.add("on"); });
   const b = document.querySelector(".burger"), n = document.querySelector(".nav");
   if (b) b.addEventListener("click", () => { n.classList.toggle("open"); b.setAttribute("aria-expanded", n.classList.contains("open")); });
-  const st = document.getElementById("foot-stamp");
-  if (st && D) st.innerHTML = `Data: block ${fmt(D.tip)}, ${D.tip_time}`;
 })();
 
 const R = window.RESEARCH;
 
-// a storage block seen from the front left: face, top and side, with writing on it (Comparison, History)
-function slab(parent, { x, y, w, h, dx, dy, cls, text }) {
-  const s = el("g", { class: `slab ${cls}` }, parent), top = `M${x} ${y}l${dx} ${-dy}h${w}l${-dx} ${dy}z`, side = `M${x + w} ${y}l${dx} ${-dy}v${h}l${-dx} ${dy}z`;
-  el("path", { d: `M${x} ${y}h${w}v${h}h${-w}z` }, s);
-  for (const [d, c] of [[top, "lit"], [side, "shade"]]) { el("path", { d }, s); el("path", { d, class: c }, s); }
-  el("text", { x: x + w / 2, y: y + h / 2 + 6 }, s).textContent = text;
-  return s;
-}
-
-// slides fade in once they reach the middle of the screen (Get BTCX, History)
+// slides fade in once they reach the middle of the screen (Get BTCX)
 function revealSlides() {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("on"); }), { rootMargin: "0px 0px -35% 0px" });
   document.querySelectorAll(".slide").forEach((s) => io.observe(s));

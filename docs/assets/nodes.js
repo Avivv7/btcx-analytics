@@ -1,9 +1,8 @@
 /* Nodes page: map, countries to jump to, software versions. One small block stands for one node. */
 (function () {
   const N = D && D.nodes;
-  if (!N) { $("nodes-lead").textContent = "Node scan not included in this export (run publish.py without --no-nodes)."; for (const id of ["map", "versions"]) $(id).style.display = "none"; return; }
+  if (!N) { $("nodes-title").textContent = "Node scan not included in this export (run publish.py without --no-nodes)."; for (const id of ["map", "versions"]) $(id).style.display = "none"; return; }
   $("nodes-title").textContent = `${fmt(N.reachable)} nodes in ${fmt(N.countries.length)} countries`;
-  $("nodes-lead").textContent = `We asked ${fmt(N.known)} known addresses and ${fmt(N.reachable)} answered. Nodes behind a home router usually cannot, so the real number is higher. Locations are approximate.`;
   let chosen = null; // the country zoomed to; a redraw (rotated phone, theme change) goes back to it
   const draw = () => { if (!window.WORLD || !N.points.length) return; drawMap(N); if (chosen) mapFocus(chosen); };
   draw(); let t, w = innerWidth; addEventListener("resize", () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(draw, 200); });
