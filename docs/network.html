@@ -6,27 +6,31 @@
 <title>BTCX network: capacity, signers, coins</title>
 <meta name="description" content="Capacity, block-signer concentration and coin distribution of the Bitcoin-PoCX (BTCX) network, read from a full node.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<div class="notice"><div class="in"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span></div></div>
 <nav class="nav"><div class="in">
-  <a class="brand" href="index.html"><span class="mark"><img src="logo.svg" alt="" width="30" height="30"></span><span><b>BTCX</b><i>.analytics</i></span></a>
-  <button class="burger" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
-  <div class="links"><a data-p="index" href="index.html">Facts</a><a data-p="nodes" href="nodes.html">Nodes</a><a data-p="network" href="network.html">Network</a><a data-p="research" href="research.html">Research</a>
-    <a class="pill" href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></div>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <ul class="links">
+    <li class="sub"><a data-p="facts" href="facts.html">Facts</a><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></li>
+    <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
+    <li class="sub"><a data-p="network" href="network.html">Network</a><ul><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></li>
+    <li class="sub"><a data-p="research" href="research.html">Research</a><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#timeline">Timeline</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#btcx">What BTCX changes</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></li>
+    <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
 </div></nav>
 
+<header class="page-head"><div class="in"><div class="crumbs"><a href="index.html">Home</a> / Network</div>
+    <h1>Who really runs BTCX?</h1>
+    <p>Hard-drive mining promises decentralization. These numbers show how it actually looks: capacity, who signs the blocks and who holds the coins.</p></div></header>
+
 <div class="wrap" id="top">
-  <header class="page-head"><span class="eyebrow">Network</span><h1>Who really <span class="hl">runs</span> BTCX?</h1>
-    <p>Hard-drive mining promises decentralization. These numbers show how it actually looks: capacity, who signs the blocks and who holds the coins. Read straight from a Bitcoin-PoCX full node, every table downloadable.</p></header>
-  <section class="tiles" id="tiles" style="margin-top:26px"></section>
+  <section class="tiles" id="tiles"></section>
   <section class="sec" id="network">
-    <span class="eyebrow">01 · Capacity</span>
     <h2>Capacity came, capacity went</h2>
-    <p class="lead">Two-week windows since genesis. Capacity is estimated from the median base target; signers are the addresses that signed blocks (a pool's forging address, or a solo miner).</p>
+    <p class="lead">Every point covers two weeks. A signer is the address that signed a block: a pool or a solo miner.</p>
     <div class="grid2">
       <div class="card">
         <h3>Estimated network capacity</h3>
@@ -41,6 +45,8 @@
         <div class="chart" id="c-conc"></div>
         <details><summary>Show table</summary><div class="scroll" id="t-conc"></div></details>
       </div>
+    </div>
+    <details class="more"><summary>More charts: distinct signers and transactions</summary><div class="grid2">
       <div class="card">
         <h3>Distinct block signers</h3>
         <p class="desc">Different addresses that signed at least one block in the window</p>
@@ -53,11 +59,10 @@
         <div class="chart" id="c-tx"></div>
         <details><summary>Show table</summary><div class="scroll" id="t-tx"></div></details>
       </div>
-    </div>
+    </div></details>
   </section>
 
   <section class="sec" id="signers">
-    <span class="eyebrow">02 · Signers</span>
     <h2>Who signs the blocks</h2>
     <p class="lead" id="signers-lead"></p>
     <div class="card"><div class="bars" id="b-signers"></div>
@@ -65,30 +70,27 @@
   </section>
 
   <section class="sec" id="coins">
-    <span class="eyebrow">03 · Coins</span>
     <h2>Where the coins sit</h2>
-    <p class="lead">Balances per address from the node's UTXO set. One entity can control many addresses, and one address can belong to a pool or service.</p>
+    <p class="lead">Balances per address. One person can own many addresses, and one address can belong to a pool.</p>
     <div id="rich"></div>
   </section>
 
 </div>
 
-<footer><div class="in">
-  <div>
-    <h4>Method &amp; caveats</h4>
-    <ul>
-      <li>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>.</li>
-      <li>Research figures link to their sources on the <a href="research.html#sources">Research page</a>; every table there can be downloaded as CSV or JSON.</li>
-      <li>Capacity is an estimate. Signers are not owners: with forging assignments, a pool signs blocks for plots it does not own.</li>
-      <li>Only nodes accepting incoming connections are counted. Locations are approximate (city level); no IP addresses are published.</li>
-    </ul>
+<footer>
+  <svg class="web" viewBox="0 0 1230 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 95L130 18L235 145M130 18L455 60L0 0M455 60L700 96L1065 88L1230 40M1065 88L1010 0M1065 88L1120 0L1230 90"/><circle class="o" cx="130" cy="18" r="13"/><circle class="o" cx="235" cy="145" r="13"/><circle cx="455" cy="60" r="13"/><circle class="o" cx="700" cy="96" r="13"/><circle cx="1065" cy="88" r="13"/></svg>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <div class="in cols">
+    <div class="method"><h4>Method and caveats:</h4>
+      <p>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>. Research figures link to their <a href="research.html#sources">sources</a>.</p>
+      <p>Capacity is an estimate. Node locations are approximate, and no IP addresses are published.</p>
+    </div>
+    <div><h4>Facts:</h4><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></div>
+    <div><h4>Live data:</h4><ul><li><a href="nodes.html">Node map</a></li><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></div>
+    <div><h4>Research:</h4><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></div>
   </div>
-  <div>
-    <h4>About</h4>
-    <p style="margin:0 0 10px">Independent community project, not affiliated with the PoC Consortium. Not financial advice.</p>
-    <p style="margin:0" id="foot-stamp"></p>
-  </div>
-</div></footer>
+  <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
+</footer>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
 <script src="assets/core.js"></script>

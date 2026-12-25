@@ -6,92 +6,91 @@
 <title>Proof of space: from the papers to BTCX</title>
 <meta name="description" content="The research behind Bitcoin-PoCX: the 2013 proof-of-space papers, why Burstcoin/Signum and Chia fell short, and what BTCX does differently. All data downloadable.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<div class="notice"><div class="in"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span></div></div>
 <nav class="nav"><div class="in">
-  <a class="brand" href="index.html"><span class="mark"><img src="logo.svg" alt="" width="30" height="30"></span><span><b>BTCX</b><i>.analytics</i></span></a>
-  <button class="burger" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
-  <div class="links"><a data-p="index" href="index.html">Facts</a><a data-p="nodes" href="nodes.html">Nodes</a><a data-p="network" href="network.html">Network</a><a data-p="research" href="research.html">Research</a>
-    <a class="pill" href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></div>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <ul class="links">
+    <li class="sub"><a data-p="facts" href="facts.html">Facts</a><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></li>
+    <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
+    <li class="sub"><a data-p="network" href="network.html">Network</a><ul><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></li>
+    <li class="sub"><a data-p="research" href="research.html">Research</a><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#timeline">Timeline</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#btcx">What BTCX changes</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></li>
+    <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
 </div></nav>
 
-<div class="wrap">
-  <header class="page-head"><span class="eyebrow">Research</span><h1>Twelve years of <span class="hl">proof of space</span></h1>
-    <p>Proof of space began as a cryptography paper in 2013. Burstcoin put it into practice in 2014, Chia scaled it up in 2021, and both ran into walls. This page traces what happened and why, with every figure linked to its source and every table available as CSV or JSON.</p></header>
+<header class="page-head"><div class="in"><div class="crumbs"><a href="index.html">Home</a> / Research</div>
+    <h1>Twelve years of proof of space</h1>
+    <p>Proof of space began as a cryptography paper in 2013. Burstcoin put it into practice in 2014, Chia scaled it up in 2021, and both ran into walls. This is what happened, and why.</p></div></header>
 
-  <section class="sec" id="papers" style="margin-top:40px">
-    <span class="eyebrow">01 · Origins</span>
+<div class="wrap">
+
+  <section class="sec" id="papers">
     <h2>Two papers, one idea</h2>
-    <p class="lead">In 2013, two research groups independently proposed proving that you hold disk space instead of proving that you burned computation. Both papers are freely available from the IACR Cryptology ePrint Archive.</p>
+    <p class="lead">In 2013, two research groups independently proposed proving that you hold disk space instead of proving that you burned computation.</p>
     <div class="grid2" id="paper-cards"></div>
-    <div class="card" style="margin-top:18px"><h3>Further reading</h3><p class="desc">Work that connects the papers to real currencies</p><div id="further"></div></div>
+    <details class="more"><summary>Further reading</summary><div id="further"></div></details>
   </section>
 
   <section class="sec" id="timeline">
-    <span class="eyebrow">02 · Timeline</span>
     <h2>From paper to network</h2>
-    <div class="card"><ul class="tl" id="tl"></ul><div id="dl-tl"></div></div>
+    <ul class="tl" id="tl-short"></ul>
+    <details class="more"><summary>Show all events</summary><ul class="tl" id="tl"></ul><div id="dl-tl"></div></details>
   </section>
 
   <section class="sec" id="burst">
-    <span class="eyebrow">03 · Burstcoin / Signum</span>
     <h2>The first to do it, and why it faded</h2>
-    <p class="lead">Burstcoin was the first blockchain mined with hard drives and is still running as Signum. It proved that proof of capacity works. What held it back was everything around the idea.</p>
-    <div class="grid2"><div><ol class="fails" id="burst-fails"></ol><div class="lesson"><b>Lesson:</b> the concept was sound; the code base, the plot format and the economics were not. A capacity coin needs a battle-tested base and a plot format that cannot be shortcut.</div></div>
-      <div class="card"><h3>Burst / Signum in numbers</h3><p class="desc">With sources</p><div class="scroll" id="t-burst"></div><div id="dl-burst"></div></div></div>
+    <p class="lead">Burstcoin was the first blockchain mined with hard drives and is still running as Signum. The idea worked. Everything around it held it back.</p>
+    <div class="fails" id="burst-fails"></div>
+    <div class="lesson"><b>Lesson:</b> the concept was sound; the code base, the plot format and the economics were not. A capacity coin needs a battle-tested base and a plot format that cannot be shortcut.</div>
+    <details class="more"><summary>Burst / Signum in numbers, with sources</summary><div class="scroll" id="t-burst"></div><div id="dl-burst"></div></details>
   </section>
 
   <section class="sec" id="chia">
-    <span class="eyebrow">04 · Chia</span>
     <h2>Big money, big launch, long fall</h2>
-    <p class="lead">Chia brought proof of space to the mainstream with venture capital, a famous founder and a new cryptographic construction. It also showed how a capacity network can go wrong.</p>
-    <div class="grid2"><div><ol class="fails" id="chia-fails"></ol><div class="lesson"><b>Lesson:</b> a premine held by a company, a launch that wrecks the hardware market and a plot format that GPUs can compress all undermine the very promise of fair, low-energy mining.</div></div>
-      <div class="card"><h3>Chia in numbers</h3><p class="desc">With sources</p><div class="scroll" id="t-chia"></div><div id="dl-chia"></div></div></div>
+    <p class="lead">Chia made proof of space famous, and showed how a capacity network can go wrong.</p>
+    <div class="fails" id="chia-fails"></div>
+    <div class="lesson"><b>Lesson:</b> a premine held by a company, a launch that wrecks the hardware market and a plot format that GPUs can compress all undermine the very promise of fair, low-energy mining.</div>
+    <details class="more"><summary>Chia in numbers, with sources</summary><div class="scroll" id="t-chia"></div><div id="dl-chia"></div></details>
   </section>
 
   <section class="sec" id="peak">
-    <span class="eyebrow">05 · Peak and today</span>
     <h2>How much of the peak is left</h2>
-    <p class="lead">Current value as a share of the all-time high, one unit for everything. BTCX is included with live data from our node, for honesty: it is eight months old and its capacity has also fallen from its first peak.</p>
+    <p class="lead">Today's value as a share of the all-time high. BTCX has also fallen from its first peak.</p>
     <div class="card"><div class="bars" id="b-peak"></div><details><summary>Show table</summary><div class="scroll" id="t-peak"></div><div id="dl-peak"></div></details></div>
   </section>
 
   <section class="sec" id="btcx">
-    <span class="eyebrow">06 · What BTCX changes</span>
     <h2>The lessons, applied</h2>
-    <p class="lead">How Bitcoin-PoCX addresses each problem, as described by its developers. Where we could check a claim on our own node, we did; the rest is marked as the developers' statement.</p>
+    <p class="lead">How BTCX answers each problem, according to its developers.</p>
     <div class="card"><div class="scroll" style="max-height:none" id="t-take"></div><div id="dl-take"></div></div>
   </section>
 
   <section class="sec" id="sources">
-    <span class="eyebrow">07 · Data &amp; sources</span>
     <h2>Everything on this page, downloadable</h2>
-    <p class="lead">One file holds all research data: papers, timeline, figures and sources. The numbers in brackets throughout the site point here.</p>
-    <div class="card"><div class="dl" style="margin:0 0 14px"><button class="btn-s acc" id="dl-all" type="button">⇩ All research data (JSON)</button><a class="btn-s" href="research.js">research.js on GitHub Pages</a></div>
-      <ol class="srclist" id="srclist"></ol></div>
+    <p class="lead">The numbers in brackets across the site point to this list.</p>
+    <div class="dl"><button class="btn-s acc" id="dl-all" type="button">All research data (JSON)</button><a class="btn-s" href="research.js">research.js on GitHub Pages</a></div>
+      <details class="more" id="src-box"><summary>Show all sources</summary><ol class="srclist" id="srclist"></ol></details>
   </section>
 </div>
 
-<footer><div class="in">
-  <div>
-    <h4>Method &amp; caveats</h4>
-    <ul>
-      <li>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>.</li>
-      <li>Research figures link to their sources on the <a href="research.html#sources">Research page</a>; every table there can be downloaded as CSV or JSON.</li>
-      <li>Capacity is an estimate. Signers are not owners: with forging assignments, a pool signs blocks for plots it does not own.</li>
-      <li>Only nodes accepting incoming connections are counted. Locations are approximate (city level); no IP addresses are published.</li>
-    </ul>
+<footer>
+  <svg class="web" viewBox="0 0 1230 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 95L130 18L235 145M130 18L455 60L0 0M455 60L700 96L1065 88L1230 40M1065 88L1010 0M1065 88L1120 0L1230 90"/><circle class="o" cx="130" cy="18" r="13"/><circle class="o" cx="235" cy="145" r="13"/><circle cx="455" cy="60" r="13"/><circle class="o" cx="700" cy="96" r="13"/><circle cx="1065" cy="88" r="13"/></svg>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <div class="in cols">
+    <div class="method"><h4>Method and caveats:</h4>
+      <p>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>. Research figures link to their <a href="research.html#sources">sources</a>.</p>
+      <p>Capacity is an estimate. Node locations are approximate, and no IP addresses are published.</p>
+    </div>
+    <div><h4>Facts:</h4><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></div>
+    <div><h4>Live data:</h4><ul><li><a href="nodes.html">Node map</a></li><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></div>
+    <div><h4>Research:</h4><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></div>
   </div>
-  <div>
-    <h4>About</h4>
-    <p style="margin:0 0 10px">Independent community project, not affiliated with the PoC Consortium. Not financial advice.</p>
-    <p style="margin:0" id="foot-stamp"></p>
-  </div>
-</div></footer>
+  <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
+</footer>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
 <script src="research.js"></script>

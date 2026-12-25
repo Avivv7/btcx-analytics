@@ -48,7 +48,7 @@ function drawMap(N, opts = {}) {
       const lab = el("text", { class: "city" }, gLab);
       const lead = el("line", { class: "leader" }, gLead);
       g.addEventListener("mousemove", (e) => { if (dragging || !g._cl) return; e.stopPropagation(); const r = box.getBoundingClientRect(), cl = g._cl;
-        const rows = cl.items.slice(0, 8).map((p) => `<div class="row">${p.city}, ${p.country}<strong>${p.n}</strong></div>`).join("") + (cl.items.length > 8 ? `<div class="row">+${cl.items.length - 8} more</div>` : "");
+        const rows = cl.items.slice(0, 8).map((p) => `<div class="row">${esc(p.city)}, ${esc(p.country)}<strong>${p.n}</strong></div>`).join("") + (cl.items.length > 8 ? `<div class="row">+${cl.items.length - 8} more</div>` : "");
         showTip(box, e.clientX - r.left, e.clientY - r.top, `<b>${cl.items.length > 1 ? `${cl.items.length} locations · ${cl.n} nodes` : `${cl.n} node${cl.n > 1 ? "s" : ""}`}</b>${rows}${cl.items.length > 1 ? '<div class="row" style="margin-top:4px">Click to zoom in</div>' : ""}`); });
       g.addEventListener("mouseleave", hideTip);
       g.addEventListener("click", () => { if (dragging || !g._cl || g._cl.items.length < 2) return; hideTip(); zoomAt(2.4, g._cl.x, g._cl.y); });
@@ -57,7 +57,7 @@ function drawMap(N, opts = {}) {
     return pool[i];
   }
 
-  box.insertAdjacentHTML("beforeend", `<div class="mapctl"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset view" style="font-size:15px">⟲</button></div><div class="maphint">Scroll or pinch to zoom · drag to pan</div><div class="loading-detail">Loading detailed borders…</div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="mapctl"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset view">⟲</button></div><div class="maphint">Scroll or pinch to zoom · drag to pan</div><div class="loading-detail">Loading detailed borders…</div>`);
 
   const radius = (n, zoom) => 6 + 3 * Math.sqrt(n) + Math.min(3, zoom * 0.25);
   let raf = 0;
@@ -65,7 +65,7 @@ function drawMap(N, opts = {}) {
     v.w = Math.min(BASE.w, Math.max(BASE.w / MAXZ, v.w)); v.h = v.w * BASE.h / BASE.w;
     v.x = Math.min(BASE.x + BASE.w - v.w, Math.max(BASE.x, v.x)); v.y = Math.min(BASE.y + BASE.h - v.h, Math.max(BASE.y, v.y));
     svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
-    mapView = { ...v };
+    mapView = { ...v }; svg.classList.toggle("zoomed", v.w < BASE.w); // unzoomed, touch scrolls the page
     if (!raf) raf = requestAnimationFrame(layout);
     if (BASE.w / v.w >= 2.5) loadDetail();
   }
@@ -151,7 +151,7 @@ function drawMap(N, opts = {}) {
     v.x = cx - (cx - v.x) * s; v.y = cy - (cy - v.y) * s; v.w = nw; apply();
   }
   const toSvg = (clientX, clientY) => { const r = box.getBoundingClientRect(); return [v.x + (clientX - r.left) / r.width * v.w, v.y + (clientY - r.top) / r.height * v.h]; };
-  svg.addEventListener("wheel", (e) => { e.preventDefault(); hideTip(); const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.0022), cx, cy); }, { passive: false });
+  svg.addEventListener("wheel", (e) => { if (e.deltaY > 0 && v.w >= BASE.w) return; e.preventDefault(); hideTip(); const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.0022), cx, cy); }, { passive: false });
   svg.addEventListener("dblclick", (e) => { const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(2, cx, cy); });
   const ptrs = new Map(); let last = null, pinch = null;
   svg.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY];

@@ -6,6 +6,7 @@ const fmt = (n, d = 0) => n == null ? "–" : Number(n).toLocaleString("en-US", 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const shortDate = (s) => { const [y, m, d] = s.split("-"); return `${+d} ${MONTHS[+m - 1]}`; };
 const shortAddr = (a) => a.length > 22 ? a.slice(0, 12) + "…" + a.slice(-6) : a;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`); // for text that comes from other nodes or services
 const tip = $("tip");
 const NS = "http://www.w3.org/2000/svg";
 function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
@@ -100,7 +101,7 @@ function table(id, cols, rows) {
 }
 
 function tile(label, value, note, warn) {
-  return `<div class="tile${warn ? " alert" : ""}"><div class="label">${label}</div><div class="value">${value}</div>${note ? `<div class="note${warn ? " warn" : ""}">${warn ? "⚠ " : ""}${note}</div>` : ""}</div>`;
+  return `<div class="tile${warn ? " alert" : ""}"><div class="label">${label}</div><div class="value">${value}</div>${note ? `<div class="note${warn ? " warn" : ""}">${note}</div>` : ""}</div>`;
 }
 
 // CSV/JSON download of exactly the data a chart or table shows.
@@ -121,8 +122,14 @@ function dlButtons(name, cols, rows, json) {
     box.querySelector("[data-f=csv]").onclick = () => download(name + ".csv", toCSV(cols, rows));
     box.querySelector("[data-f=json]").onclick = () => download(name + ".json", JSON.stringify(json ?? rows, null, 2), "application/json");
   });
-  return `<div class="dl" id="${id}"><button class="btn-s" data-f="csv" type="button">⇩ CSV</button><button class="btn-s" data-f="json" type="button">⇩ JSON</button></div>`;
+  return `<div class="dl" id="${id}"><button class="btn-s" data-f="csv" type="button">CSV</button><button class="btn-s" data-f="json" type="button">JSON</button></div>`;
 }
+
+// put download buttons after a table, replacing the ones from an earlier render
+function dlAfter(id, html) { const n = $(id).nextElementSibling; if (n && n.classList.contains("dl")) n.remove(); $(id).insertAdjacentHTML("afterend", html); }
+// a link to something inside a closed <details> opens it
+function openHash() { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (!t) return; for (let d = t.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; t.scrollIntoView({ block: t.id.startsWith("src-") ? "center" : "start" }); }
+addEventListener("load", openHash); addEventListener("hashchange", openHash);
 
 // nav: highlight current page, mobile menu
 (function () {
@@ -131,7 +138,7 @@ function dlButtons(name, cols, rows, json) {
   const b = document.querySelector(".burger"), n = document.querySelector(".nav");
   if (b) b.addEventListener("click", () => { n.classList.toggle("open"); b.setAttribute("aria-expanded", n.classList.contains("open")); });
   const st = document.getElementById("foot-stamp");
-  if (st && D) st.innerHTML = `Chain data: block ${fmt(D.tip)} (${D.tip_time})<br>Generated ${D.generated}`;
+  if (st && D) st.innerHTML = `Data: block ${fmt(D.tip)}, ${D.tip_time}`;
 })();
 
 // Citations: stable numbers = position in RESEARCH.sources; links go to the list on research.html.

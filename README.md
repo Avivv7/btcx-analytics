@@ -94,11 +94,12 @@ is then served at `https://<user>.github.io/btcx-analytics/`. Re-run and commit 
 whenever you want to refresh it. The export contains no IP addresses (nodes are aggregated by
 city, country and version).
 
-The site has four pages:
+The site has a home page and four areas:
 
 | Page | File | Content |
 |---|---|---|
-| Facts | `docs/index.html` | Bitcoin vs BTCX, energy estimate, who can mine, short history |
+| Home | `docs/index.html` | What BTCX is, live figures, way into the four areas |
+| Facts | `docs/facts.html` | Energy, who can mine, fair launch, Bitcoin vs BTCX |
 | Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions, all locations |
 | Network | `docs/network.html` | Capacity, block-signer concentration, rich list |
 | Research | `docs/research.html` | Proof-of-space papers, Burstcoin/Signum, Chia, what BTCX changes, all sources |
@@ -127,3 +128,6 @@ Issues and pull requests welcome: more metrics, Tor support for `nodes.py`, char
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The layout is modelled on [bitcoin.org](https://bitcoin.org); this project is not affiliated with it.
+Titillium Web is bundled under the SIL Open Font License (`docs/assets/fonts/OFL.txt`).

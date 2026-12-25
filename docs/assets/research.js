@@ -6,18 +6,21 @@
 
   // papers
   $("paper-cards").innerHTML = R.papers.map((p) => `<div class="card paper"><div class="doc"><i style="top:18px"></i><i style="top:28px;right:24px"></i><i style="top:38px"></i><i style="top:48px;right:30px"></i><b>${p.year}</b></div>
-    <div><h3>${p.title}</h3><div class="meta">${p.authors}<br>${p.where}<br>${p.published}</div><p style="margin:0;font-size:15px">${p.idea}</p>
-    <div class="acts"><a class="btn-s acc" href="${p.pdf}">⇩ PDF (open access)</a><a class="btn-s" href="${url(p.page)}">ePrint page</a><a class="btn-s" href="${url(p.doi)}">Publisher DOI</a>${p.alt ? `<a class="btn-s" href="${url(p.alt)}">Conference PDF</a>` : ""}</div></div></div>`).join("");
-  $("further").innerHTML = `<ul class="srclist" style="color:var(--text-primary)">${R.further.map((f) => `<li><a href="${url(f.src)}"><b>${f.title}</b></a> (${f.year}). <span style="color:var(--text-secondary)">${f.note}</span></li>`).join("")}</ul>`;
+    <div><h3>${p.title}</h3><div class="meta">${p.key}</div><p>${p.idea.split(/(?<=\.) /)[0]}</p>
+    <div class="acts"><a class="btn-s acc" href="${p.pdf}">Read the paper (PDF)</a></div><details><summary>Publication details</summary><p>${p.authors}<br>${p.where}<br>${p.published}</p><p><a href="${url(p.page)}">ePrint page</a> · <a href="${url(p.doi)}">Publisher DOI</a>${p.alt ? ` · <a href="${url(p.alt)}">Conference PDF</a>` : ""}</p></details></div></div>`).join("");
+  $("further").innerHTML = `<ul class="srclist">${R.further.map((f) => `<li><a href="${url(f.src)}"><b>${f.title}</b></a> (${f.year}). <span style="color:var(--text-secondary)">${f.note}</span></li>`).join("")}</ul>`;
 
   // timeline
-  $("tl").innerHTML = R.timeline.map((t) => `<li class="${t.who === "paper" ? "res" : t.who}"><div class="when">${t.date}</div><div class="what"><span class="who ${t.who === "paper" ? "res" : t.who}">${t.who === "paper" ? "research" : t.who}</span><b>${t.what}</b>${c(t.src)}<span>${t.detail}</span></div></li>`).join("");
+  const event = (t) => `<li class="${t.who === "paper" ? "res" : t.who}"><div class="when">${t.date}</div><div class="what"><span class="who ${t.who === "paper" ? "res" : t.who}">${{ paper: "Research", burst: "Burst", chia: "Chia", btcx: "BTCX" }[t.who]}</span><b>${t.what}</b>${c(t.src)}<span>${t.detail}</span></div></li>`;
+  const main = ["2013", "Aug 2014", "Apr 2021", "Mar 2021", "3 May 2026"];
+  $("tl-short").innerHTML = R.timeline.filter((t) => main.includes(t.date)).map(event).join("");
+  $("tl").innerHTML = R.timeline.map(event).join("");
   $("dl-tl").innerHTML = dlButtons("proof-of-space-timeline", [{ h: "date", v: (r) => r.date }, { h: "project", v: (r) => r.who }, { h: "event", v: (r) => r.what }, { h: "detail", v: (r) => r.detail }, srcCol], R.timeline);
 
   // Burst + Chia
   for (const k of ["burst", "chia"]) {
     const P = R[k];
-    $(k + "-fails").innerHTML = P.lessons.map((l) => `<li><div><b>${l.t}</b><span>${l.d}${c(l.src)}</span></div></li>`).join("");
+    $(k + "-fails").innerHTML = P.lessons.map((l) => `<details><summary>${l.t}</summary><p>${l.d}${c(l.src)}</p></details>`).join("");
     table("t-" + k, [{ h: "Metric", f: (r) => r.metric }, { h: "Value", f: (r) => `<b>${r.value}</b>` }, { h: "", f: (r) => c(r.src) }], P.data);
     $("dl-" + k).innerHTML = dlButtons(k + "-data", [{ h: "metric", v: (r) => r.metric }, { h: "value", v: (r) => r.value }, srcCol], P.data);
   }
@@ -43,5 +46,6 @@
   $("srclist").insertAdjacentHTML("beforebegin", `<p class="desc" style="margin:0 0 8px">Static copies for scripts: ${["research.json","sources.csv","timeline.csv","burst.csv","chia.csv","bitcoin-vs-btcx.csv","peak-vs-today.csv"].map((f) => `<a href="data/${f}">${f}</a>`).join(" · ")}</p>`);
   $("srclist").innerHTML = SRC_IDS.map((id) => `<li id="src-${id}"><a href="${R.sources[id].url}">${R.sources[id].title}</a></li>`).join("");
   $("dl-all").onclick = () => download("btcx-research-data.json", JSON.stringify(R, null, 2), "application/json");
-  if (location.hash.startsWith("#src-")) { const t = document.querySelector(location.hash); if (t) { t.style.background = "var(--peach)"; t.scrollIntoView({ block: "center" }); } }
+  const mark = () => { document.querySelectorAll(".hit").forEach((e) => e.classList.remove("hit")); if (location.hash.startsWith("#src-")) document.getElementById(location.hash.slice(1))?.classList.add("hit"); };
+  mark(); addEventListener("hashchange", mark);
 })();

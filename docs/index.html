@@ -4,111 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BTCX: Bitcoin, mined with hard drives</title>
-<meta name="description" content="Bitcoin-PoCX (BTCX) in hard facts: what is the same as Bitcoin, what is different, how much energy it uses and who can mine it.">
+<meta name="description" content="Bitcoin-PoCX (BTCX) is Bitcoin Core mined with stored data instead of electricity. Facts, live network data and research.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <script>setTimeout(() => { const d = document.getElementById("drive3d"); if (d && !d.classList.contains("ready")) d.classList.add("fallback"); }, 6000);</script>
 </head>
 <body>
+<div class="notice"><div class="in"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span></div></div>
 <nav class="nav"><div class="in">
-  <a class="brand" href="index.html"><span class="mark"><img src="logo.svg" alt="" width="30" height="30"></span><span><b>BTCX</b><i>.analytics</i></span></a>
-  <button class="burger" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
-  <div class="links"><a data-p="index" href="index.html">Facts</a><a data-p="nodes" href="nodes.html">Nodes</a><a data-p="network" href="network.html">Network</a><a data-p="research" href="research.html">Research</a>
-    <a class="pill" href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></div>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <ul class="links">
+    <li class="sub"><a data-p="facts" href="facts.html">Facts</a><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></li>
+    <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
+    <li class="sub"><a data-p="network" href="network.html">Network</a><ul><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></li>
+    <li class="sub"><a data-p="research" href="research.html">Research</a><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#timeline">Timeline</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#btcx">What BTCX changes</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></li>
+    <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
+  </ul>
 </div></nav>
 
-<div class="wrap" id="top">
-  <section class="hero">
+<header class="mainhero" id="top">
+  <h1>Bitcoin's rules. Hard drives instead of power plants.</h1>
+  <p>Built on more than a decade of proof-of-space research and on the lessons of Burstcoin and Chia.</p>
+  <div class="cta"><a class="pill" href="facts.html">Get the facts</a><a class="ghost" href="network.html">See the live network</a></div>
+</header>
+<div class="ridge" id="ridge"></div>
+<div class="overview">
+    <p class="cap" id="ridge-cap"></p>
+    <h2>Get a quick overview of:</h2>
+    <div class="cards">
+      <a class="maincard" href="facts.html"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M10 4h20l7 7v31H10zM30 4v7h7M16 19h14M16 26h14M16 33h8"/></svg><b>Facts</b><span id="card-facts">BTCX in four points</span></a>
+      <a class="maincard" href="nodes.html"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19"/><path d="M4 23h38M23 4c-7 6-9 12-9 19s2 13 9 19c7-6 9-12 9-19s-2-13-9-19M7 13h32M7 33h32"/></svg><b>Nodes</b><span id="card-nodes">World map</span></a>
+      <a class="maincard" href="network.html"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42h38M8 42V28h7v14M20 42V8h7v34M32 42V19h7v23"/></svg><b>Network</b><span id="card-network">Capacity, signers, coins</span></a>
+      <a class="maincard" href="research.html"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 11C18 7 11 6 4 7v30c7-1 14 0 19 4 5-4 12-5 19-4V7c-7-1-14 0-19 4zM23 11v30"/></svg><b>Research</b><span id="card-research">From paper to network</span></a>
+    </div>
+  <a class="down" href="#what" aria-label="Continue"><svg viewBox="0 0 20 20"><path d="M10 1v17M4 12l6 6 6-6"/></svg></a>
+</div>
+
+<div class="wrap">
+  <section class="sec about" id="what">
     <div>
-      <span class="eyebrow">Bitcoin-PoCX · BTCX</span>
-      <h1 style="margin-top:14px">Bitcoin's rules. <span class="hl">Hard drives</span> instead of power plants.</h1>
-      <p>BTCX is Bitcoin Core with one change: blocks are won with stored data, not burned electricity. Same 21 million cap, same four-year halving rhythm, open to anyone with free storage.</p>
-      <div class="cta"><a class="pill" href="#facts">The hard facts</a><a class="ghost" href="research.html">Read the research</a></div>
-      <div class="small">Built on more than a decade of proof-of-space research and on the lessons of Burstcoin and Chia.</div>
+      <h2>What is BTCX?</h2>
+      <p class="lead">BTCX is Bitcoin Core with one change: blocks are won with stored data, not burned electricity.</p>
+      <ul class="mainlist">
+        <li><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><path d="M12 9h5a3 3 0 0 1 0 6h-5zM12 15h6a3 3 0 0 1 0 6h-6zM14 7v2M14 21v2"/></svg>Same 21 million cap</li>
+        <li><svg viewBox="0 0 30 30"><path d="M3 5v20h24M7 9h5v5h6v5h6v3"/></svg>Same four-year halving rhythm</li>
+        <li><svg viewBox="0 0 30 30"><rect x="4" y="3" width="22" height="24"/><circle cx="15" cy="12" r="6"/><path d="M15 12l5 9M8 23h4"/></svg>Open to anyone with free storage</li>
+      </ul>
     </div>
-    <div class="ticket-zone">
-      <div class="scribble">drag to rotate
-        <svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4c8-3 18-2 24 6"/><path d="M27 4l-1 7-7-1"/></svg></div>
-      <div id="drive3d" role="img" aria-label="3D model of a hard drive that comes apart into its components">
+    <figure>
+      <div id="drive3d" role="button" tabindex="0" aria-pressed="false" aria-label="3D model of a hard drive. Hover, tap or press Enter to take it apart.">
         <img class="drive-fallback" src="logo.svg" alt="">
-        <button id="drive-toggle" type="button" aria-pressed="false">Explode</button>
       </div>
-      <div class="sticker" id="sticker"></div>
-    </div>
+      <figcaption id="sticker"></figcaption>
+    </figure>
   </section>
 
-  <div class="livebar" id="live"></div>
-
-  <section class="sec" id="facts">
-    <span class="eyebrow">01 · Why it matters</span>
-    <h2>Six facts in one minute</h2>
-    <p class="lead">Each claim links to its source. The live numbers come straight from a BTCX full node.</p>
-    <div class="facts">
-      <div class="fact dark"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></svg></div><h3>Climate</h3><div class="big" id="f-ratio">–</div><p id="f-energy"></p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Anyone with storage can mine</h3><p id="f-access"></p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="4"/><path d="M12 11l4 5"/></svg></div><h3>A second life for old drives</h3><p id="f-reuse"></p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8"/></svg></div><h3>Fair launch, checkable</h3><div class="big" id="f-issued">–</div><p id="f-fair"></p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2-5 5-5s5 2 5 5M12 20c0-3 2-5 5-5s5 2 5 5"/></svg></div><h3>Pools without custody</h3><p id="f-pools"></p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0v15c-2-1.5-5-1.5-8 0z"/><path d="M20 5c-3-1.5-6-1.5-8 0v15c2-1.5 5-1.5 8 0z"/></svg></div><h3>12 years in the making</h3><p id="f-research"></p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="energy">
-    <span class="eyebrow">02 · Energy</span>
-    <h2>Power draw, side by side</h2>
-    <p class="lead">Continuous power for the whole network. Bitcoin from Cambridge's estimate; BTCX from the capacity measured on chain, multiplied by the power a hard drive draws per terabyte.</p>
-    <div class="card"><div class="energy" id="energy-bars"></div>
-      <details><summary>Show calculation</summary><div class="scroll" id="t-energy"></div><div id="dl-energy"></div></details></div>
-  </section>
-
-  <section class="sec" id="compare">
-    <span class="eyebrow">03 · Same and different</span>
-    <h2>What BTCX keeps from Bitcoin, and what it changes</h2>
-    <p class="lead">Protocol facts as published by the developers, checked against our own node where possible.</p>
-    <div class="card"><div class="scroll" style="max-height:none" id="t-compare"></div><div id="dl-compare"></div></div>
-  </section>
-
-  <section class="sec" id="history">
-    <span class="eyebrow">04 · From paper to network</span>
-    <h2>Tested in practice, then rebuilt</h2>
-    <p class="lead">Proof of space started as a cryptography paper in 2013. Burstcoin ran it first, Chia scaled it up, both hit walls. BTCX takes those lessons onto Bitcoin's code base.</p>
-    <div class="grid2">
-      <div class="card"><ul class="tl" id="tl-short"></ul></div>
-      <div class="card"><h3>What earlier attempts got wrong</h3><p class="desc">and how BTCX answers it</p><div class="scroll" style="max-height:none" id="t-take"></div>
-        <p style="margin:14px 0 6px"><a class="pill" href="research.html">Full research &amp; data</a></p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="honest"><div><h3>What the chain also shows</h3><p id="honest-text"></p></div><a class="pill" href="network.html">See the network data</a></div>
+  <section class="sec" id="now">
+    <h2 class="center">The network right now</h2>
+    <div class="tiles" id="live"></div>
+    <p class="center after" id="now-text"></p>
   </section>
 </div>
 
-<footer><div class="in">
-  <div>
-    <h4>Method &amp; caveats</h4>
-    <ul>
-      <li>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>.</li>
-      <li>Research figures link to their sources on the <a href="research.html#sources">Research page</a>; every table there can be downloaded as CSV or JSON.</li>
-      <li>Capacity is an estimate. Signers are not owners: with forging assignments, a pool signs blocks for plots it does not own.</li>
-      <li>Only nodes accepting incoming connections are counted. Locations are approximate (city level); no IP addresses are published.</li>
-    </ul>
+<footer>
+  <svg class="web" viewBox="0 0 1230 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 95L130 18L235 145M130 18L455 60L0 0M455 60L700 96L1065 88L1230 40M1065 88L1010 0M1065 88L1120 0L1230 90"/><circle class="o" cx="130" cy="18" r="13"/><circle class="o" cx="235" cy="145" r="13"/><circle cx="455" cy="60" r="13"/><circle class="o" cx="700" cy="96" r="13"/><circle cx="1065" cy="88" r="13"/></svg>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
+  <div class="in cols">
+    <div class="method"><h4>Method and caveats:</h4>
+      <p>Chain figures come from a Bitcoin-PoCX node's RPC interface and UTXO set and can be reproduced with the scripts on <a href="https://github.com/Avivv7/btcx-analytics">GitHub</a>. Research figures link to their <a href="research.html#sources">sources</a>.</p>
+      <p>Capacity is an estimate. Node locations are approximate, and no IP addresses are published.</p>
+    </div>
+    <div><h4>Facts:</h4><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></div>
+    <div><h4>Live data:</h4><ul><li><a href="nodes.html">Node map</a></li><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></div>
+    <div><h4>Research:</h4><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></div>
   </div>
-  <div>
-    <h4>About</h4>
-    <p style="margin:0 0 10px">Independent community project, not affiliated with the PoC Consortium. Not financial advice.</p>
-    <p style="margin:0" id="foot-stamp"></p>
-  </div>
-</div></footer>
+  <div class="bottom"><div class="in"><span>Independent community project, not affiliated with the PoC Consortium. Not financial advice. <a href="https://github.com/Avivv7/btcx-analytics/blob/main/LICENSE">MIT license</a></span><span id="foot-stamp"></span></div></div>
+</footer>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
-<script src="research.js"></script>
 <script src="assets/core.js"></script>
-<script src="assets/facts.js"></script>
+<script src="assets/home.js"></script>
 <script type="module">
 // Exploding 3D hard drive for the hero. three.js r160, no external models.
 import * as THREE from "three";
@@ -135,38 +112,32 @@ function init() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(32, 1, 1, 60);
   camera.position.set(7.0, 7.2, 9.6);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = 1.1;
-  controls.minPolarAngle = 0.25; controls.maxPolarAngle = 1.45;
-  controls.target.set(-0.3, 1.0, 0);
+  controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = 0.9;
+  controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.35;
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(4, 9, 5); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 });
+  const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(4, 10, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 22 });
   scene.add(key, new THREE.AmbientLight(0xffffff, 0.25));
 
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.ShadowMaterial({ opacity: 0.16 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -1.75; ground.receiveShadow = true; scene.add(ground);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(5, 64), new THREE.ShadowMaterial({ opacity: 0.14 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  // ---- materials (brand palette)
-  const ORANGE = 0xe8822a, INK = 0x1e1e1c, AMBER = 0xf2b33d, MAROON = 0x7a1f2b;
+  // ---- materials
+  const ORANGE = 0xff8a0a, AMBER = 0xffc15a, SLATE = 0x3a4052;
+  const mat = (color, roughness, metalness) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const M = {
-    orange: new THREE.MeshStandardMaterial({ color: ORANGE, roughness: 0.55, metalness: 0.05 }),
-    ink: new THREE.MeshStandardMaterial({ color: 0x262623, roughness: 0.7, metalness: 0.2 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x34322e, roughness: 0.85, metalness: 0.1 }),
-    platter: new THREE.MeshStandardMaterial({ color: 0xe9e9ee, roughness: 0.12, metalness: 1 }),
-    steel: new THREE.MeshStandardMaterial({ color: 0xbfc2c7, roughness: 0.3, metalness: 1 }),
-    darkSteel: new THREE.MeshStandardMaterial({ color: 0x55575c, roughness: 0.35, metalness: 0.9 }),
-    pcb: new THREE.MeshStandardMaterial({ color: 0x1f3b2c, roughness: 0.6, metalness: 0.1 }),
-    chip: new THREE.MeshStandardMaterial({ color: 0x151514, roughness: 0.5, metalness: 0.2 }),
-    gold: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.3, metalness: 1 }),
-    magnet: new THREE.MeshStandardMaterial({ color: MAROON, roughness: 0.45, metalness: 0.3 }),
+    orange: mat(ORANGE, 0.55, 0.05), floor: mat(0x2b303d, 0.85, 0.1), platter: mat(0xe9e9ee, 0.14, 1), steel: mat(0xbfc2c7, 0.32, 1),
+    dark: mat(0x4a4f5e, 0.4, 0.8), pcb: mat(0x1f4a38, 0.6, 0.1), chip: mat(0x13161f, 0.5, 0.2), gold: mat(0xd9a441, 0.3, 1),
   };
 
-  const W = 3.0, D = 4.2, R = 0.22; // drive footprint (x, z)
+  // ---- geometry. Footprint W x D (x, z); every part has its own height range, so nothing intersects when closed.
+  const W = 3.0, D = 4.2, R = 0.22;
   function rrect(w, d, r) {
     const s = new THREE.Shape(), x = -w / 2, y = -d / 2;
     s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
@@ -174,138 +145,124 @@ function init() {
     s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
     return s;
   }
-  function slab(shape, h, mat, bevel = 0.02) {
-    const g = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 16 });
-    g.rotateX(-Math.PI / 2); // lie flat, extrude upwards (y)
-    const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+  const solid = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
+  // extruded from y0 up to y0 + h, bevel included
+  function slab(shape, y0, h, m, bevel = 0.015) {
+    const g = new THREE.ExtrudeGeometry(shape, { depth: h - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 24 });
+    g.rotateX(-Math.PI / 2); g.translate(0, y0 + bevel, 0);
+    return solid(g, m);
   }
-  const cyl = (r, h, mat, seg = 48) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat); m.castShadow = true; m.receiveShadow = true; return m; };
-  const box = (w, h, d, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.castShadow = true; m.receiveShadow = true; return m; };
+  function cyl(r, y0, h, m, seg = 48) { const g = new THREE.CylinderGeometry(r, r, h, seg); g.translate(0, y0 + h / 2, 0); return solid(g, m); }
+  function box(w, y0, h, d, m) { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, y0 + h / 2, 0); return solid(g, m); }
+  const at = (o, x, z) => { o.position.x = x; o.position.z = z; return o; };
 
   const drive = new THREE.Group(); scene.add(drive);
-  const parts = []; // { obj, home: Vector3, off: Vector3, rot: Euler offset }
-  function part(obj, off, rot = [0, 0, 0]) {
-    drive.add(obj);
-    parts.push({ obj, home: obj.position.clone(), homeRot: obj.rotation.clone(), off: new THREE.Vector3(...off), rot: new THREE.Euler(...rot) });
-    return obj;
-  }
+  const parts = [];
+  function part(off, tilt, ...meshes) { const g = new THREE.Group(); g.add(...meshes); drive.add(g); parts.push({ g, off, tilt }); return g; }
 
-  // base: floor plate + orange walls with a cavity
-  const floor = slab(rrect(W, D, R), 0.12, M.floor, 0.01); part(floor, [0, 0, 0]);
-  const wallShape = rrect(W, D, R); wallShape.holes.push(rrect(W - 0.26, D - 0.26, R * 0.7));
-  const walls = slab(wallShape, 0.5, M.orange, 0.02); walls.position.y = 0.12; part(walls, [0, 0, 0]);
+  // case: 0.00 - 0.95
+  const wall = rrect(W, D, R); wall.holes.push(rrect(W - 0.26, D - 0.26, R * 0.7));
+  part([0, 0, 0], 0, slab(rrect(W, D, R), 0, 0.12, M.floor), slab(wall, 0.12, 0.83, M.orange));
 
-  // platters + spacer, centred toward the back
-  const PZ = -0.45, PR = 1.22;
-  const platterA = cyl(PR, 0.05, M.platter, 96); platterA.position.set(0, 0.34, PZ); part(platterA, [0, 1.15, 0], [0.18, 0, 0]);
-  const platterB = cyl(PR, 0.05, M.platter, 96); platterB.position.set(0, 0.52, PZ); part(platterB, [0, 1.75, 0], [-0.14, 0, 0.08]);
-  const hub = new THREE.Group(); hub.position.set(0, 0.62, PZ);
-  hub.add(cyl(0.36, 0.14, M.orange)); const cap = cyl(0.2, 0.06, M.darkSteel); cap.position.y = 0.09; hub.add(cap);
-  for (let i = 0; i < 6; i++) { const s = cyl(0.035, 0.05, M.steel, 12); const a = i / 6 * Math.PI * 2; s.position.set(Math.cos(a) * 0.27, 0.08, Math.sin(a) * 0.27); hub.add(s); }
-  part(hub, [0, 2.3, 0]);
+  // platters and hub, on one spindle
+  const PZ = -0.5, PR = 1.22;
+  part([0, 0.75, 0], 0, at(cyl(PR, 0.32, 0.05, M.platter, 96), 0, PZ));
+  part([0, 1.45, 0], 0, at(cyl(PR, 0.60, 0.05, M.platter, 96), 0, PZ));
+  const hub = new THREE.Group(); hub.position.z = PZ;
+  hub.add(cyl(0.34, 0.66, 0.1, M.orange), cyl(0.19, 0.76, 0.05, M.dark));
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; hub.add(at(cyl(0.035, 0.76, 0.03, M.steel, 12), Math.cos(a) * 0.265, Math.sin(a) * 0.265)); }
+  part([0, 1.95, 0], 0, hub);
 
-  // actuator arm (pivot front-right, tip over the platter)
-  const arm = new THREE.Group(); arm.position.set(1.0, 0.46, 1.32);
-  const armShape = new THREE.Shape(); armShape.moveTo(-0.17, 0); armShape.lineTo(-0.06, 1.95); armShape.lineTo(0.06, 1.95); armShape.lineTo(0.17, 0); armShape.lineTo(-0.17, 0);
-  const armBlade = slab(armShape, 0.05, M.steel, 0.01); armBlade.position.y = 0.06;
-  const blade = new THREE.Group(); blade.add(armBlade); blade.rotation.y = 0.51; arm.add(blade);
-  const slider = box(0.14, 0.05, 0.18, M.darkSteel); slider.position.set(0, 0.06, -1.9); blade.add(slider);
-  const pivot = cyl(0.2, 0.36, M.darkSteel); pivot.position.y = 0.08; arm.add(pivot);
-  const pivotCap = cyl(0.11, 0.06, M.orange); pivotCap.position.y = 0.28; arm.add(pivotCap);
-  part(arm, [1.45, 0.9, 0.55], [0, 0.35, 0]);
+  // actuator: two arms, one above each platter, turning on the pivot
+  const PIV = [0.8, 1.2], REST = 0.62;
+  const armShape = new THREE.Shape(); armShape.moveTo(-0.16, 0.1); armShape.lineTo(-0.05, 1.3); armShape.lineTo(0.05, 1.3); armShape.lineTo(0.16, 0.1); armShape.lineTo(-0.16, 0.1);
+  const blade = at(new THREE.Group(), ...PIV);
+  for (const y of [0.42, 0.69]) blade.add(slab(armShape, y, 0.05, M.steel, 0.008), at(box(0.13, y - 0.03, 0.03, 0.16, M.dark), 0, -1.24));
+  blade.add(cyl(0.19, 0.2, 0.6, M.dark), cyl(0.1, 0.8, 0.04, M.orange));
+  part([1.0, 1.05, 0.55], 0, blade);
 
-  // voice-coil magnet
-  const magShape = new THREE.Shape(); magShape.absarc(0, 0, 0.62, 0.15 * Math.PI, 0.85 * Math.PI, false); magShape.absarc(0, 0, 0.28, 0.85 * Math.PI, 0.15 * Math.PI, true);
-  const magnet = slab(magShape, 0.16, M.magnet, 0.015); magnet.position.set(1.0, 0.14, 1.32); magnet.rotation.y = -0.9; part(magnet, [1.9, 0.45, 0.9], [0, -0.4, 0]);
+  // voice-coil magnet behind the pivot
+  const mag = new THREE.Shape(), MA = -1.13; mag.absarc(0, 0, 0.52, MA - 0.7, MA + 0.7, false); mag.absarc(0, 0, 0.28, MA + 0.7, MA - 0.7, true);
+  part([1.0, 0.35, 0.9], 0, at(slab(mag, 0.14, 0.2, M.dark), ...PIV));
 
-  // PCB underneath
-  const pcb = new THREE.Group(); pcb.position.y = -0.05;
-  const board = slab(rrect(W - 0.2, D - 0.3, 0.1), 0.05, M.pcb, 0.005); board.position.y = -0.03; pcb.add(board);
-  [[0.5, -0.6, 0.55, 0.55], [-0.6, 0.3, 0.7, 0.4], [0.7, 0.9, 0.35, 0.35], [-0.5, -1.2, 0.4, 0.3]].forEach(([x, z, w, d]) => { const c = box(w, 0.06, d, M.chip); c.position.set(x, 0.04, z); pcb.add(c); });
-  const conn = box(2.0, 0.07, 0.12, M.gold); conn.position.set(0, 0.04, D / 2 - 0.3); pcb.add(conn);
-  pcb.rotation.x = Math.PI; // components face down
-  part(pcb, [0, -1.25, 0], [0.1, 0, 0]);
+  // circuit board: below the case
+  const pcb = [slab(rrect(W - 0.2, D - 0.3, 0.1), -0.16, 0.05, M.pcb, 0.008)];
+  for (const [x, z, w, d] of [[0.5, -0.6, 0.55, 0.55], [-0.6, 0.3, 0.7, 0.4], [0.7, 0.9, 0.35, 0.35], [-0.5, -1.2, 0.4, 0.3]]) pcb.push(at(box(w, -0.11, 0.06, d, M.chip), x, z));
+  pcb.push(at(box(2.0, -0.11, 0.06, 0.14, M.gold), 0, D / 2 - 0.3));
+  part([0, -0.9, 0], 0, ...pcb);
 
-  // lid with label
-  const lid = new THREE.Group(); lid.position.y = 0.66;
-  lid.add(slab(rrect(W, D, R), 0.05, M.steel, 0.012));
-  const labelCanvas = document.createElement("canvas"); labelCanvas.width = 1024; labelCanvas.height = 640;
-  const labelTex = new THREE.CanvasTexture(labelCanvas); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8;
+  // lid with label: 0.96 - 1.03
+  const label = document.createElement("canvas"); label.width = 1024; label.height = 640;
+  const labelTex = new THREE.CanvasTexture(label); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8;
   function drawLabel() {
-    const c = labelCanvas.getContext("2d");
-    c.fillStyle = "#e8822a"; c.fillRect(0, 0, 1024, 640);
-    c.fillStyle = "#1e1e1c"; c.fillRect(0, 520, 1024, 120);
-    c.fillStyle = "#1e1e1c"; c.font = "900 230px Gabarito, system-ui, sans-serif"; c.textBaseline = "alphabetic"; c.fillText("BTCX", 64, 300);
-    c.font = "700 72px Gabarito, system-ui, sans-serif"; c.fillText("Proof of Capacity", 70, 420);
-    c.fillStyle = "#f6f6f2"; c.font = "600 50px 'JetBrains Mono', monospace"; c.fillText("PoCX · X1 · 18 TB", 70, 598);
-    const bits = [["#7a1f2b", 840, 70, 70], ["#f2b33d", 920, 150, 56], ["#7a1f2b", 930, 40, 44], ["#1e1e1c", 760, 160, 50]];
-    bits.forEach(([col, x, y, s]) => { c.fillStyle = col; c.fillRect(x, y, s, s); });
+    const c = label.getContext("2d"), F = '"Titillium Web", Arial, sans-serif';
+    c.fillStyle = "#fff"; c.fillRect(0, 0, 1024, 640);
+    c.fillStyle = "#13161f"; c.fillRect(0, 520, 1024, 120);
+    c.font = "600 230px " + F; c.fillText("BTCX", 60, 270);
+    c.font = "600 92px " + F; c.fillText("Proof of Capacity", 62, 440);
+    c.fillStyle = "#fff"; c.font = "400 50px " + F; c.fillText("Bitcoin-PoCX", 66, 598);
+    c.fillStyle = "#ff8a0a"; c.beginPath(); c.arc(850, 185, 95, 0, 7); c.fill();
+    c.strokeStyle = c.fillStyle = "#fff"; c.lineWidth = 18; c.lineCap = "round";
+    c.beginPath(); c.arc(850, 185, 64, -Math.PI / 2, Math.PI); c.stroke(); c.beginPath(); c.arc(850, 185, 34, -Math.PI / 2, Math.PI / 2); c.stroke();
+    c.beginPath(); c.arc(850, 185, 13, 0, 7); c.fill();
     labelTex.needsUpdate = true;
   }
-  drawLabel(); document.fonts && document.fonts.ready.then(drawLabel);
-  const label = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.44), new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.6 }));
-  label.rotation.x = -Math.PI / 2; label.position.set(0, 0.075, 0.95); lid.add(label);
-  for (const [x, z] of [[-1.3, -1.9], [1.3, -1.9], [-1.3, 1.9], [1.3, 1.9], [-1.3, 0], [1.3, 0]]) { const s = cyl(0.07, 0.05, M.darkSteel, 16); s.position.set(x, 0.08, z); lid.add(s); }
-  part(lid, [-2.3, 1.9, -1.2], [0.25, 0.1, 0.55]);
+  drawLabel();
+  if (document.fonts) Promise.all([document.fonts.load('600 40px "Titillium Web"'), document.fonts.load('400 40px "Titillium Web"')]).then(drawLabel, () => {});
+  const sticker = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.44), new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.6 }));
+  sticker.rotation.x = -Math.PI / 2; sticker.position.set(0, 1.04, 0.85); sticker.receiveShadow = true;
+  const screws = [[-1.3, -1.9], [1.3, -1.9], [-1.3, 1.9], [1.3, 1.9], [-1.3, 0], [1.3, 0]].map(([x, z]) => at(cyl(0.07, 1.03, 0.025, M.dark, 20), x, z));
+  part([0, 2.35, 0], 0.16, slab(rrect(W, D, R), 0.96, 0.07, M.steel), sticker, ...screws);
 
-  // data bits that fly off the platter when exploded
-  const bitGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
-  const bitMats = [AMBER, ORANGE, MAROON].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 }));
-  const bits = [];
-  for (let i = 0; i < 70; i++) {
-    const m = new THREE.Mesh(bitGeo, bitMats[i % 3]); m.castShadow = true;
-    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * PR * 0.9;
-    const start = new THREE.Vector3(Math.cos(a) * r, 0.55, PZ + Math.sin(a) * r);
-    const t = Math.random();
-    const end = new THREE.Vector3(0.6 + t * 2.4 + (Math.random() - 0.5) * 0.9, 1.2 + t * 2.0 + Math.random() * 0.6, -0.6 - t * 1.6 + (Math.random() - 0.5) * 1.0);
-    m.userData = { start, end, delay: Math.random() * 0.45, spin: new THREE.Vector3(Math.random(), Math.random(), Math.random()).multiplyScalar(3) };
-    m.scale.setScalar(0.001); drive.add(m); bits.push(m);
-  }
+  // data bits that leave the platters
+  const CY = 1.15, REACH = 3.15; // centre and radius of the open drive; bits stay inside
+  const bitGeo = new THREE.BoxGeometry(0.13, 0.13, 0.13), bitMats = [AMBER, ORANGE, SLATE].map((c) => mat(c, 0.5, 0));
+  const bits = Array.from({ length: 60 }, (_, i) => {
+    const m = solid(bitGeo, bitMats[i % 3]), a = Math.random() * Math.PI * 2, r = 0.45 + Math.random() * 0.7, t = Math.random();
+    const start = new THREE.Vector3(Math.cos(a) * r, 0.72, PZ + Math.sin(a) * r);
+    const end = new THREE.Vector3(1.35 + t * 1.3 + (Math.random() - 0.5) * 0.6, 1.5 + t * 1.5 + (Math.random() - 0.5) * 0.6, -0.7 - t * 0.7 + (Math.random() - 0.5) * 0.9);
+    const c = new THREE.Vector3(0, CY, 0); end.sub(c).clampLength(0, REACH).add(c);
+    drive.add(m); return { m, start, end, delay: Math.random() * 0.45, spin: Math.random() * 5 };
+  });
 
-  drive.rotation.set(0, -0.35, 0);
-  drive.position.y = 0.2;
+  // ---- opens while the pointer is over it; tap or Enter toggles
+  let target = 0, e = 0;
+  const open = (v) => { target = v ? 1 : 0; mount.setAttribute("aria-pressed", v ? "true" : "false"); };
+  mount.addEventListener("pointerenter", (ev) => { if (ev.pointerType !== "touch") open(true); });
+  mount.addEventListener("pointerleave", (ev) => { if (ev.pointerType !== "touch") open(false); });
+  let down = null;
+  mount.addEventListener("pointerdown", (ev) => { down = ev.pointerType === "touch" ? [ev.clientX, ev.clientY] : null; }, true);
+  mount.addEventListener("pointerup", (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 8) open(!target); down = null; }, true);
+  mount.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(!target); } });
+  mount.addEventListener("blur", () => { if (!mount.matches(":hover")) open(false); });
 
-  // ---- explode state
-  let target = 0, e = 0, auto = !reduceMotion, lastSwitch = performance.now();
-  const btn = document.getElementById("drive-toggle");
-  const setTarget = (v) => { target = v; btn.textContent = v ? "Assemble" : "Explode"; btn.setAttribute("aria-pressed", v ? "true" : "false"); };
-  btn.addEventListener("click", () => { auto = false; setTarget(target ? 0 : 1); });
-  controls.addEventListener("start", () => { mount.classList.add("touched"); });
-  setTarget(reduceMotion ? 1 : 0);
-  if (reduceMotion) e = 1;
-
-  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
   let visible = true;
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(mount);
-
   function resize() {
-    const r = mount.getBoundingClientRect();
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    const r = mount.getBoundingClientRect(); if (!r.width) return;
+    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(mount); resize();
 
-  const clock = new THREE.Clock();
+  const clock = new THREE.Clock(); let swing = 0;
   renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
     if (!visible) return;
-    const dt = Math.min(clock.getDelta(), 0.05), now = performance.now();
-    if (auto && now - lastSwitch > (target ? 4200 : 3200)) { setTarget(target ? 0 : 1); lastSwitch = now; }
-    e += (target - e) * (1 - Math.exp(-dt * 3.2));
-    const k = ease(Math.min(1, Math.max(0, e)));
-    for (const p of parts) {
-      p.obj.position.copy(p.home).addScaledVector(p.off, k);
-      p.obj.rotation.set(p.homeRot.x + p.rot.x * k, p.homeRot.y + p.rot.y * k, p.homeRot.z + p.rot.z * k);
-    }
-    const spin = reduceMotion ? 0 : dt * (6 - 4.5 * k);
-    platterA.rotation.y += spin; platterB.rotation.y += spin; hub.rotation.y += spin;
-    blade.rotation.y = 0.51 + Math.sin(now / 700) * 0.12 * (1 - k);
+    e = reduceMotion ? target : Math.min(1, Math.max(0, e + Math.sign(target - e) * Math.min(Math.abs(target - e), dt / 0.9)));
+    const k = ease(e);
+    for (const p of parts) { p.g.position.set(p.off[0] * k, p.off[1] * k, p.off[2] * k); p.g.rotation.x = p.tilt * k; }
+    if (!reduceMotion) { hub.rotation.y += dt * 2; swing += dt; }
+    blade.rotation.y = REST + Math.sin(swing * 1.4) * 0.13;
     for (const b of bits) {
-      const u = b.userData, t = Math.min(1, Math.max(0, (k - u.delay) / (1 - u.delay)));
-      b.position.lerpVectors(u.start, u.end, ease(t));
-      b.scale.setScalar(Math.max(0.001, t < 0.08 ? t / 0.08 : 1));
-      b.rotation.set(u.spin.x * t, u.spin.y * t, u.spin.z * t);
-      b.visible = t > 0.001;
+      const t = Math.min(1, Math.max(0, (k - b.delay) / (1 - b.delay)));
+      b.m.visible = t > 0.001; b.m.position.lerpVectors(b.start, b.end, ease(t)); b.m.scale.setScalar(Math.min(1, t / 0.1) || 0.001); b.m.rotation.set(b.spin * t, b.spin * t, 0);
     }
+    // the camera steps back as the drive opens, so no part is ever cut off
+    controls.target.set(0, mix(0.4, CY, k), 0);
+    controls.minDistance = controls.maxDistance = mix(9.8, 13, k);
+    ground.material.opacity = mix(0.14, 0.03, k);
+    ground.position.y = mix(-0.17, -1.12, k);
     controls.update();
     renderer.render(scene, camera);
   });
