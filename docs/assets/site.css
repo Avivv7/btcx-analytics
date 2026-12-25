@@ -112,6 +112,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 #drive3d.ready { opacity: 1; }
 #drive3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 #drive3d canvas:active { cursor: grabbing; }
+.notes { position: absolute; inset: 0; pointer-events: none; color: var(--stage-ink); font-size: 17px; line-height: 1; white-space: nowrap; }
+.notes > div { position: absolute; left: 0; top: 0; opacity: 0; } .mark { font-size: 22px; font-weight: 600; } .mark.small { font-size: 16px; font-weight: 400; }
+.note span { position: absolute; top: 0; transform: translateY(-54%); } .note.left span { right: 9px; } .note.right span { left: 9px; } .note.strong span { font-weight: 600; }
+.note.right::after { right: 0; } .note::after { content: ""; position: absolute; top: 0; width: var(--line); height: 1px; background: var(--stage-muted); opacity: .55; }
 .steps { position: relative; z-index: 1; max-width: 1230px; height: 100%; margin: 0 auto; padding: 0 30px; pointer-events: none; }
 .step { position: absolute; left: 30px; top: 50%; width: min(460px, 40%); color: var(--stage-text); font-size: 20px; line-height: 1.55; opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 36px)); transition: opacity .35s, transform .45s, visibility 0s .35s; }
 .step.past { transform: translateY(calc(-50% - 36px)); }
@@ -308,11 +312,13 @@ footer a:hover { color: #fff; }
   
   .stage { background: radial-gradient(circle at 50% 28%, var(--stage-glow) 0, var(--stage) 62%); }
   #drive3d { width: 100%; height: 47%; }
+  .notes { font-size: 15px; } .mark { font-size: 18px; } .mark.small { font-size: 14px; }
   .step, .step.past, .step.on { top: auto; bottom: 22px; } .step { left: 20px; right: 20px; width: auto; font-size: clamp(17px, 2.4vw, 20px); transform: translateY(26px); } .step.past { transform: translateY(-26px); } .step.on { transform: none; }
   .step h1 { max-width: 560px; font-size: clamp(30px, 5.6vw, 48px); } .step h2 { font-size: clamp(28px, 5vw, 42px); } .step .fig { margin-top: 12px; font-size: 30px; } .step p { margin: 10px 0 18px; } .step .hint { margin-top: 14px; } .cta { gap: 8px; } .cta > a { padding: 10px 12px; font-size: 15px; }
 }
 @media (max-width: 600px) {
   .year { font-size: 22px; margin-bottom: 4px; }
+  .notes { font-size: 12px; } .mark { font-size: 15px; } .mark.small { font-size: 12px; } .note.left span { right: 5px; } .note.right span { left: 5px; }
   .why li { padding: 7px 0; } .why b { display: inline; font-size: 16px; } .why span { display: none; } .step .year { font-size: 18px; margin-bottom: 0; } .step .year + h2 { font-size: 26px; } .library { padding: 50px 20px 60px; } .library h2 { font-size: 32px; } .library li { grid-template-columns: minmax(0, 1fr) 72px; gap: 4px 16px; padding: 20px 0; } .library li > b { grid-column: 1 / -1; font-size: 18px; } .library h3 { font-size: 19px; } .library li p { font-size: 16px; }
   .coin { width: 62px; height: 62px; font-size: 15px; } .coin.own { width: 104px; height: 104px; font-size: 23px; } .swaps { grid-template-columns: 104px minmax(0, 1fr); } .swaps li { gap: 14px; padding: 8px 0; font-size: 18px; } .swaps li::before { margin-left: 12px; } .years li { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; padding: 14px 0; font-size: 17px; } .years b { font-size: 24px; } .months > div { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 10px 0; } .months b { font-size: 17px; } .months span { gap: 3px; } .months i { height: 30px; } .order li { padding: 22px 8px; font-size: 18px; } .build { padding: 20px; font-size: 14px; }
   .atlas { padding: 28px 0 24px; } .atlas-head { grid-template-columns: minmax(0, 1fr); gap: 12px; } .atlas-head h1 { font-size: 36px; } .places { grid-template-columns: 1fr 1fr; } .mapctl { right: 12px; } .maphint { display: none; } .runs > div { grid-template-columns: 62px minmax(0, 1fr) 24px; gap: 12px; padding: 14px 0; font-size: 18px; } .runs .units { gap: 4px; } .runs .units i { width: 18px; height: 12px; }

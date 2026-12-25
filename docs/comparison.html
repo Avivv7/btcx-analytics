@@ -93,47 +93,49 @@
 // Bitcoin and BTCX as a model that follows the scroll: a stack of layers, then blocks, energy, a solar day and the pools.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, still, clamp, ease, mix, between, mat, box, add, group, label, layer }) => {
+stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, still, clamp, ease, mix, between, mat, box, add, group, label, note, layer, ground }) => {
   const N = window.COMPARE;
   // ---- 1. the stack: shared layers below, two engines above
-  const stack = group(), HALF = 2.2, SIDE = 1.2;
-  const base = ["Bitcoin Core code", "No premine", "Halving every four years", "21 million coins"].map((t) => layer(stack, t, HALF * 2 + 0.2, C.base, "#ffffff"));
-  const engine = [["Pool pays you", "You keep control"], ["Every 10 minutes", "Every 2 minutes"], ["Power plants", "A few watts"], ["Special machines", "Hard drives"]].map(([a, b]) => [layer(stack, a, HALF, C.grey, "#000000"), layer(stack, b, HALF, C.hot, "#000000")]);
+  const stack = group(), HALF = 1.6, SIDE = 0.86;
+  const base = ["Bitcoin Core code", "No premine", "4-year halving", "21 million coins"].map((t) => { const m = layer(stack, SIDE * 2 + HALF, C.base); m.userData.note = note(m, t, 1); return m; });
+  const engine = [["Pool pays you", "You keep control"], ["Every 10 minutes", "Every 2 minutes"], ["Power plants", "A few watts"], ["Special machines", "Hard drives"]].map((pair) => pair.map((t, k) => { const m = layer(stack, HALF, k ? C.hot : C.grey); m.userData.note = note(m, t, k ? 1 : -1); return m; }));
+  const stackFloor = ground(stack, -0.25);
   const names = [label(stack, "Bitcoin", 0, 0, 0), label(stack, "BTCX", 0, 0, 0)];
   // what does the work: a mining machine with fans, and a hard drive
   const asic = new THREE.Group(), drive = new THREE.Group(); stack.add(asic, drive);
-  add(asic, box(1.5, 0.75, 0.8), mat(C.grey));
+  add(asic, box(1.5, 0.75, 0.8, 0.05, 3), mat(C.grey));
   const fans = [-0.38, 0.38].map((x) => { add(asic, new THREE.CylinderGeometry(0.31, 0.31, 0.04, 40), mat(0x1c1c1c), x, 0, 0.41).rotation.x = Math.PI / 2; const f = new THREE.Group(); f.position.set(x, 0, 0.45); asic.add(f); for (let i = 0; i < 5; i++) { const b = add(f, box(0.09, 0.26, 0.02), mat(0xb9b9b6)); b.position.set(Math.sin(i * 1.2566) * 0.14, Math.cos(i * 1.2566) * 0.14, 0); b.rotation.z = -i * 1.2566; } return f; });
-  add(drive, box(1.15, 0.26, 1.5), mat(C.hot)); const disc = add(drive, new THREE.CylinderGeometry(0.5, 0.5, 0.05, 56), mat(0xd6d6d3, { roughness: 0.25, metalness: 0.6 }), 0, 0.17, -0.12); add(disc, new THREE.CylinderGeometry(0.12, 0.12, 0.06, 32), mat(C.hot), 0, 0.02, 0); add(disc, box(0.05, 0.01, 0.3), mat(0x8a8a88), 0.28, 0.03, 0); add(drive, box(0.07, 0.04, 0.62), mat(0x8a8a88), 0.36, 0.22, 0.34).rotation.y = 0.5;
+  add(drive, box(1.15, 0.26, 1.5, 0.05, 3), mat(C.hot)); const disc = add(drive, new THREE.CylinderGeometry(0.5, 0.5, 0.05, 56), mat(0xd6d6d3, { roughness: 0.25, metalness: 0.6 }), 0, 0.17, -0.12); add(disc, new THREE.CylinderGeometry(0.12, 0.12, 0.06, 32), mat(C.hot), 0, 0.02, 0); add(disc, box(0.05, 0.01, 0.3), mat(0x8a8a88), 0.28, 0.03, 0); add(drive, box(0.07, 0.04, 0.62), mat(0x8a8a88), 0.36, 0.22, 0.34).rotation.y = 0.5;
 
   // ---- 2. one hour of blocks: 6 and 30
-  const race = group(), RS = 0.62, cube = box(0.52, 0.52, 0.52);
+  const race = group(), RS = 0.62, cube = box(0.54, 0.54, 0.54, 0.045); ground(race, -0.27);
   const lane = (n, cols, x0, color) => Array.from({ length: n }, (_, i) => { const m = add(race, cube, mat(color)); m.userData = { x: x0 + (i % cols) * RS, y: Math.floor(i / cols) * RS, t: (i + 1) / n }; return m; });
   const laneA = lane(6, 1, -2.35, C.grey), laneB = lane(30, 5, -0.55, C.hot);
   label(race, "Bitcoin", -2.35, -0.72, 0.4); label(race, "BTCX", 0.69, -0.72, 0.4);
   let hour = 0;
 
   // ---- 3. power as volume, true to scale; then the same cube among all the world's electricity
-  const power = group(), EDGE = Math.cbrt(N.ratio), BIG = 3.3, CELL = 0.3;
-  const giant = add(power, box(1, 1, 1), mat(C.strong)), tiny = add(power, box(1, 1, 1), mat(C.hot));
+  const power = group(), EDGE = Math.cbrt(N.ratio), BIG = 3.3, CELL = 0.3, powerFloor = ground(power, 0);
+  const giant = add(power, box(1, 1, 1, 0.014, 3), mat(C.strong)), tiny = add(power, box(1, 1, 1), mat(C.hot));
   const pole = add(power, box(0.018, 1, 0.018), mat(C.hot)); pole.castShadow = false;
   const tagBtc = label(power, "Bitcoin", 0, 0, 0), tagBtcx = label(power, "BTCX", 0, 0, 0);
-  const HOME = 109, world = new THREE.InstancedMesh(box(0.24, 0.24, 0.24), mat(C.pale), 200); world.castShadow = world.receiveShadow = true; world.frustumCulled = false; power.add(world);
+  const HOME = 109, world = new THREE.InstancedMesh(box(0.25, 0.25, 0.25, 0.022), mat(C.pale), 200); world.castShadow = world.receiveShadow = true; world.frustumCulled = false; power.add(world);
   const cell = (i) => [(i % 20 - 9.5) * CELL, (9 - Math.floor(i / 20)) * CELL + 0.12];
 
   // ---- 4. a day of sun: what panels deliver, and what is missing for mining
-  const day = group(), W = 0.245, NEED = 1.35, unit = box(0.2, 1, 0.9);
+  const day = group(), W = 0.245, NEED = 1.35, unit = box(0.21, 1, 0.9); ground(day, 0);
   const hours = Array.from({ length: 24 }, (_, h) => { const s = Math.max(0, Math.sin((h + 0.5 - 6) / 12 * Math.PI)) * 2.5, x = (h - 11.5) * W; return { h, s, x, sun: add(day, unit, mat(C.pale), x), gap: s < NEED ? add(day, unit, mat(C.strong), x) : null }; });
   const ball = add(day, new THREE.SphereGeometry(0.34, 40, 28), new THREE.MeshBasicMaterial({ color: dark ? 0xffffff : 0xfffdf5 })); ball.castShadow = false;
-  label(day, "0:00", -2.7, -0.3, 0.6, 1.6, 0.2); label(day, "12:00", 0, -0.3, 0.6, 1.6, 0.2); label(day, "24:00", 2.7, -0.3, 0.6, 1.6, 0.2);
-  const missing = [label(day, "missing", -2.05, NEED + 0.38, -0.45, 2, 0.24), label(day, "missing", 2.05, NEED + 0.38, -0.45, 2, 0.24)];
+  label(day, "0:00", -2.7, -0.3, 0.6, true); label(day, "12:00", 0, -0.3, 0.6, true); label(day, "24:00", 2.7, -0.3, 0.6, true);
+  const missing = [label(day, "missing", -2.05, NEED + 0.38, -0.45, true), label(day, "missing", 2.05, NEED + 0.38, -0.45, true)];
   let clock = 0;
 
   // ---- 5. a hundred blocks, and who finds them
-  const pools = group(), PS = 0.36, heap = new THREE.InstancedMesh(box(0.31, 0.31, 0.31), mat(0xffffff), 100); heap.castShadow = heap.receiveShadow = true; heap.frustumCulled = false; pools.add(heap);
+  const pools = group(), PS = 0.36, heap = new THREE.InstancedMesh(box(0.32, 0.32, 0.32, 0.028), mat(0xffffff), 100); heap.castShadow = heap.receiveShadow = true; heap.frustumCulled = false; pools.add(heap); ground(pools, 0);
   const spot = [], shades = [];
-  N.pools.forEach(([name, share], p) => { const n = Math.round(share), cx = (p - 1) * 1.95; for (let i = 0; i < n; i++) { spot.push([cx + (i % 3 - 1) * PS, Math.floor(i / 9) * PS, -0.6 + (Math.floor(i / 3) % 3 - 1) * PS]); shades.push(C.strong); } label(pools, `${name} ${n} %`, cx, Math.ceil(n / 9) * PS + 0.3, -1.1, 2.6, 0.23).userData.late = true; });
+  N.pools.forEach(([name, share], p) => { const n = Math.round(share), cx = (p - 1) * 1.95; for (let i = 0; i < n; i++) { spot.push([cx + (i % 3 - 1) * PS, Math.floor(i / 9) * PS, -0.6 + (Math.floor(i / 3) % 3 - 1) * PS]); shades.push(C.strong); } label(pools, `${name} ${n} %`, cx, Math.ceil(n / 9) * PS + 0.3, -1.1, true).userData.late = true; });
   for (let i = 0; spot.length < 100; i++) { spot.push([(i % 13 - 6) * 0.42, 0, 0.75 + Math.floor(i / 13) * 0.5]); shades.push(C.pale); }
   shades.forEach((c, i) => heap.setColorAt(i, new THREE.Color(c)));
 
@@ -148,11 +150,13 @@ stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, still, clamp, ease
       base.forEach((m, i) => { m.position.set(0, i * mix(0.52, 0.86, split) + (last ? 0 : -0.2 * work), Math.sin(i * 2.1) * 0.12 * split); });
       engine.forEach((pair, i) => pair.forEach((m, k) => {
         const lift = 2.08 + i * 0.52 + split * 3.4 + (last ? 0 : -0.2 * work); m.position.set((k ? 1 : -1) * SIDE, lift, 0); m.scale.setScalar(Math.max(0.001, 1 - split)); m.visible = split < 0.99;
-        if (i === 3 && !last) m.position.z = 0.45 * work;
+        if (i === 3 && !last) m.position.z = 0.2 * work;
       }));
+      stackFloor.position.y = -0.25 - (last ? 0 : 0.2 * work);
       const topY = 4.05 + split * 3.4;
       names.forEach((n, k) => { n.position.set((k ? 1 : -1) * SIDE, topY + 0.3 + 0.95 * tool, 0); n.material.opacity = 1 - split; });
-      [asic, drive].forEach((g, k) => { g.visible = tool > 0.01 && split < 0.5; g.scale.setScalar(Math.max(0.001, tool)); g.position.set((k ? 1 : -1) * SIDE, (k ? 4.15 : 4.32) + (1 - tool) * 0.8 - (last ? 0 : 0.2), 0); });
+      [asic, drive].forEach((g, k) => { g.visible = tool > 0.01 && split < 0.5; g.scale.setScalar(Math.max(0.001, tool * 0.88)); g.position.set((k ? 1 : -1) * SIDE, (k ? 4.15 : 4.32) + (1 - tool) * 0.8 - (last ? 0 : 0.2), 0); });
+      const others = last ? 1 : 1 - work; base.forEach((m) => { m.userData.note.material.opacity = others; }); engine.forEach((pair, i) => pair.forEach((m) => { m.userData.note.material.opacity = i === 3 ? 1 : others; })); // while the tools are explained, only their layer is named
       fans.forEach((f) => { f.rotation.z = -time * 14; }); disc.rotation.y = -time * 1.5; drive.rotation.x = 0.28;
     }
 
@@ -168,7 +172,7 @@ stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, still, clamp, ease
       const tx = mix(1.1, 2.3, grow); tiny.scale.setScalar(Math.max(0.001, small * (1 - far))); tiny.position.set(tx, small / 2, 0.6);
       const mast = 0.75 * grow * (1 - far); pole.scale.y = Math.max(0.001, mast); pole.position.set(tx, small + mast / 2 + 0.06, 0.6);
       tagBtc.position.set(giant.position.x, big + 0.3, -big / 2); tagBtc.material.opacity = 1 - far * 2; tagBtcx.position.set(tx, small + mast + 0.28, 0.6); tagBtcx.material.opacity = 1 - far * 2;
-      world.visible = far > 0.01;
+      world.visible = far > 0.01; powerFloor.visible = far < 0.5;
       if (world.visible) { for (let i = 0; i < 200; i++) { const [x, y] = cell(i), t = i === HOME ? 0 : ease(far * 2.2 - Math.hypot(x - cx, y - cy) / 5); o.position.set(x, y, 0); o.scale.setScalar(Math.max(0.0001, t)); o.updateMatrix(); world.setMatrixAt(i, o.matrix); } world.instanceMatrix.needsUpdate = true; }
       if (ratioText) { const r = Math.pow(edge, 3), k = Math.pow(10, Math.max(0, Math.floor(Math.log10(r)) - 1)); ratioText.textContent = `${(Math.round(r / k) * k).toLocaleString("en-US")} times`; }
     }
@@ -178,7 +182,7 @@ stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, still, clamp, ease
     if (day.visible) {
       day.position.y = 0.5; const now = clock % 24, a = (now - 6) / 12 * Math.PI, seen = still ? 24 : clock;
       ball.position.set((now - 12) * W, Math.sin(a) * 3.1 + 0.25, -0.7); ball.visible = Math.sin(a) > -0.02;
-      hours.forEach(({ h, s, sun, gap }) => { const t = ease(seen - h), v = Math.max(0.001, s * t); sun.scale.y = v; sun.position.y = v / 2; sun.visible = s > 0; if (gap) { const m = Math.max(0.001, (NEED - s) * t); gap.scale.y = m; gap.position.y = s + m / 2; } });
+      hours.forEach(({ h, s, sun, gap }) => { const t = ease(seen - h), v = Math.max(0.001, s * t); sun.scale.y = v; sun.position.y = v / 2; sun.visible = s > 0 && t > 0; if (gap) { const m = Math.max(0.001, (NEED - s) * t); gap.visible = t > 0; gap.scale.y = m; gap.position.y = s * t + m / 2; } });
       missing[0].material.opacity = ease(seen - 4); missing[1].material.opacity = ease(seen - 21);
     }
 
@@ -191,7 +195,7 @@ stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, still, clamp, ease
     }
 
     const flat = between(4.5, 4.9) * (1 - between(5.5, 5.9)), high = between(6.5, 6.9) * (1 - between(7.45, 7.8)), low = Math.max(between(2.45, 2.8) * (1 - between(7.45, 7.8)), between(0.35, 0.85) * (1 - between(1.45, 1.85)) * 0.8);
-    return { az: mix(0.34, 0.14, flat), pol: mix(1.32, 1.12, high), y: mix(mix(2.45, 1.75, low), 1.0, high) };
+    return { shift: -0.03 * between(1.5, 1.95) * (1 - between(2.45, 2.8)), right: mix(0.42, 0.14, flat), up: mix(mix(0.26, 0.1, flat), 0.5, high), y: mix(mix(2.3, 1.75, low), 1.0, high) };
   };
 });
 </script>

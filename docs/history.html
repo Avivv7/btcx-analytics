@@ -85,32 +85,33 @@
 // The history of mining with disk space as one tower. Scrolling opens it and climbs from the first papers to BTCX.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, clamp, ease, mix, between, mat, box, add, group, picture, font, label, layer }) => {
-  const W = 4.3, NAME = { h: 0.74, d: 1.9, size: 0.34 }, LINE = { h: 0.46, d: 1.9, size: 0.225 }, FLOOR = 7.6; // FLOOR: distance between two chapters once the tower is open
+stageModel(THREE, { RoomEnvironment, RoundedBoxGeometry }, ({ scene, colors: C, dark, clamp, ease, mix, between, mat, box, add, group, picture, font, label, note, layer, ground }) => {
+  const W = 3.5, NAME = { h: 0.74, d: 1.9 }, LINE = { h: 0.46, d: 1.9 }, FLOOR = 7.6; // FLOOR: distance between two chapters once the tower is open
   const floors = Array.from({ length: 5 }, () => group());
-  const names = [["2013  First papers", C.base, "#ffffff"], ["2014  Burstcoin", C.grey, "#000000"], ["2021  Chia", C.grey, "#000000"], null, ["2026  BTCX", C.hot, "#000000"]].map((n, i) => n && layer(floors[i], n[0], W, n[1], n[2], NAME));
+  const names = [["2013  First papers", C.base], ["2014  Burstcoin", C.grey], ["2021  Chia", C.grey], null, ["2026  BTCX", C.hot]].map((n, i) => { if (!n) return null; const m = layer(floors[i], W, n[1], NAME); note(m, n[0], 1, true); return m; });
 
   // the two papers of 2013
   const sheets = [["Proofs of Space", -0.95], ["When Space Is", 0.95, "of the Essence"]].map(([a, x, b]) => {
     const page = picture(1.5, 2.1, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.fillStyle = "#111111"; g.textAlign = "center"; g.font = font(0.17); g.fillText(a, w / 2, 0.36); if (b) g.fillText(b, w / 2, 0.56); g.fillStyle = "#85857f"; for (let y = 0.82, i = 0; y < 1.9; y += 0.12, i++) g.fillRect(0.2, y, i % 5 === 4 ? 0.6 : 1.1, 0.045); });
-    const m = mat(0xf4f4f1); return add(floors[0], box(1.5, 2.1, 0.05), [m, m, m, m, mat(0xffffff, { map: page }), m], x);
+    const m = mat(0xf4f4f1); const sheet = add(floors[0], box(1.5, 2.1, 0.05), [m, m, m, m, mat(0xffffff, { map: page }), m], x); sheet.castShadow = false; return sheet;
   });
   // what each coin stood on: pulled out for the two that fell, solid for BTCX
-  const loose = [null, ["Code made for something else", "Miners could cheat on space", "The founder left"], ["Graphics cards took over", "Worn out SSDs", "A company held most coins"]].map((t, i) => t && t.map((x) => layer(floors[i], x, W, dark ? 0x5c5c5c : 0xacaca8, dark ? "#ffffff" : "#000000", LINE)));
-  const solid = ["No SSD needed", "Hardened plot format", "No premine, no dev tax", "Built on Bitcoin Core"].map((x) => layer(floors[4], x, W, C.hot, "#000000", LINE));
+  const loose = [null, ["Unsuited code", "Cheating on space", "Founder left"], ["Graphics cards", "Worn out SSDs", "Company-held coins"]].map((t, i) => t && t.map((x) => { const m = layer(floors[i], W, C.pale, LINE); note(m, x, 1); return m; }));
+  const solid = ["No SSD needed", "Hardened plots", "No premine", "Bitcoin Core code"].map((x) => { const m = layer(floors[4], W, C.hot, LINE); note(m, x, 1); return m; });
+  ground(floors[0], -0.38); ground(floors[4], -0.01);
 
   // what is left of the best day: a glass column for the peak, a solid one for today
   const TALL = 3.1, columns = window.LEFT.map(([name, pct, own], i) => {
     const x = (i - 1) * 1.85, glass = add(floors[3], box(1.06, TALL, 1.06), mat(dark ? 0xffffff : 0x6a6a68, { transparent: true, opacity: 0.16, depthWrite: false }), x, TALL / 2); glass.castShadow = glass.receiveShadow = false;
-    const [who, what] = name.split(" "); label(floors[3], who, x, -0.42, 0.5, 2, 0.23); label(floors[3], what, x, -0.72, 0.5, 2, 0.23);
-    return { x, share: pct / 100, now: add(floors[3], box(1, 1, 1), mat(own ? C.hot : C.strong), x), tag: label(floors[3], `${pct < 1 ? "under 1" : Math.round(pct)} %`, x, TALL + 0.34, -0.4, 2, 0.3) };
+    const [who, what] = name.split(" "); label(floors[3], who, x, -0.42, 0.5, true); label(floors[3], what, x, -0.72, 0.5, true);
+    return { x, share: pct / 100, now: add(floors[3], box(1, 1, 1), mat(own ? C.hot : C.strong), x), tag: label(floors[3], `${pct < 1 ? "under 1" : Math.round(pct)} %`, x, TALL + 0.34, -0.4) };
   });
 
   return ({ at, time }) => {
     const open = between(0.12, 0.85), stacked = [0, 0.8, 1.6, 0, 2.4];
     floors.forEach((f, i) => { f.position.y = mix(stacked[i], i * FLOOR, open); });
-    names.forEach((n, i) => { if (n) n.rotation.y = Math.sin(i * 2.3 + 1) * 0.07 * (1 - open); });
     floors[3].visible = at > 2.2 && at < 4.9;
 
     sheets.forEach((s, i) => { const t = between(0.4 + i * 0.12, 0.85 + i * 0.12); s.visible = t > 0.002; s.scale.setScalar(Math.max(0.001, t)); s.position.y = 0.4 + 1.45 * t + Math.sin(time * 0.9 + i * 2) * 0.05; s.rotation.set(-0.08, (i ? -0.16 : 0.12) + Math.sin(time * 0.6 + i) * 0.03, 0); });
@@ -118,8 +119,8 @@ stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, clamp, ease, mix, 
     // the supports slide out one after the other and the name sinks and tips
     loose.forEach((set, f) => { if (!set) return;
       const grow = between(f - 0.95, f - 0.55), out = [0, 1, 2].map((i) => between(f - 0.5 + i * 0.13, f - 0.1 + i * 0.13)), sum = (out[0] + out[1] + out[2]) / 3;
-      set.forEach((m, i) => { const side = i % 2 ? 1 : -1; m.visible = grow > 0.002; m.scale.y = Math.max(0.001, grow); m.position.set(side * 0.42 * out[i], (0.23 + i * mix(0.5, 0.78, sum)) * grow, 0.1 * out[i]); m.rotation.set(0, side * 0.1 * out[i], 0); });
-      names[f].position.y = grow * mix(1.95, 2.62, sum); names[f].rotation.z = -0.05 * sum; names[f].position.x = 0.2 * sum;
+      set.forEach((m, i) => { const side = i % 2 ? 1 : -1; m.visible = grow > 0.002; m.scale.y = Math.max(0.001, grow); m.position.set(side * 0.42 * out[i], (0.23 + i * mix(0.5, 0.78, sum)) * grow, 0.1 * out[i]); });
+      names[f].position.y = grow * mix(1.95, 2.62, sum); names[f].position.x = 0.2 * sum;
     });
 
     const fall = between(3.62, 4.12);
@@ -132,7 +133,7 @@ stageModel(THREE, RoomEnvironment, ({ scene, colors: C, dark, clamp, ease, mix, 
 
     // the camera climbs with the story and rests at every chapter
     const k = Math.min(4, Math.floor(at)), climb = k + ease((at - k - 0.12) / 0.76), stops = [1.2, 1.35, FLOOR + 1.35, 2 * FLOOR + 1.35, 3 * FLOOR + 1.5, 4 * FLOOR + 1.3], i = Math.min(4, Math.floor(climb));
-    return { az: 0.34, pol: 1.32, y: mix(stops[i], stops[i + 1], climb - i), size: mix(6.6, 7.2, open) };
+    return { y: mix(stops[i], stops[i + 1], climb - i), shift: 0.09 * (1 - between(3.4, 3.8) * (1 - between(4.2, 4.6))) };
   };
 });
 </script>
