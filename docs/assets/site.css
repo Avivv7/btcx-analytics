@@ -245,6 +245,15 @@ td.num, th.num { text-align: right; }
 .sharebar div { height: 100%; background: var(--series-1); }
 .empty { padding: 34px; text-align: center; border: 1px solid var(--line); background: var(--panel-2); }
 
+/* trade page */
+.story.five { height: 460vh; } html:has(.story) { scroll-padding-top: 71px; }
+.coin { display: grid; place-items: center; flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--stage-panel); border: 2px solid var(--stage-line); color: var(--stage-ink); font-size: 20px; } .coin b { font-weight: 600; } .coin.own { width: 190px; height: 190px; border-color: var(--bright); background: var(--bright); color: #161616; font-size: 38px; }
+.swaps { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0; align-items: center; } .swaps ul { margin: 0; padding: 0; list-style: none; } .swaps li { display: flex; align-items: center; gap: 24px; padding: 11px 0; font-size: 24px; color: var(--stage-ink); } .swaps li::before { content: ""; flex: 1; max-width: 150px; margin: 0 -4px 0 20px; border-top: 2px solid var(--bright); }
+.years, .order { margin: 0; padding: 0; list-style: none; } .years li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--stage-line); font-size: 20px; } .years li:last-child { border-bottom: 1px solid var(--stage-line); } .years b { font-size: 32px; font-weight: 400; line-height: 1.2; color: var(--stage-ink); } .years .now { border-top: 3px solid var(--bright); }
+.months > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 0; } .months b { font-size: 22px; font-weight: 400; color: var(--stage-ink); } .months span { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; } .months i { height: 46px; border-radius: 3px; background: var(--land-has); } .months .gone { background: none; box-shadow: inset 0 0 0 1.5px var(--stage-line); }
+.order li { margin: 0 auto 10px; padding: 34px 10px; border-radius: 6px; background: var(--stage-block); color: var(--stage-ink); font-size: 24px; text-align: center; } .order li:nth-child(1) { width: 52%; background: none; box-shadow: inset 0 0 0 2px var(--stage-line); } .order li:nth-child(2) { width: 76%; } .order li:nth-child(3) { background: var(--bright); color: #161616; font-weight: 600; }
+.build { margin: 0; padding: 34px 36px; border-radius: 6px; background: #161616; color: #f3f3f1; font: 17px/1.75 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; } .build i { color: #a9a9a6; font-style: normal; }
+
 /* nodes page */
 .stage-page { background: var(--stage); }
 .atlas { padding: 46px 0 40px; }
@@ -385,6 +394,7 @@ footer .bottom b { font-weight: 600; }
   .step h1 { max-width: 560px; font-size: clamp(30px, 5.6vw, 48px); } .step h2 { font-size: clamp(28px, 5vw, 42px); } .step .fig { margin-top: 12px; font-size: 30px; } .step p { margin: 10px 0 18px; } .step .hint { margin-top: 14px; } .cta { gap: 8px; } .cta > a { padding: 10px 12px; font-size: 15px; }
 }
 @media (max-width: 600px) {
+  .coin { width: 62px; height: 62px; font-size: 15px; } .coin.own { width: 104px; height: 104px; font-size: 23px; } .swaps { grid-template-columns: 104px minmax(0, 1fr); } .swaps li { gap: 14px; padding: 8px 0; font-size: 18px; } .swaps li::before { margin-left: 12px; } .years li { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; padding: 14px 0; font-size: 17px; } .years b { font-size: 24px; } .months > div { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 10px 0; } .months b { font-size: 17px; } .months span { gap: 3px; } .months i { height: 30px; } .order li { padding: 22px 8px; font-size: 18px; } .build { padding: 20px; font-size: 14px; }
   .atlas { padding: 28px 0 24px; } .atlas-head { grid-template-columns: minmax(0, 1fr); gap: 12px; } .atlas-head h1 { font-size: 36px; } .places { grid-template-columns: 1fr 1fr; } .mapctl { right: 12px; } .maphint { display: none; } .runs > div { grid-template-columns: 62px minmax(0, 1fr) 24px; gap: 12px; padding: 14px 0; font-size: 18px; } .runs .units { gap: 4px; } .runs .units i { width: 18px; height: 12px; }
   .point { padding-top: 72px; } .point h2 { font-size: 28px; } .versus { grid-template-columns: minmax(0, 1fr); } .versus > div { padding: 26px 22px; } .versus .out { min-height: 0; } .tabs button { padding: 12px 14px; }
   .equation { flex-direction: column; align-items: flex-start; gap: 6px; } .equation i { line-height: 1; }

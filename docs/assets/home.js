@@ -26,7 +26,6 @@ if (D) {
   $("s-cap").textContent = `${fmt(pib)} PiB`;
   $("s-coins").textContent = fmt(D.rich ? D.rich.total_btcx : D.issued_btcx);
   if (D.nodes) $("card-nodes").textContent = `${fmt(D.nodes.reachable)} reachable in ${fmt(D.nodes.countries.length)} countries`;
-  $("card-network").textContent = `${fmt(S.distinct)} block signers in 7 days`;
   $("now-text").innerHTML = `BTCX is young: two addresses signed ${fmt(two)} % of the blocks in the last ${Math.round(S.blocks / 720)} days. <a href="network.html#signers">See who signs the blocks</a>`;
   $("live").innerHTML = [["Network capacity", `${fmt(pib, 1)} PiB`], D.nodes && ["Reachable nodes", fmt(D.nodes.reachable)], ["BTCX issued", `${fmt(D.issued_btcx / 1e6, 2)}M`], ["Block height", fmt(D.tip)]]
     .filter(Boolean).map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");

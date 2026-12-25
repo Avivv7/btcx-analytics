@@ -94,15 +94,16 @@ is then served at `https://<user>.github.io/btcx-analytics/`. Re-run and commit 
 whenever you want to refresh it. The export contains no IP addresses (nodes are aggregated by
 city, country and version).
 
-The site has a home page and four areas:
+The site has a home page and these areas:
 
 | Page | File | Content |
 |---|---|---|
-| Home | `docs/index.html` | What BTCX is, live figures, way into the five areas |
+| Home | `docs/index.html` | What BTCX is, live figures, way into the other pages |
 | Facts | `docs/facts.html` | Energy, who can mine, fair launch, Bitcoin vs BTCX |
 | How it works | `docs/how.html` | Plotting and finding a block, as a 3D model that follows the scroll |
-| Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions, all locations |
-| Network | `docs/network.html` | Capacity, block-signer concentration, rich list |
+| Trade | `docs/trade.html` | Atomic swaps with Satchel as a 3D model, supported coins, why no listing fees, how to verify |
+| Nodes | `docs/nodes.html` | Zoomable world map (no overlapping markers or labels), countries, versions |
+| Network | `docs/network.html` | Capacity, block-signer concentration, rich list (currently not in the menu) |
 | Research | `docs/research.html` | Proof-of-space papers, Burstcoin/Signum, Chia, what BTCX changes, all sources |
 
 Research figures live in **`docs/research.js`** (one file, every figure with a source URL).
