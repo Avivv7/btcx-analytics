@@ -1,4 +1,4 @@
-/* Facts page: energy, why it matters, mining, launch, interactive Bitcoin vs BTCX. */
+/* Facts page: one statement per slide, ending in the interactive Bitcoin vs BTCX. */
 (function () {
   if (!R) return;
   const E = R.energy, H = D ? D.history : null, last = H ? H[H.length - 1] : null;
@@ -6,38 +6,25 @@
   const TIB_TB = 1.099511627776;
   const capTB = last ? last.capacity_tib * TIB_TB : null;
   const kwLo = capTB ? capTB * E.w_per_tb_low / 1000 : null, kwHi = capTB ? capTB * E.w_per_tb_high / 1000 : null;
-  const btcGW = E.btc_twh * 1e3 / 8760, btcAltGW = E.btc_alt_twh * 1e3 / 8760;
-  const ratio = kwHi ? sig2(btcGW * 1e6 / kwHi) : null;
+  const btcGW = E.btc_twh * 1e3 / 8760, ratio = kwHi ? sig2(btcGW * 1e6 / kwHi) : null;
+  const cells = (n, mark) => Array.from({ length: n }, (_, i) => `<i${mark(i) ? ' class="hot"' : ""} style="--i:${i}"></i>`).join("");
 
-  // 1) energy
+  // ---- slides
+  $("v-title").innerHTML = cells(96, (i) => 7 - Math.floor(i / 12) === [0, 0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7][i % 12]);
   if (kwHi) {
-    $("f-energy").innerHTML = `All BTCX disks together draw an estimated ${fmt(kwLo)} to ${fmt(kwHi)} kW. Even the high figure is about 1/${fmt(ratio)} of Bitcoin mining. The computers running the miner are not included.${cite([E.btc_src, E.w_src])}`;
-    const row = (name, sub, w, txt, cls) => `<div class="row"><div class="name">${name}<small>${sub}</small></div><div><div class="bar ${cls}" style="width:${100 * w / (btcGW * 1e6)}%"></div></div><div class="v">${txt}</div></div>`;
-    $("energy-bars").innerHTML = row("Bitcoin", "whole network", btcGW * 1e6, `${fmt(btcGW, 1)} million kW`, "") + row("BTCX", "disks, high estimate", kwHi, `${fmt(kwHi)} kW`, "acc");
-    $("energy-note").textContent = `Both bars use the same scale; BTCX's true bar would be thinner than a pixel. ${E.note}`;
+    $("f-energy").textContent = `All BTCX disks together draw an estimated ${fmt(kwLo)} to ${fmt(kwHi)} kW, without the computers they sit in. Bitcoin mining draws about ${fmt(ratio)} times as much.`;
+    $("v-energy").innerHTML = `<div class="btc"><b>${fmt(btcGW, 1)} million kW</b><span>Bitcoin</span></div><div class="us"><i></i><div><b>${fmt(kwHi)} kW</b><span>BTCX. To scale, this dot would be smaller than a pixel.</span></div></div>`;
   }
-  // citations written into the HTML as data-cite="id id"
-  document.querySelectorAll("[data-cite]").forEach((e) => { e.innerHTML = cite(e.dataset.cite.split(" ")); });
-  if (D) $("why-btcx").textContent = `two addresses signed ${fmt(D.signers.top.slice(0, 2).reduce((a, s) => a + s.share, 0))} % of its blocks in the last ${Math.round(D.signers.blocks / 720)} days`;
-
-  // mining, launch
-  $("c-mining").innerHTML = cite(["btcx_ann", "phoenix_android", "signum_read"]);
-  $("c-launch").innerHTML = cite(["btcx_ann"]);
+  $("v-share").innerHTML = cells(200, (i) => i === 109);
+  const POOLS = [["Foundry", 25.1], ["AntPool", 20.8], ["F2Pool", 15.2]], rest = 100 - POOLS.reduce((a, p) => a + p[1], 0);
+  $("v-pools").innerHTML = POOLS.map(([n, v]) => `<div style="flex:${v}"><b>${fmt(v)} %</b><span>${n}</span></div>`).join("") + `<div class="rest" style="flex:${rest}"><b>${fmt(rest)} %</b><span>all others</span></div>`;
+  if (D) $("why-btcx").innerHTML = `BTCX is not there yet either: two addresses signed ${fmt(D.signers.top.slice(0, 2).reduce((a, s) => a + s.share, 0))} % of its blocks in the last ${Math.round(D.signers.blocks / 720)} days. <a href="network.html#signers">See who signs</a>`;
   // coins counted in the UTXO set, not derived from the block height
   const U = D && D.rich;
-  if (U && Math.abs(U.total_btcx - U.height * 10) < 0.01) $("launch-check").textContent = " We counted the coins on our own node: they match the blocks exactly.";
-  if (U) $("equation").innerHTML = `<div><b>${fmt(U.height)}</b><span>blocks</span></div><i>×</i><div><b>10</b><span>BTCX per block</span></div><i>${Math.abs(U.total_btcx - U.height * 10) < 0.01 ? "=" : "≠"}</i><div class="sum"><b>${fmt(U.total_btcx)}</b><span>BTCX in existence</span></div>`;
-
-  if (kwHi) {
-    const calc = [
-      { k: "BTCX network capacity (estimated from chain)", v: `${fmt(last.capacity_tib)} TiB = ${fmt(capTB)} TB`, s: "own_node" },
-      { k: "Disk power, low (current 18 TB drive, idle)", v: `${E.w_per_tb_low} W/TB → ${fmt(kwLo, 1)} kW → ${fmt(kwLo * 8.76, 0)} MWh/yr`, s: E.w_src },
-      { k: "Disk power, high (assumption: older drives + overhead)", v: `${E.w_per_tb_high} W/TB → ${fmt(kwHi, 1)} kW → ${fmt(kwHi * 8.76, 0)} MWh/yr`, s: "" },
-      { k: "Bitcoin mining, annualised Dec 2025", v: `${E.btc_twh} TWh/yr → ${fmt(btcGW, 2)} GW`, s: E.btc_src },
-      { k: "Bitcoin mining, Cambridge 2025 report", v: `${E.btc_alt_twh} TWh/yr → ${fmt(btcAltGW, 2)} GW`, s: E.btc_alt_src },
-      { k: "Ratio, pessimistic (Bitcoin ÷ BTCX high)", v: `≈ ${fmt(ratio)} : 1`, s: "" }];
-    table("t-energy", [{ h: "Step", f: (r) => r.k }, { h: "Value", f: (r) => r.v }, { h: "Source", f: (r) => r.s ? cite(r.s) : "assumption" }], calc);
-    $("dl-energy").innerHTML = dlButtons("btcx-energy-estimate", [{ h: "step", v: (r) => r.k }, { h: "value", v: (r) => r.v }, { h: "source", v: (r) => r.s ? R.sources[r.s].url : "assumption" }], calc);
+  if (U) {
+    const same = Math.abs(U.total_btcx - U.height * 10) < 0.01;
+    if (same) $("launch-check").textContent = " We counted the coins on our own node, and they match the blocks exactly.";
+    $("equation").innerHTML = `<div><b>${fmt(U.height)}</b><span>blocks</span></div><i>×</i><div><b>10</b><span>BTCX per block</span></div><i>${same ? "=" : "≠"}</i><div class="sum"><b>${fmt(U.total_btcx)}</b><span>BTCX in existence</span></div>`;
   }
 
   // Bitcoin vs BTCX, one topic at a time. draw(v) returns [Bitcoin, BTCX], each { big, text, extra }.
@@ -84,11 +71,22 @@
   input.addEventListener("input", render);
   pick(0);
 
-  // the full table
-  const S = R.btcx.specs;
-  table("t-compare", [{ h: "", f: (r) => r.metric }, { h: "Bitcoin", f: (r) => `<span class="same">${r.btc}</span>` },
-    { h: "BTCX", f: (r) => `${r.btcx}${cite(r.src)}` }, { h: "", f: (r) => `<span class="chip ${r.same ? "same" : "diff"}">${r.same ? "same" : "different"}</span>` }], S);
-  document.querySelector("#t-compare table").classList.add("compare");
-  $("dl-compare").innerHTML = dlButtons("bitcoin-vs-btcx", [{ h: "topic", v: (r) => r.metric }, { h: "bitcoin", v: (r) => r.btc }, { h: "btcx", v: (r) => r.btcx }, { h: "same", v: (r) => r.same }, { h: "source", v: (r) => R.sources[r.src].url }], S);
-
+  // ---- moving between slides: dots and arrow keys; the snapping itself is CSS
+  const slides = [...document.querySelectorAll(".slide")], dots = $("dots");
+  dots.innerHTML = slides.map((s) => `<button type="button" aria-label="${s.querySelector("h1, h2").textContent}"></button>`).join("");
+  const marks = [...dots.children]; let now = 0;
+  const go = (i) => { if (slides[i]) slides[i].scrollIntoView({ block: "start" }); };
+  marks.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    now = slides.indexOf(e.target); e.target.classList.add("on");
+    marks.forEach((b, k) => b.setAttribute("aria-current", k === now ? "step" : "false"));
+  }), { rootMargin: "-50% 0px -49% 0px" });
+  slides.forEach((s) => io.observe(s));
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("input, [role=tab]") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d || !slides[now + d] || slides[now].offsetHeight > innerHeight) return;
+    e.preventDefault(); go(now + d);
+  });
 })();

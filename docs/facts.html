@@ -4,77 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BTCX facts: energy, mining, launch</title>
-<meta name="description" content="Bitcoin-PoCX (BTCX) in five points: how much energy it uses, why that matters, who can mine it, how it launched and how it differs from Bitcoin.">
+<meta name="description" content="Bitcoin-PoCX (BTCX) at a glance: how much energy it uses, why that matters, who can mine it, how it launched and how it differs from Bitcoin.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<div class="notice"><div class="in"><span><b>Independent community project.</b> Not affiliated with the PoC Consortium or bitcoin.org.</span></div></div>
+<body class="deck-page">
 <nav class="nav"><div class="in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
   <ul class="links">
-    <li class="sub"><a data-p="facts" href="facts.html">Facts</a><ul><li><a href="facts.html#energy">Energy</a></li><li><a href="facts.html#why">Why it matters</a></li><li><a href="facts.html#mining">Who can mine</a></li><li><a href="facts.html#launch">Fair launch</a></li><li><a href="facts.html#compare">Bitcoin and BTCX</a></li></ul></li>
+    <li><a data-p="facts" href="facts.html">Facts</a></li>
     <li><a data-p="nodes" href="nodes.html">Nodes</a></li>
-    <li class="sub"><a data-p="network" href="network.html">Network</a><ul><li><a href="network.html#network">Capacity</a></li><li><a href="network.html#signers">Block signers</a></li><li><a href="network.html#coins">Coin distribution</a></li></ul></li>
-    <li class="sub"><a data-p="research" href="research.html">Research</a><ul><li><a href="research.html#papers">The papers</a></li><li><a href="research.html#timeline">Timeline</a></li><li><a href="research.html#burst">Burstcoin / Signum</a></li><li><a href="research.html#chia">Chia</a></li><li><a href="research.html#btcx">What BTCX changes</a></li><li><a href="research.html#sources">Data and sources</a></li></ul></li>
+    <li><a data-p="network" href="network.html">Network</a></li>
+    <li><a data-p="research" href="research.html">Research</a></li>
     <li class="gh"><a href="https://github.com/Avivv7/btcx-analytics">Verify on GitHub</a></li>
   </ul>
 </div></nav>
 
-<header class="page-head"><div class="in"><div class="crumbs"><a href="index.html">Home</a> / Facts</div>
-    <h1>BTCX in five points</h1>
-    <p>One statement each. Open the details if you want the numbers and sources behind it.</p></div></header>
-<nav class="startbar" aria-label="On this page"><div><a href="#energy">Energy</a><a href="#why">Why it matters</a><a href="#mining">Who can mine</a><a href="#launch">Fair launch</a><a href="#compare">Bitcoin and BTCX</a></div></nav>
-
-<div class="wrap">
-  <section class="sec point" id="energy">
-    <h2>It uses a tiny fraction of Bitcoin's power</h2>
-    <p class="lead" id="f-energy"></p>
-    <div class="energy" id="energy-bars"></div>
-    <details><summary>How this is calculated</summary><p id="energy-note"></p><div class="scroll" id="t-energy"></div><div id="dl-energy"></div></details>
+<main class="deck" id="deck">
+  <section class="slide title on">
+    <div class="say"><h1>BTCX at a glance</h1><p>What it keeps from Bitcoin, what it does differently, and why that matters.</p><p class="hint">Scroll for the next slide</p></div>
+    <div class="show"><div class="wall" id="v-title" aria-hidden="true"></div></div>
   </section>
 
-  <section class="sec point" id="why">
-    <h2>Energy is too precious to mine this way forever</h2>
-    <p class="lead">Energy is scarce and will stay scarce. We think Bitcoin's way of mining cannot be sustained in the long run.</p>
-    <div class="facts">
-      <div class="fact"><div class="big">0.5 %</div><h3>of the world's electricity</h3><p>That is what Bitcoin mining used in mid-2024, and it has grown since.<span data-cite="btc_energy_ccaf btc_energy"></span></p></div>
-      <div class="fact"><div class="big">24/7</div><h3>Renewables don't solve it</h3><p>Miners run around the clock, sun and wind don't. Clean power spent on mining is missing elsewhere, and worn-out machines become e-waste.<span data-cite="devries"></span></p></div>
-      <div class="fact"><div class="big">3 pools</div><h3>find about 60 % of the blocks</h3><p>One current machine draws 3,645 watts and loses money at average US household rates. Few people can still take part.<span data-cite="btc_pools btc_home"></span></p></div>
-    </div>
-    <details><summary>The numbers, and what speaks against this view</summary>
-      <p><b>Share of electricity.</b> Cambridge puts Bitcoin at 138 TWh a year, about 0.5 % of global electricity use. Its preliminary figure for December 2025 is 190 TWh, which is about 0.7 % of the 28,200 TWh the world used in 2025. Electricity is only 21 % of all energy people use, so the share of total energy is much smaller, roughly 0.1 %.<span data-cite="btc_energy_ccaf btc_energy iea_elec"></span></p>
-      <p><b>Renewables.</b> About 59 % of Bitcoin mining already runs on low-carbon power, nuclear included. Some researchers argue that miners can use surplus power and so help pay for new wind and solar plants.<span data-cite="btc_energy btc_surplus"></span></p>
-      <p><b>Decentralization.</b> A pool bundles many miners who can leave it, so three pools are not three owners. BTCX has not solved this either: <span id="why-btcx">a few addresses sign most of its blocks</span>. <a href="network.html#signers">See who signs the blocks</a></p>
-    </details>
+  <section class="slide" id="energy">
+    <div class="say"><h2>A tiny fraction of Bitcoin's power</h2><p id="f-energy">BTCX runs on hard drives that mostly wait.</p><p class="source">Source: <a href="https://theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif">Cambridge figures, Dec 2025</a></p></div>
+    <div class="show"><div class="scale" id="v-energy"></div></div>
   </section>
 
-  <section class="sec point" id="mining">
-    <h2>Anyone with free storage can mine</h2>
-    <p class="lead">Your share of the blocks grows with the space you add, not with the electricity you burn.<span id="c-mining"></span></p>
-    <div class="facts">
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M9 20h6M12 16v4"/></svg></div><h3>The computer you have</h3><p>A PC, laptop or Raspberry Pi with spare disk space is enough.</p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><circle cx="12" cy="10" r="4.500"/><path d="M12 10l4 7"/></svg></div><h3>Old hard drives</h3><p>Plots are written once and then mostly read. Every terabyte counts the same.</p></div>
-      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19"/><path d="M11 18.500h2"/></svg></div><h3>Android phones</h3><p>The Phoenix wallet plots and mines directly on the phone.</p></div>
-    </div>
+  <section class="slide" id="why">
+    <div class="say"><h2>0.5 % of the world's electricity</h2><p>That is what Bitcoin mining uses. Energy is precious and will stay precious. We think this cannot last.</p><p class="source">Source: <a href="https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/">University of Cambridge, 2025</a></p></div>
+    <div class="show"><figure><div class="wall share" id="v-share" role="img" aria-label="One of 200 blocks is highlighted: 0.5 percent"></div><figcaption>All the electricity in the world. The orange block is Bitcoin.</figcaption></figure></div>
   </section>
 
-  <section class="sec point" id="launch">
-    <h2>Every coin was mined</h2>
-    <p class="lead">No premine, no ICO, no dev tax.<span id="c-launch"></span><span id="launch-check"></span></p>
-    <div class="equation" id="equation"></div>
+  <section class="slide" id="renewables">
+    <div class="say"><h2>Renewables don't solve it</h2><p>Miners run day and night, the sun doesn't. And clean power used for mining is missing somewhere else.</p><p class="source">Source: <a href="https://www.sciencedaily.com/releases/2019/03/190314111002.htm">Alex de Vries, Joule 2019</a></p></div>
+    <div class="show"><figure><svg class="sun" viewBox="0 0 520 300" role="img" aria-label="Sketch: solar power rises and falls over a day while mining needs the same power around the clock"><path class="day" d="M110 250C170 250 190 60 260 60S350 250 410 250Z"/><path class="axis" d="M10 250H510"/><path class="need" pathLength="1" d="M10 130H510"/><text x="260" y="44" text-anchor="middle">Solar power</text><text class="o" x="10" y="116">Mining</text><text x="10" y="278">0:00</text><text x="260" y="278" text-anchor="middle">12:00</text><text x="510" y="278" text-anchor="end">24:00</text></svg><figcaption>One day, as a sketch</figcaption></figure></div>
   </section>
 
-  <section class="sec point" id="compare">
-    <h2>Bitcoin's rules, a different way to mine</h2>
-    <p class="lead">Pick a topic and move the slider.</p>
-    <div class="duel" id="duel"></div>
-    <details><summary>Full comparison with sources</summary><div class="scroll" style="max-height:none" id="t-compare"></div><div id="dl-compare"></div></details>
+  <section class="slide" id="barrier">
+    <div class="say"><h2>Few can still take part</h2><p>Bitcoin mining needs special machines and very cheap power. Three pools now find about 60 % of the blocks.</p><p class="source">Source: <a href="https://hashrateindex.com/hashrate/pools">Hashrate Index, 25 Dec 2026</a></p></div>
+    <div class="show"><figure><div class="pools" id="v-pools"></div><figcaption id="why-btcx"></figcaption></figure></div>
   </section>
 
-  <section class="sec"><div class="honest"><div><h3>Where the idea comes from</h3><p>Proof of space is older than BTCX. Read what Burstcoin and Chia got wrong.</p></div><a class="pill" href="research.html">Read the research</a></div></section>
-</div>
+  <section class="slide" id="mining">
+    <div class="say"><h2>Anyone with free storage can mine</h2><p>Your share of the blocks grows with the space you add, not with the power you burn.</p><p class="source">Source: <a href="https://github.com/PoC-Consortium/phoenix-pocx/releases">Phoenix PoCX wallet</a></p></div>
+    <div class="show"><ul class="gear"><li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M9 20h6M12 16v4"/></svg><b>The computer you have</b></li><li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><circle cx="12" cy="10" r="4.500"/><path d="M12 10l4 7"/></svg><b>Old hard drives</b></li><li><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19"/><path d="M11 18.500h2"/></svg><b>Android phones</b></li></ul></div>
+  </section>
+
+  <section class="slide" id="launch">
+    <div class="say"><h2>Every coin was mined</h2><p>No premine, no ICO, no dev tax.<span id="launch-check"></span></p><p class="source">Source: <a href="https://github.com/Avivv7/btcx-analytics">our own node, scripts on GitHub</a></p></div>
+    <div class="show"><div class="equation" id="equation"></div></div>
+  </section>
+
+  <section class="slide wide" id="compare">
+    <div class="say"><h2>Bitcoin's rules, a different way to mine</h2></div>
+    <div class="show"><div class="duel" id="duel"></div><p class="source">Source: <a href="https://bitcointalk.org/index.php?topic=5580168.0">Bitcoin-PoCX announcement</a></p></div>
+  </section>
+
+  <section class="slide" id="next">
+    <div class="say"><h2>The idea is older than BTCX</h2><p>Burstcoin and Chia tried it first. See what went wrong, and what BTCX learned from it.</p><div class="cta"><a class="pill" href="research.html">Read the research</a><a class="ghost" href="network.html">See the live network</a></div></div>
+    <div class="show"><ul class="gear"><li><em>2014</em><b>Burstcoin</b></li><li><em>2021</em><b>Chia</b></li><li><em>2026</em><b>BTCX</b></li></ul></div>
+  </section>
+  <nav class="dots" id="dots" aria-label="Slides"></nav>
+</main>
 
 <footer>
   <div class="in"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span><b>BTCX</b> Analytics</span></a></div>
