@@ -62,6 +62,18 @@
   </div>
 </section>
 
+<main class="deck">
+  <section class="slide" id="rhythm">
+    <div class="say"><h2>Blocks keep a steady beat</h2><p>Left to chance, some blocks come at once and others take ages. BTCX holds back the very early ones and brings the late ones forward. The average stays at two minutes.</p><p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/1-introduction.md#2-time-bending-algorithm">PoCX documentation, Time Bending</a></p></div>
+    <div class="show"><figure><div class="beat" id="v-beat"></div><figcaption>One typical hour with 30 blocks, calculated from the published formula</figcaption></figure></div>
+  </section>
+
+  <section class="slide" id="harder">
+    <div class="say"><h2>The work grows with the hardware</h2><p>Hardware gets quicker every year. So the work to fill a drive doubles at fixed dates, first at the halving in about 2030. Reading stored answers stays cheaper than recalculating them.</p><p class="source">Source: <a href="https://github.com/PoC-Consortium/bitcoin-pocx/blob/master/docs/6-network-parameters.md#dynamic-scaling">PoCX documentation, Dynamic Scaling</a></p></div>
+    <div class="show"><figure><div class="work" id="v-work"></div><figcaption>Minimum work to fill the same space, compared with today</figcaption></figure></div>
+  </section>
+</main>
+
 <div class="wrap">
   <section class="sec" id="explore">
     <h2>What next?</h2>
@@ -84,6 +96,7 @@
 <script src="research.js"></script>
 <script src="assets/core.js"></script>
 <script src="assets/story.js"></script>
+<script src="assets/how.js"></script>
 <script type="module">
 // Plotting as a model: loose data settles into rows, one row is picked and read, the best answer wins.
 import * as THREE from "three";

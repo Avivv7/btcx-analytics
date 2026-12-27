@@ -145,6 +145,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .slide .say, .slide .show { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .7s; } .slide .show { transition-delay: .15s; } .slide.on .say, .slide.on .show { opacity: 1; transform: none; }
 
 
+/* how it works: steady blocks, growing work */
+.beat { display: grid; gap: 54px; } .beat > div { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; align-items: baseline; } .beat b { font-size: 22px; font-weight: 600; color: var(--ink); } .beat span { font-size: 17px; }
+.beat div div { position: relative; grid-column: 1 / -1; height: 64px; margin-right: 6px; border-bottom: 1px solid var(--line); } .beat i { position: absolute; bottom: 0; width: 6px; height: 40px; border-radius: 1px; background: var(--land-has); } .beat .own i { background: var(--bright); }
+.beat em { position: absolute; top: 0; height: 9px; margin-left: 6px; border: solid var(--ink); border-width: 1px 1px 0; }
+.work > div { display: grid; grid-template-columns: 76px minmax(0, 1fr) 44px; gap: 18px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); } .work > div:last-child { border-bottom: 1px solid var(--line); } .work b { font-size: 24px; font-weight: 400; color: var(--ink); } .work em { font-size: 20px; font-style: normal; text-align: right; color: var(--ink); }
+.work span { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } .work i { height: 30px; border-radius: 2px; background: var(--land-has); } .work .now i { background: var(--bright); }
+.sec .source { margin-top: 22px; font-size: 15px; } .sec .lead + .ways { margin-top: 0; }
+
 /* home: ways into the site */
 .ways { margin-top: 30px; border-top: 1px solid var(--line); }
 .ways a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 18px; }
@@ -335,6 +343,7 @@ footer a:hover { color: #fff; }
   .why li { padding: 5px 0; } .why b { display: inline; font-size: 15px; } .why span { display: none; } .cta { gap: 8px; } .cta > a { padding: 8px 10px; font-size: 14px; } .notes { font-size: 10px; } .mark { font-size: 12px; } .mark.small { font-size: 9.5px; letter-spacing: 0; }
 }
 @media (max-width: 600px) {
+  .beat { gap: 36px; } .beat b { font-size: 19px; } .beat span { font-size: 15px; } .beat div div { height: 52px; } .beat i { width: 4px; height: 32px; } .beat em { margin-left: 4px; } .work > div { grid-template-columns: 54px minmax(0, 1fr) 30px; gap: 12px; padding: 15px 0; } .work b { font-size: 20px; } .work em { font-size: 18px; } .work i { height: 24px; } .work span { gap: 4px; }
   .nav .links { padding-left: 20px; padding-right: 20px; } .nav .links a::after { left: -20px; }
   .year { font-size: 22px; margin-bottom: 4px; }
   .notes { font-size: 11px; } .mark { font-size: 13px; } .mark.small { font-size: 10.5px; letter-spacing: 0; } .bracket span { left: 15px; writing-mode: vertical-rl; transform: translateY(-50%); }
