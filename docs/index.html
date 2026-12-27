@@ -23,38 +23,20 @@
   </ul>
 </div></nav>
 
-<section class="story" id="story" aria-label="A hard drive, taken apart">
+<section class="story three" id="story" aria-label="A hard drive, taken apart">
   <div class="stage">
     <div id="drive3d" aria-hidden="true"></div>
     <div class="steps">
       <div class="step on">
         <h1>Bitcoin's rules. Hard drives instead of power plants.</h1>
         <p>BTCX is Bitcoin Core with one change: blocks are won with stored data, not burned electricity.</p>
-        <div class="cta"><a class="pill" href="comparison.html">Compare with Bitcoin</a><a class="ghost" href="how.html">See how it works</a></div>
-        <p class="hint">Scroll to take it apart</p>
-      </div>
-      <div class="step">
-        <h2>Any drive will do</h2>
-        <p>An old disk, a laptop, even an Android phone. If it has free space, it can mine.</p>
-        <a class="next" href="start-mining.html">Start mining</a>
+        <div class="cta"><a class="pill" href="how.html">See how it works</a></div>
       </div>
       <div class="step">
         <h2>It reads. It doesn't burn.</h2>
         <b class="fig" id="s-power"></b>
         <p id="s-power-text">A disk sips a few watts while it waits for its turn.</p>
         <a class="next" href="comparison.html#energy">How much energy</a>
-      </div>
-      <div class="step">
-        <h2>Space wins the blocks</h2>
-        <b class="fig" id="s-cap"></b>
-        <p>of storage compete for a new block about every two minutes. More space means more chances.</p>
-        <a class="next" href="how.html">How a block is found</a>
-      </div>
-      <div class="step">
-        <h2>Bitcoin's code underneath</h2>
-        <b class="fig">21 million</b>
-        <p>coins at most, and a halving about every four years. Just like Bitcoin.</p>
-        <a class="next" href="comparison.html">Compare the two</a>
       </div>
       <div class="step">
         <h2>Every coin was mined</h2>
@@ -69,18 +51,8 @@
 <div class="wrap">
   <section class="sec" id="now">
     <h2>The network right now</h2>
-    <div class="stack" id="stack"></div>
-    <p class="cap" id="stack-cap"></p>
     <div class="figs" id="live"></div>
-  </section>
-
-  <section class="sec" id="explore">
-    <h2>Where do you want to go?</h2>
     <div class="ways">
-      <a href="how.html"><b>How it works</b><span>From empty drive to new block</span></a>
-      <a href="comparison.html"><b>Comparison</b><span>Bitcoin and BTCX, side by side</span></a>
-      <a href="history.html"><b>History</b><span>From paper to network</span></a>
-      <a href="nodes.html"><b>Nodes</b><span id="card-nodes">World map</span></a>
       <a href="start-mining.html"><b>Start mining</b><span>From free space to your first block</span></a>
       <a href="get-btcx.html"><b>Get BTCX</b><span>Swap coins without an exchange</span></a>
     </div>
@@ -134,7 +106,7 @@ function init() {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   // ---- materials
-  const ORANGE = 0xff8a0a, AMBER = 0xffc15a, SLATE = 0x404040;
+  const ORANGE = 0xff8a0a;
   const mat = (color, roughness, metalness) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const M = {
     orange: mat(ORANGE, 0.55, 0.05), floor: mat(0x404040, 0.85, 0.1), platter: mat(0xe9e9e9, 0.14, 1), steel: mat(0xb8b8b8, 0.48, 1),
@@ -167,22 +139,22 @@ function init() {
   const overTheWall = (t) => { const s = ease((t - 0.4) / 0.35); return [s, 3 * ease(t / 0.4) - 2 * ease((t - 0.75) / 0.25), s]; };
 
   const drive = new THREE.Group(); scene.add(drive);
-  const parts = [];
-  // step: at which scroll step the part leaves; path: how, if a straight line would cut through its neighbours
-  function part(step, off, tilt, path, ...meshes) { const g = new THREE.Group(); g.add(...meshes); drive.add(g); parts.push({ g, step, off, tilt, path }); return g; }
+  const parts = [], ARM = [0.4, 0.92], BOARD = [1.35, 1.9];
+  // when: from which to which scroll position the part leaves (the case stays); path: how, if a straight line would cut through its neighbours
+  function part(when, off, tilt, path, ...meshes) { const g = new THREE.Group(); g.add(...meshes); drive.add(g); parts.push({ g, when, off, tilt, path }); return g; }
 
   // case: 0.00 - 0.95
   const wall = rrect(W, D, R); wall.holes.push(rrect(W - 0.26, D - 0.26, R * 0.7));
-  part(0, [0, 0, 0], 0, straight, slab(rrect(W, D, R), 0, 0.12, M.floor), slab(wall, 0.12, 0.83, M.orange));
+  part(null, [0, 0, 0], 0, straight, slab(rrect(W, D, R), 0, 0.12, M.floor), slab(wall, 0.12, 0.83, M.orange));
 
   // platters and hub, on one spindle
   const PZ = -0.5, PR = 1.22;
-  part(3, [0, 0.75, 0], 0, straight, at(cyl(PR, 0.32, 0.05, M.platter, 96), 0, PZ));
-  part(3, [0, 1.45, 0], 0, straight, at(cyl(PR, 0.60, 0.05, M.platter, 96), 0, PZ));
+  part([1.1, 1.65], [0, 0.75, 0], 0, straight, at(cyl(PR, 0.32, 0.05, M.platter, 96), 0, PZ));
+  part([1.1, 1.65], [0, 1.45, 0], 0, straight, at(cyl(PR, 0.60, 0.05, M.platter, 96), 0, PZ));
   const hub = new THREE.Group(); hub.position.z = PZ;
   hub.add(cyl(0.34, 0.66, 0.1, M.orange), cyl(0.19, 0.76, 0.05, M.dark));
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; hub.add(at(cyl(0.035, 0.76, 0.03, M.steel, 12), Math.cos(a) * 0.265, Math.sin(a) * 0.265)); }
-  part(3, [0, 1.95, 0], 0, straight, hub);
+  part([1.1, 1.65], [0, 1.95, 0], 0, straight, hub);
 
   // actuator: two arms, one above each platter, turning on the pivot
   const PIV = [0.8, 1.2], REST = 0.62;
@@ -190,17 +162,17 @@ function init() {
   const blade = at(new THREE.Group(), ...PIV);
   for (const y of [0.42, 0.69]) blade.add(slab(armShape, y, 0.05, M.steel, 0.008), at(box(0.13, y - 0.03, 0.03, 0.16, M.dark), 0, -1.24));
   blade.add(cyl(0.19, 0.2, 0.6, M.dark), cyl(0.1, 0.8, 0.04, M.orange));
-  part(2, [1.0, 1.05, 0.55], 0, upThenOut, blade);
+  part(ARM, [1.0, 1.05, 0.55], 0, upThenOut, blade);
 
   // voice-coil magnet behind the pivot
   const mag = new THREE.Shape(), MA = -1.13; mag.absarc(0, 0, 0.52, MA - 0.7, MA + 0.7, false); mag.absarc(0, 0, 0.28, MA + 0.7, MA - 0.7, true);
-  part(2, [1.0, 0.35, 0.9], 0, overTheWall, at(slab(mag, 0.14, 0.2, M.dark), ...PIV));
+  part(ARM, [1.0, 0.35, 0.9], 0, overTheWall, at(slab(mag, 0.14, 0.2, M.dark), ...PIV));
 
   // circuit board: below the case
   const pcb = [slab(rrect(W - 0.2, D - 0.3, 0.1), -0.16, 0.05, M.pcb, 0.008)];
   for (const [x, z, w, d] of [[0.5, -0.6, 0.55, 0.55], [-0.6, 0.3, 0.7, 0.4], [0.7, 0.9, 0.35, 0.35], [-0.5, -1.2, 0.4, 0.3]]) pcb.push(at(box(w, -0.11, 0.06, d, M.chip), x, z));
   pcb.push(at(box(2.0, -0.11, 0.06, 0.14, M.gold), 0, D / 2 - 0.3));
-  part(4, [0, -0.9, 0], 0, straight, ...pcb);
+  part(BOARD, [0, -0.9, 0], 0, straight, ...pcb);
 
   // lid with label: 0.96 - 1.03
   const label = document.createElement("canvas"); label.width = 1024; label.height = 640;
@@ -212,27 +184,17 @@ function init() {
     c.font = "600 230px " + F; c.fillText("BTCX", 60, 270); c.strokeStyle = "#161616"; c.lineWidth = 8; c.strokeText("BTCX", 60, 270);
     c.font = "600 92px " + F; c.fillText("Proof of Capacity", 62, 440); c.lineWidth = 5; c.strokeText("Proof of Capacity", 62, 440);
     c.fillStyle = "#fff"; c.font = "400 50px " + F; c.fillText("Bitcoin-PoCX", 66, 598);
-    labelTex.needsUpdate = true;
+    labelTex.needsUpdate = true; drawn = "";
   }
+  let drawn = ""; // what the last picture showed; it is only drawn again when that changes
   drawLabel();
   if (document.fonts) Promise.all([document.fonts.load('600 40px "Titillium Web"'), document.fonts.load('400 40px "Titillium Web"')]).then(drawLabel, () => {});
   const sticker = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.44), new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.6 }));
   sticker.rotation.x = -Math.PI / 2; sticker.position.set(0, 1.04, 0.85); sticker.receiveShadow = true;
   const screws = [[-1.3, -1.9], [1.3, -1.9], [-1.3, 1.9], [1.3, 1.9], [-1.3, 0], [1.3, 0]].map(([x, z]) => at(cyl(0.07, 1.03, 0.025, M.dark, 20), x, z));
-  part(1, [0, 2.35, 0], 0.16, straight, slab(rrect(W, D, R), 0.96, 0.07, M.steel), sticker, ...screws);
+  part([0.1, 0.6], [0, 2.35, 0], 0.16, straight, slab(rrect(W, D, R), 0.96, 0.07, M.steel), sticker, ...screws);
 
-  // data bits that leave the lifted platters
-  const CY = 1.15, REACH = 3.15; // centre and radius of the open drive; bits stay inside
-  const bitGeo = new THREE.BoxGeometry(0.13, 0.13, 0.13), bitMats = [AMBER, ORANGE, SLATE].map((c) => mat(c, 0.5, 0));
-  const bits = Array.from({ length: 60 }, (_, i) => {
-    const m = solid(bitGeo, bitMats[i % 3]), a = Math.random() * Math.PI * 2, r = 0.45 + Math.random() * 0.7, t = Math.random();
-    const start = new THREE.Vector3(Math.cos(a) * r, 2.2, PZ + Math.sin(a) * r);
-    const end = new THREE.Vector3(1.35 + t * 1.3 + (Math.random() - 0.5) * 0.6, 1.5 + t * 1.5 + (Math.random() - 0.5) * 0.6, -0.7 - t * 0.7 + (Math.random() - 0.5) * 0.9);
-    const c = new THREE.Vector3(0, CY, 0); end.sub(c).clampLength(0, REACH).add(c);
-    m.visible = false; drive.add(m); return { m, start, end, delay: Math.random() * 0.45, spin: Math.random() * 5 };
-  });
-
-  // ---- "opened" runs from 0 (closed) to 5 (all apart). Scrolling drives it; dragging turns the drive.
+  // ---- "opened" runs from 0 (closed) to 2 (all apart). Scrolling drives it; dragging turns the drive. Nothing moves by itself.
   let opened = 0, scrolled = 0, yaw = 0, drag = null, visible = true;
   mount.addEventListener("pointermove", (ev) => { if (drag !== null) { yaw += (ev.clientX - drag) * 0.008; drag = ev.clientX; } });
   mount.addEventListener("pointerdown", (ev) => { if (ev.pointerType === "touch") return; drag = ev.clientX; mount.setPointerCapture(ev.pointerId); });
@@ -244,33 +206,28 @@ function init() {
   let view = [1, 1];
   function resize() {
     const r = mount.getBoundingClientRect(); if (!r.width) return;
-    renderer.setSize(r.width, r.height, false); view = [r.width, r.height];
+    renderer.setSize(r.width, r.height, false); view = [r.width, r.height]; drawn = "";
   }
   new ResizeObserver(resize).observe(mount); resize();
 
-  const clock = new THREE.Clock(); let time = 0;
+  const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!visible) return;
     const gap = scrolled - opened;
     opened = reduceMotion ? scrolled : opened + Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 9)) + 0.0005, Math.abs(gap), dt * 4);
-    if (!reduceMotion) { time += dt; hub.rotation.y += dt * 2; }
-    const at = (step) => Math.min(1, Math.max(0, (opened - step + 0.85) / 0.75)); // a part is out just before its text is centred
-    for (const p of parts) { const t = p.step ? at(p.step) : 0, q = p.path(t); p.g.position.set(p.off[0] * q[0], p.off[1] * q[1], p.off[2] * q[2]); p.g.rotation.x = p.tilt * ease(t); }
-    const arm = at(2), away = ease(arm / 0.25) * (1 - ease((arm - 0.85) / 0.15));
-    blade.rotation.y = mix(REST + Math.sin(time * 1.4) * 0.13, -0.36, away);
-    const k5 = at(5);
-    for (const b of bits) {
-      const t = Math.min(1, Math.max(0, (k5 - b.delay) / (1 - b.delay)));
-      b.m.visible = t > 0.001; b.m.position.lerpVectors(b.start, b.end, ease(t)); b.m.scale.setScalar(Math.min(1, t / 0.1) || 0.001); b.m.rotation.set(b.spin * t, b.spin * t, 0);
-    }
-    // the camera walks around the drive and steps back as it opens, so no part is cut off
+    const now = [opened, yaw, storyRoom(opened)].join(); if (now === drawn) return; drawn = now;
+    const at = ([from, to]) => Math.min(1, Math.max(0, (opened - from) / (to - from)));
+    for (const p of parts) { const t = p.when ? at(p.when) : 0, q = p.path(t); p.g.position.set(p.off[0] * q[0], p.off[1] * q[1], p.off[2] * q[2]); p.g.rotation.x = p.tilt * ease(t); }
+    const arm = at(ARM), away = ease(arm / 0.25) * (1 - ease((arm - 0.85) / 0.15));
+    blade.rotation.y = mix(REST, -0.36, away);
+    // the camera steps back as the drive opens, so no part is cut off
     storyCamera(camera, ...view, opened);
-    const wide = ease(opened / 1.2), low = ease((opened - 3) / 1), dist = mix(10.4, 13.2, wide) * Math.max(1, 1.04 / camera.aspect);
-    const az = 0.63 + yaw + opened * 0.16 + Math.sin(time * 0.35) * 0.1, pol = mix(0.95, 1.12, low), cy = mix(0.4, 1.4, wide) - 0.25 * low;
+    const wide = ease(opened), low = ease((opened - 1.1) / 0.8), dist = mix(10.4, 13.2, wide) * Math.max(1, 1.04 / camera.aspect);
+    const az = 0.75 + yaw, pol = mix(0.95, 1.12, low), cy = mix(0.4, 1.4, wide) - 0.25 * low;
     camera.position.set(Math.sin(az) * Math.sin(pol) * dist, cy + Math.cos(pol) * dist, Math.cos(az) * Math.sin(pol) * dist);
     camera.lookAt(0, cy, 0);
-    ground.position.y = mix(-0.17, -1.12, ease(at(4))); ground.material.opacity = mix(0.3, 0.14, wide);
+    ground.position.y = mix(-0.17, -1.12, ease(at(BOARD))); ground.material.opacity = mix(0.3, 0.14, wide);
     renderer.render(scene, camera);
   });
   mount.classList.add("ready");
